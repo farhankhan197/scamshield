@@ -1,0 +1,89 @@
+/* tokens.css
+ * Humanized Civic-Handbook Design Tokens for Scam Shield (AcSIR).
+ * Anchor: a colleague showing you real scam messages that landed on their phone this week.
+ */
+
+:root {
+  /* === Ground & Surfaces === */
+  --hero-bg: #16233B;         /* deep indigo-ink stage for primary hero contrast */
+  --hero-ink: #FAF8F4;        /* warm off-white on hero */
+  --hero-muted: #CBD5E1;      /* secondary slate-white on hero */
+
+  --bg: #F7F3EB;              /* warm unbleached paper canvas */
+  --surface: #FFFFFF;         /* elevated card surface */
+  --surface-subtle: #EFEAE0;  /* locked / muted inset surface */
+  --surface-hover: #E6DFD2;   /* quiet pointer hover tint */
+
+  /* === Ink & Hairlines === */
+  --ink: #18202C;             /* tinted dark ink (~14.5:1 on #FFFFFF) */
+  --muted: #525A66;           /* secondary slate ink (~6.4:1 on #FFFFFF) */
+  --rule: #DCD4C6;            /* 1px paper separator */
+  --rule-strong: #B8AFA0;     /* interactive control outline */
+
+  /* === Single Brand Accent: Saffron-Marigold (primary CTAs & active focus only) === */
+  --accent: #F29F05;          /* warm marigold (~9.8:1 with #18202C ink) */
+  --accent-hover: #DF9004;
+  --accent-pressed: #C67F02;
+  --accent-lip: #9E6302;
+  --accent-tint: #FDF3DB;
+  --accent-fg: #18202C;
+
+  /* === Signal Pair (outcome feedback & alerts ONLY) === */
+  --success: #1E7E45;
+  --success-bg: #EAF6EE;
+  --success-border: #A8D5B8;
+
+  --warn: #8A5A00;
+  --warn-bg: #FFF6DF;
+  --warn-border: #DFC378;
+
+  --danger: #C62828;
+  --danger-bg: #FDECEC;
+  --danger-border: #E8ACAC;
+
+  /* === Disabled === */
+  --disabled-bg: #EAE4D8;
+  --disabled-border: #D1C9BA;
+  --disabled-ink: #646B75;
+
+  /* === Typography (Noto Serif Display + Noto Sans Body; EN/HI/TA script parity) === */
+  --font-display: "NotoSerif_700Bold", "NotoSerifDevanagari_700Bold", "NotoSerifTamil_700Bold", "Noto Serif", Georgia, serif;
+  --font-body: "NotoSans_400Regular", "NotoSansDevanagari_400Regular", "NotoSansTamil_400Regular", "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "Menlo", monospace;
+
+  /* === Radii (varied by role) === */
+  --radius-sm: 6px;           /* chips, inputs, secondary controls */
+  --radius-md: 12px;          /* cards, panels */
+  --radius-pill: 999px;       /* primary CTA action only */
+
+  /* === Depth (role-specific: soft tinted shadow on static cards; press lip on buttons) === */
+  --shadow-card: 0 4px 16px rgba(22, 35, 59, 0.07);
+  --focus-ring: rgba(242, 159, 5, 0.45);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible,
+[role="button"]:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

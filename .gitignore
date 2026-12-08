@@ -1,0 +1,13 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Node & Expo build outputs
+node_modules/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+.env*.local

@@ -1,0 +1,211 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { SCENARIOS } from '../src/data/scenarios.ts';
+import {
+  renderScnText,
+  validateScenarios,
+  type LocalizedText,
+} from '../src/data/scenarios.schema.ts';
+import { detectDeviceType } from '../src/engine/deviceDetect.ts';
+import {
+  applyScenarioOutcome,
+  buildLevelQueue,
+  computeLevelScore,
+  computeTotalScore,
+  getBadgeKey,
+  getMissedFlagsRanked,
+  shuffleArray,
+} from '../src/engine/scoring.ts';
+import { STRINGS } from '../src/i18n/strings.ts';
+
+test('validateScenarios passes for all 27 bundled scenarios across 9 levels', () => {
+  assert.equal(SCENARIOS.length, 27);
+  assert.equal(validateScenarios(SCENARIOS), true);
+  for (const lvl of [1, 2, 3, 4, 5, 6, 7, 8, 9] as const) {
+    assert.equal(
+      SCENARIOS.filter((s) => s.level === lvl).length,
+      3,
+      `Level ${lvl} should have 3 scenarios`
+    );
+  }
+});
+
+test('STRINGS has complete key parity across en, hi, and ta', () => {
+  const enKeys = Object.keys(STRINGS.en);
+  const hiKeys = new Set(Object.keys(STRINGS.hi));
+  const taKeys = new Set(Object.keys(STRINGS.ta));
+  for (const k of enKeys) {
+    assert.ok(hiKeys.has(k), `Missing hi key: ${k}`);
+    assert.ok(taKeys.has(k), `Missing ta key: ${k}`);
+  }
+});
+
+test('Every LocalizedText object in SCENARIOS includes en, hi, and ta', () => {
+  function walk(node: unknown, path: string): void {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      node.forEach((item, idx) => walk(item, `${path}[${idx}]`));
+      return;
+    }
+    const rec = node as Record<string, unknown>;
+    if ('en' in rec && 'hi' in rec) {
+      const lt = rec as Partial<LocalizedText>;
+      assert.ok(typeof lt.ta === 'string' && lt.ta.length > 0, `Missing ta at ${path}`);
+      return;
+    }
+    for (const [k, v] of Object.entries(rec)) {
+      walk(v, `${path}.${k}`);
+    }
+  }
+  walk(SCENARIOS, 'SCENARIOS');
+});
+
+test('renderScnText swaps base and variant tokens cleanly in all languages including Levels 4-9', () => {
+  const scn = SCENARIOS[0];
+  const promptBaseEn = renderScnText(scn.steps.s1_login.prompt, scn, false, 'en');
+  const promptVarEn = renderScnText(scn.steps.s1_login.prompt, scn, true, 'en');
+  assert.ok(promptBaseEn.includes('Amazen'));
+  assert.ok(promptBaseEn.includes('₹5,000'));
+  assert.ok(promptVarEn.includes('FlipCart'));
+  assert.ok(promptVarEn.includes('₹7,500'));
+
+  const promptVarTa = renderScnText(scn.steps.s1_login.prompt, scn, true, 'ta');
+  assert.ok(promptVarTa.includes('FlipCart'));
+  assert.ok(promptVarTa.includes('₹7,500'));
+
+  const scn14 = SCENARIOS.find((s) => s.id === 'scn_14_zip_boss_scam');
+  assert.ok(scn14);
+  const prompt14VarHi = renderScnText(scn14.steps.s14_email.prompt, scn14, true, 'hi');
+  assert.ok(prompt14VarHi.includes('RBI_Circular_VendorPay.zip'));
+  assert.ok(prompt14VarHi.includes('₹2,10,000'));
+
+  const scn27 = SCENARIOS.find((s) => s.id === 'scn_27_deepfake_director_meet');
+  assert.ok(scn27);
+  const prompt27VarTa = renderScnText(scn27.steps.s27_chat.prompt, scn27, true, 'ta');
+  assert.ok(prompt27VarTa.includes('₹2,60,000'));
+  assert.ok(prompt27VarTa.includes('Vendor-Settlement-New A/C #4419'));
+});
+
+test('shuffleArray preserves items without mutating input', () => {
+  const orig = [1, 2, 3, 4, 5];
+  let seed = 0.25;
+  const rng = () => {
+    seed = (seed + 0.37) % 1;
+    return seed;
+  };
+  const shuffled = shuffleArray(orig, rng);
+  assert.deepEqual(orig, [1, 2, 3, 4, 5]);
+  assert.equal(shuffled.length, orig.length);
+  assert.deepEqual([...shuffled].sort(), orig);
+});
+
+test('buildLevelQueue builds 3 non-retry items for a level', () => {
+  const q = buildLevelQueue(SCENARIOS, 2);
+  assert.equal(q.length, 3);
+  assert.ok(q.every((item) => !item.useVariant && !item.isRetry));
+});
+
+test('applyScenarioOutcome queues variant retry on score 0 and masters on retry', () => {
+  const scn = SCENARIOS[0];
+  const initialQueue = buildLevelQueue(SCENARIOS, 1);
+
+  // First attempt fails (score 0) with 1 of 3 flags inspected
+  const failStep = applyScenarioOutcome({
+    scenario: scn,
+    isRetry: false,
+    outcome: { score: 0, freezeStep: 's1_login', summary: 'Trap' },
+    elapsedMs: 12000,
+    inspectedFlagIds: new Set([scn.redFlags[0].id]),
+    results: {},
+    missedFlagCounts: {},
+    levelQueue: initialQueue,
+  });
+
+  assert.equal(failStep.nextResults[scn.id].firstScore, 0);
+  assert.equal(failStep.nextResults[scn.id].finalScore, 0);
+  assert.equal(failStep.nextQueue.length, 4);
+  assert.deepEqual(failStep.nextQueue[3], {
+    scenarioId: scn.id,
+    useVariant: true,
+    isRetry: true,
+  });
+  // All 3 flags counted as missed when score === 0
+  assert.equal(getMissedFlagsRanked(failStep.nextMissedFlagCounts).length, scn.redFlags.length);
+
+  // Retry succeeds with score 2
+  const retryStep = applyScenarioOutcome({
+    scenario: scn,
+    isRetry: true,
+    outcome: { score: 2, freezeStep: 's1_ad', summary: 'Safe' },
+    elapsedMs: 8000,
+    inspectedFlagIds: new Set(scn.redFlags.map((f) => f.id)),
+    results: failStep.nextResults,
+    missedFlagCounts: failStep.nextMissedFlagCounts,
+    levelQueue: failStep.nextQueue,
+  });
+
+  assert.equal(retryStep.nextResults[scn.id].firstScore, 0);
+  assert.equal(retryStep.nextResults[scn.id].finalScore, 2);
+  assert.equal(retryStep.nextResults[scn.id].retried, true);
+  assert.equal(retryStep.nextResults[scn.id].masteredOnRetry, true);
+  assert.equal(retryStep.nextResults[scn.id].timeMs, 10000);
+  assert.equal(retryStep.nextResults[scn.id].inspectedCount, scn.redFlags.length);
+});
+
+test('computeTotalScore, computeLevelScore, and getBadgeKey compute accurate tiers', () => {
+  const results = {
+    scn_1_voucher_phish: {
+      firstScore: 2 as const,
+      finalScore: 2 as const,
+      retried: false,
+      masteredOnRetry: false,
+      timeMs: 5000,
+      inspectedCount: 2,
+      totalFlags: 3,
+    },
+    scn_2_courier_sms: {
+      firstScore: 1 as const,
+      finalScore: 1 as const,
+      retried: false,
+      masteredOnRetry: false,
+      timeMs: 6000,
+      inspectedCount: 1,
+      totalFlags: 3,
+    },
+  };
+  assert.equal(computeLevelScore(SCENARIOS, 1, results), 3);
+  assert.equal(computeTotalScore(SCENARIOS, results), 3);
+  assert.equal(getBadgeKey(5), 'apprentice');
+  assert.equal(getBadgeKey(9), 'defender');
+  assert.equal(getBadgeKey(13), 'spotter');
+  assert.equal(getBadgeKey(17), 'pro');
+  assert.equal(getBadgeKey(16, 18), 'pro');
+  assert.equal(getBadgeKey(26, 30), 'pro');
+  assert.equal(getBadgeKey(46, 54), 'pro');
+  assert.equal(getBadgeKey(36, 54), 'spotter');
+  assert.equal(getBadgeKey(21, 54), 'defender');
+  assert.equal(getBadgeKey(12, 54), 'apprentice');
+  assert.equal(getBadgeKey(20, 30), 'spotter');
+  assert.equal(getBadgeKey(12, 30), 'defender');
+  assert.equal(getBadgeKey(6, 30), 'apprentice');
+});
+
+test('detectDeviceType senses OS, UA, and responsive viewport widths accurately', () => {
+  assert.equal(detectDeviceType({ platformOS: 'ios', width: 390, height: 844 }), 'iphone');
+  assert.equal(detectDeviceType({ platformOS: 'ios', width: 820, height: 1180 }), 'tablet');
+  assert.equal(detectDeviceType({ platformOS: 'android', width: 412, height: 915 }), 'android');
+  assert.equal(detectDeviceType({ platformOS: 'android', width: 800, height: 1280 }), 'tablet');
+  assert.equal(
+    detectDeviceType({ platformOS: 'web', width: 1280, height: 800, userAgent: 'Mozilla/5.0 (Windows NT 10.0)' }),
+    'laptop'
+  );
+  assert.equal(
+    detectDeviceType({ platformOS: 'web', width: 760, height: 900, userAgent: 'Mozilla/5.0 (Windows NT 10.0)' }),
+    'tablet'
+  );
+  assert.equal(
+    detectDeviceType({ platformOS: 'web', width: 390, height: 844, userAgent: 'Mozilla/5.0 (iPhone)' }),
+    'iphone'
+  );
+});
