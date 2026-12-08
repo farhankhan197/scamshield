@@ -13,10 +13,10 @@ import { FakeScreenRenderer } from '@/components/FakeScreenRenderer';
 import { AnimatedXPBar, ArcadeButton, MiniLabel } from '@/components/GameUI';
 import { StarIcon } from '@/components/Icons';
 import { SCENARIOS } from '@/data/scenarios';
-import { interpolate, type LevelNumber, type TrackId } from '@/data/scenarios.schema';
+import { interpolate, loc, type LevelNumber, type TrackId } from '@/data/scenarios.schema';
 import { getTrackScenarios, TRACKS } from '@/data/tracks';
 import { useGame } from '@/engine/gameStore';
-import { getBadgeKey, LEVEL_NUMBERS } from '@/engine/scoring';
+import { computeMaxScore, getBadgeKey, LEVEL_NUMBERS } from '@/engine/scoring';
 import { SoundFX } from '@/engine/sound';
 import {
   MONO_FONT,
@@ -33,7 +33,6 @@ import {
 const EMPTY_FLAG_IDS: string[] = [];
 const EMPTY_FLAG_SET = new Set<string>();
 const EMPTY_FLAG_NUMS: Record<string, number> = {};
-const CASE_NUMBERS = ['01', '02', '03', '04', '05', '06'];
 
 export default function WelcomeScreen() {
   const router = useRouter();
@@ -65,10 +64,10 @@ export default function WelcomeScreen() {
   const activeScenarios = scenarios.length > 0 ? scenarios : SCENARIOS;
   const completedCount = Object.keys(results).length;
   const hasProgress = completedCount > 0;
-  const maxScore = Math.max(1, activeScenarios.length * 2);
+  const maxScore = Math.max(1, computeMaxScore(activeScenarios));
   const rankKey = getBadgeKey(totalScore, maxScore);
 
-  const heroTargetTrack: TrackId = selectedPersona ?? 'ai';
+  const heroTargetTrack: TrackId = selectedPersona ?? 'chats';
 
   // Show the realistic courier SMS (or first scenario of active set) right in the hero
   const heroArtifactScenario =
@@ -86,16 +85,18 @@ export default function WelcomeScreen() {
     router.push(hasTimer ? '/briefing' : `/play/${lvl}`);
   };
 
-  const handleStartTrack = (trackId: TrackId) => {
-    if (trackId === 'basics') {
+  const handleStartTrack = (trackId: TrackId, startScenarioId?: string) => {
+    if (trackId === 'basics' && !startScenarioId) {
       const nextBasicsLvl: LevelNumber =
         LEVEL_NUMBERS.find((lvl) => !completedLevels[lvl]) ?? 1;
       handleStartLevel(nextBasicsLvl);
       return;
     }
     SoundFX.play('click');
-    prepareTrackQueue(trackId);
-    router.push(`/play/${trackId}`);
+    prepareTrackQueue(trackId, startScenarioId);
+    router.push(
+      startScenarioId ? `/play/${trackId}?scenario=${startScenarioId}` : `/play/${trackId}`
+    );
   };
 
   // Order tracks smoothly when user taps a persona chip (matching card comes first without hiding any track)
@@ -368,8 +369,9 @@ export default function WelcomeScreen() {
                 : Boolean(completedTracks[tr.id]) ||
                   (trackScns.length > 0 && trackScns.every((s) => Boolean(results[s.id])));
             const isMatched = selectedPersona === tr.id;
-            const isHighlightedCta = isMatched || (!selectedPersona && tr.id === 'ai');
+            const isHighlightedCta = isMatched || (!selectedPersona && tr.id === 'chats');
             const cardWidth = isTwoCol ? '48.2%' : '100%';
+            const trackOrderLabel = `${String(trIdx + 1).padStart(2, '0')} / ${String(TRACKS.length).padStart(2, '0')}`;
             const countLabel =
               trackScns.length === 1
                 ? t.scenarioSingular
@@ -388,7 +390,7 @@ export default function WelcomeScreen() {
                 <View style={styles.levelTopRow}>
                   <View style={styles.levelMetaGroup}>
                     <Text style={[styles.caseNumber, { fontFamily: MONO_FONT }]}>
-                      {CASE_NUMBERS[trIdx] ?? '00'} / 06
+                      {trackOrderLabel}
                     </Text>
                     <Text style={[styles.levelMetaText, { fontFamily: getBodyFont(lang, '400') }]}>
                       {countLabel}
@@ -500,11 +502,63 @@ export default function WelcomeScreen() {
                                 ]}
                               >
                                 {lvl}. {t.levels[lvl].title}
+                                {lvl === 1 ? ` · ${t.startHereTag}` : ''}
                               </Text>
                             </Pressable>
                           ))}
                         </View>
                       ) : null}
+                    </View>
+                  ) : trackScns.length > 0 ? (
+                    <View style={styles.trackScenariosList}>
+                      {trackScns.map((scn, sIdx) => {
+                        const done = Boolean(results[scn.id]);
+                        return (
+                          <Pressable
+                            key={scn.id}
+                            onPress={() => handleStartTrack(tr.id, scn.id)}
+                            accessibilityRole="button"
+                            style={({ pressed }) => [
+                              styles.trackScenarioRow,
+                              done && styles.trackScenarioRowDone,
+                              pressed && { opacity: 0.78 },
+                            ]}
+                          >
+                            <View style={styles.trackScenarioTextWrap}>
+                              <Text
+                                style={[
+                                  styles.trackScenarioTitle,
+                                  { fontFamily: getBodyFont(lang, '600') },
+                                ]}
+                                numberOfLines={2}
+                              >
+                                {loc(scn.learningObjective, lang)}
+                              </Text>
+                            </View>
+                            {sIdx === 0 ? (
+                              <View style={styles.startHerePill}>
+                                <Text
+                                  style={[
+                                    styles.startHerePillText,
+                                    { fontFamily: getBodyFont(lang, '700') },
+                                  ]}
+                                >
+                                  {t.startHereTag}
+                                </Text>
+                              </View>
+                            ) : done ? (
+                              <Text
+                                style={[
+                                  styles.trackScenarioDoneMark,
+                                  { fontFamily: getBodyFont(lang, '700') },
+                                ]}
+                              >
+                                ✓
+                              </Text>
+                            ) : null}
+                          </Pressable>
+                        );
+                      })}
                     </View>
                   ) : null}
                 </View>
@@ -984,6 +1038,50 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 2,
     transform: [{ rotate: '-2deg' }],
+  },
+  trackScenariosList: {
+    marginTop: 8,
+    gap: 6,
+  },
+  trackScenarioRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    borderRadius: RADII.xs,
+    borderWidth: 1,
+    borderColor: TOKENS.rule,
+    backgroundColor: TOKENS.surfaceSubtle,
+  },
+  trackScenarioRowDone: {
+    borderColor: TOKENS.success,
+    backgroundColor: TOKENS.successBg,
+  },
+  trackScenarioTextWrap: {
+    flex: 1,
+  },
+  trackScenarioTitle: {
+    fontSize: 12.5,
+    lineHeight: 17,
+    color: TOKENS.ink,
+  },
+  startHerePill: {
+    backgroundColor: TOKENS.warnBg,
+    borderWidth: 1,
+    borderColor: TOKENS.accent,
+    borderRadius: RADII.xs,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+  },
+  startHerePillText: {
+    fontSize: 10.5,
+    color: TOKENS.accentText,
+  },
+  trackScenarioDoneMark: {
+    fontSize: 12,
+    color: TOKENS.success,
   },
   recommendedChipText: {
     fontSize: 10,

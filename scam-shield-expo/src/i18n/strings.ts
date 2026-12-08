@@ -159,38 +159,36 @@ export const STRINGS = {
     trackSummaryTitle: '{{track}} completed',
     nextTrackBtn: 'Back to all tracks',
     facTracksLabel: 'Jump to Any Track',
-    facSourcesTitle: 'Pilot Scenario Sources & Pre-Release Verification',
-    facSourceVerified: 'Advisory pattern',
-    facSourcePending: 'Verify primary case/advisory',
+    facSourcesTitle: 'Scenario Sources & Pre-Release Verification',
+    facSourceVerified: 'Source URL',
+    facSourcePending: 'Needs verification',
+    startHereTag: 'Start here',
+    skipScenarioBtn: 'Skip / Exit',
+    sensitiveBannerText: 'Sensitive topic. Take your time or exit anytime. Real helpline: 1930 (cybercrime.gov.in)',
     tracks: {
-      ai: {
-        title: 'AI & deepfakes',
-        desc: 'Fake AI video interviews harvesting Aadhaar + blinking liveness video.',
-        persona: 'Job seeker / AI curiosity',
+      chats: {
+        title: 'Chats, games & dating',
+        desc: 'Discord QR hijacks, WhatsApp pairing codes, game-trade NCRP freezes & cafe bill traps.',
+        persona: 'Chats, games & dating',
       },
-      dating: {
-        title: 'Dating & extortion',
-        desc: 'Specific-venue metro dating café traps, inflated bills & intimidation.',
-        persona: 'Dating apps / meetups',
-      },
-      gaming: {
-        title: 'Gaming & Discord',
-        desc: '"Accidentally reported" Steam/Discord QR hijacks & BGMI/UPI NCRP freezes.',
-        persona: 'Gamer / Discord / BGMI',
-      },
-      social: {
-        title: 'Social & creator',
-        desc: 'Social media DM game/ticket trades triggering downstream bank account liens.',
-        persona: 'Instagram / social DMs',
+      careers: {
+        title: 'Jobs & careers',
+        desc: 'Fake AI liveness interviews, malicious coding test repos & overseas job traps.',
+        persona: 'Jobs & careers',
       },
       campus: {
-        title: 'Campus, dev & career',
-        desc: 'Malicious remote interview coding repos & predatory journal/grant fees.',
-        persona: 'Student / researcher / dev',
+        title: 'Study & campus',
+        desc: 'Predatory journal/scholarship fees & student mule bank account rentals.',
+        persona: 'Study & campus',
+      },
+      bills: {
+        title: 'Bills & fines',
+        desc: 'Fake utility support remote-access apps & WhatsApp e-challan APK traps.',
+        persona: 'Bills & fines',
       },
       basics: {
-        title: 'Everyday basics (Levels 1–9)',
-        desc: 'Core parcel SMS, KYC OTP, director WhatsApp, telecom IVR, QR & UPI habits.',
+        title: 'Everyday basics',
+        desc: 'All 9 core levels: parcel SMS, KYC OTP, director WhatsApp, telecom IVR, QR & UPI.',
         persona: 'Everyday basics',
       },
     }
@@ -351,39 +349,37 @@ export const STRINGS = {
     trackSummaryTitle: '{{track}} पूरा हुआ', /* [TRANSLATOR_CHECK] */
     nextTrackBtn: 'सभी श्रेणियों पर लौटें', /* [TRANSLATOR_CHECK] */
     facTracksLabel: 'किसी भी ट्रैक पर जाएँ', /* [TRANSLATOR_CHECK] */
-    facSourcesTitle: 'पायलट परिदृश्य स्रोत और सत्यापन स्थिति', /* [TRANSLATOR_CHECK] */
-    facSourceVerified: 'परामर्श पैटर्न', /* [TRANSLATOR_CHECK] */
-    facSourcePending: 'मूल स्रोत जाँच शेष', /* [TRANSLATOR_CHECK] */
+    facSourcesTitle: 'परिदृश्य स्रोत और सत्यापन स्थिति', /* [TRANSLATOR_CHECK] */
+    facSourceVerified: 'स्रोत URL', /* [TRANSLATOR_CHECK] */
+    facSourcePending: 'सत्यापन शेष', /* [TRANSLATOR_CHECK] */
+    startHereTag: 'यहाँ से शुरू करें', /* [TRANSLATOR_CHECK] */
+    skipScenarioBtn: 'छोड़ें / बाहर निकलें', /* [TRANSLATOR_CHECK] */
+    sensitiveBannerText: 'संवेदनशील विषय। आप कभी भी बाहर निकल सकते हैं। वास्तविक हेल्पलाइन: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
     tracks: {
-      ai: {
-        title: 'AI और डीपफेक', /* [TRANSLATOR_CHECK] */
-        desc: 'आधार व लाइव कैमरा बायोमेट्रिक चुराने वाले नकली AI वीडियो इंटरव्यू।', /* [TRANSLATOR_CHECK] */
-        persona: 'इंटर्नशिप / AI जोखिम', /* [TRANSLATOR_CHECK] */
+      chats: {
+        title: 'चैट, गेम और डेटिंग', /* [TRANSLATOR_CHECK] */
+        desc: 'Discord QR हाइजैक, WhatsApp पेयरिंग कोड, गेम ट्रेड NCRP फ़्रीज़ और कैफे बिल ट्रैप।', /* [TRANSLATOR_CHECK] */
+        persona: 'चैट, गेम और डेटिंग', /* [TRANSLATOR_CHECK] */
       },
-      dating: {
-        title: 'डेटिंग और वसूली', /* [TRANSLATOR_CHECK] */
-        desc: 'मेट्रो कैफे ट्रैप, बढ़ा हुआ बिल और झूठे पुलिस केस की धमकी।', /* [TRANSLATOR_CHECK] */
-        persona: 'डेटिंग ऐप्स / मुलाकात', /* [TRANSLATOR_CHECK] */
-      },
-      gaming: {
-        title: 'गेमिंग और Discord', /* [TRANSLATOR_CHECK] */
-        desc: '"गलती से रिपोर्ट" QR लॉगिन हाइजैक और गेम ट्रेड से NCRP बैंक फ़्रीज़।', /* [TRANSLATOR_CHECK] */
-        persona: 'गेमर / Discord / BGMI', /* [TRANSLATOR_CHECK] */
-      },
-      social: {
-        title: 'सोशल मीडिया और क्रिएटर', /* [TRANSLATOR_CHECK] */
-        desc: 'सोशल मीडिया DM गेम/टिकट डील से खाते पर NCRP बैंक लियन का खतरा।', /* [TRANSLATOR_CHECK] */
-        persona: 'Instagram / सोशल DM', /* [TRANSLATOR_CHECK] */
+      careers: {
+        title: 'नौकरी और करियर', /* [TRANSLATOR_CHECK] */
+        desc: 'नकली AI लाइवनेस इंटरव्यू, कोडिंग टेस्ट मैलवेयर और विदेश नौकरी जालसाज़ी।', /* [TRANSLATOR_CHECK] */
+        persona: 'नौकरी और करियर', /* [TRANSLATOR_CHECK] */
       },
       campus: {
-        title: 'कैंपस, कोड और शोध', /* [TRANSLATOR_CHECK] */
-        desc: 'इंटरव्यू टेस्ट रिपॉज़िटरी मैलवेयर और शिकारी जर्नल/स्कॉलरशिप शुल्क।', /* [TRANSLATOR_CHECK] */
-        persona: 'छात्र / शोधार्थी / डेव', /* [TRANSLATOR_CHECK] */
+        title: 'पढ़ाई और कैंपस', /* [TRANSLATOR_CHECK] */
+        desc: 'शिकारी जर्नल/स्कॉलरशिप शुल्क और छात्र म्यूल बैंक खाता किराया जाल।', /* [TRANSLATOR_CHECK] */
+        persona: 'पढ़ाई और कैंपस', /* [TRANSLATOR_CHECK] */
+      },
+      bills: {
+        title: 'बिल और जुर्माना', /* [TRANSLATOR_CHECK] */
+        desc: 'नकली बिजली सहायता रिमोट-एक्सेस ऐप और WhatsApp ई-चालान APK जाल।', /* [TRANSLATOR_CHECK] */
+        persona: 'बिल और जुर्माना', /* [TRANSLATOR_CHECK] */
       },
       basics: {
-        title: 'बुनियादी सुरक्षा (स्तर 1–9)', /* [TRANSLATOR_CHECK] */
-        desc: 'कूरियर SMS, KYC OTP, नकली अधिकारी कॉल, SIM व QR की रोज़मर्रा सुरक्षा।', /* [TRANSLATOR_CHECK] */
-        persona: 'रोज़मर्रा सुरक्षा', /* [TRANSLATOR_CHECK] */
+        title: 'बुनियादी सुरक्षा', /* [TRANSLATOR_CHECK] */
+        desc: 'सभी 9 मूल स्तर: कूरियर SMS, KYC OTP, नकली अधिकारी कॉल, SIM और UPI सुरक्षा।', /* [TRANSLATOR_CHECK] */
+        persona: 'बुनियादी सुरक्षा', /* [TRANSLATOR_CHECK] */
       },
     }
   },
@@ -543,38 +539,36 @@ export const STRINGS = {
     trackSummaryTitle: '{{track}} முடிந்தது', /* [TRANSLATOR_CHECK] */
     nextTrackBtn: 'அனைத்துப் பிரிவுகளுக்கும் திரும்பு', /* [TRANSLATOR_CHECK] */
     facTracksLabel: 'எந்தப் பிரிவுக்கும் செல்லவும்', /* [TRANSLATOR_CHECK] */
-    facSourcesTitle: 'பைலட் நிகழ்வு ஆதாரங்கள் & சரிபார்ப்பு', /* [TRANSLATOR_CHECK] */
-    facSourceVerified: 'ஆலோசனை முறை', /* [TRANSLATOR_CHECK] */
-    facSourcePending: 'முதன்மை ஆதாரச் சரிபார்ப்பு தேவை', /* [TRANSLATOR_CHECK] */
+    facSourcesTitle: 'நிகழ்வு ஆதாரங்கள் & சரிபார்ப்பு', /* [TRANSLATOR_CHECK] */
+    facSourceVerified: 'ஆதார URL', /* [TRANSLATOR_CHECK] */
+    facSourcePending: 'சரிபார்ப்பு தேவை', /* [TRANSLATOR_CHECK] */
+    startHereTag: 'இங்கே தொடங்குக', /* [TRANSLATOR_CHECK] */
+    skipScenarioBtn: 'தவிர்க்க / வெளியேறு', /* [TRANSLATOR_CHECK] */
+    sensitiveBannerText: 'உணர்திறன் மிக்க தலைப்பு. எப்போது வேண்டுமானாலும் வெளியேறலாம். உதவி எண்: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
     tracks: {
-      ai: {
-        title: 'AI & டீப்ஃபேக்', /* [TRANSLATOR_CHECK] */
-        desc: 'ஆதார் & நேரடி முகப் பதிவுகளைத் திருடும் போலி AI நேர்காணல்கள்.', /* [TRANSLATOR_CHECK] */
-        persona: 'வேலை தேடுவோர் / AI', /* [TRANSLATOR_CHECK] */
+      chats: {
+        title: 'அரட்டை, கேம் & டேட்டிங்', /* [TRANSLATOR_CHECK] */
+        desc: 'Discord QR திருட்டு, WhatsApp இணைப்பு குறியீடு, கேம் வர்த்தக NCRP முடக்கம் & கஃபே பில் பொறி.', /* [TRANSLATOR_CHECK] */
+        persona: 'அரட்டை, கேம் & டேட்டிங்', /* [TRANSLATOR_CHECK] */
       },
-      dating: {
-        title: 'டேட்டிங் & மிரட்டல்', /* [TRANSLATOR_CHECK] */
-        desc: 'குறிப்பிட்ட கஃபே பொறி, அதிக பில் & பொய் வழக்கு மிரட்டல்.', /* [TRANSLATOR_CHECK] */
-        persona: 'டேட்டிங் செயலிகள்', /* [TRANSLATOR_CHECK] */
-      },
-      gaming: {
-        title: 'கேமிங் & Discord', /* [TRANSLATOR_CHECK] */
-        desc: 'தவறான புகார் QR திருட்டு & விளையாட்டு வர்த்தகத்தால் NCRP வங்கி முடக்கம்.', /* [TRANSLATOR_CHECK] */
-        persona: 'கேமர் / Discord', /* [TRANSLATOR_CHECK] */
-      },
-      social: {
-        title: 'சமூக ஊடகம் & கிரியேட்டர்', /* [TRANSLATOR_CHECK] */
-        desc: 'சமூக ஊடக DM வர்த்தகத்தால் குடும்ப வங்கிக் கணக்கு முடக்க அபாயம்.', /* [TRANSLATOR_CHECK] */
-        persona: 'Instagram / சமூக DM', /* [TRANSLATOR_CHECK] */
+      careers: {
+        title: 'வேலை & தொழில்', /* [TRANSLATOR_CHECK] */
+        desc: 'போலி AI நேரலை நேர்காணல், குறியீடு மால்வேர் & வெளிநாட்டு வேலை மோசடி.', /* [TRANSLATOR_CHECK] */
+        persona: 'வேலை & தொழில்', /* [TRANSLATOR_CHECK] */
       },
       campus: {
-        title: 'வளாகம், குறியீடு & ஆய்வு', /* [TRANSLATOR_CHECK] */
-        desc: 'நேர்காணல் குறியீட்டு மால்வேர் & போலி ஆய்வு இதழ் / உதவித்தொகை.', /* [TRANSLATOR_CHECK] */
-        persona: 'மாணவர் / ஆய்வாளர் / டெவ்', /* [TRANSLATOR_CHECK] */
+        title: 'படிப்பு & வளாகம்', /* [TRANSLATOR_CHECK] */
+        desc: 'போலி ஆய்வு இதழ்/உதவித்தொகை கட்டணம் & மாணவர் மியூல் வங்கிக் கணக்கு வாடகை.', /* [TRANSLATOR_CHECK] */
+        persona: 'படிப்பு & வளாகம்', /* [TRANSLATOR_CHECK] */
+      },
+      bills: {
+        title: 'பில் & அபராதம்', /* [TRANSLATOR_CHECK] */
+        desc: 'போலி மின்சார உதவி ரிமோட் செயலி & WhatsApp ஈ-சலான் APK பொறிகள்.', /* [TRANSLATOR_CHECK] */
+        persona: 'பில் & அபராதம்', /* [TRANSLATOR_CHECK] */
       },
       basics: {
-        title: 'அடிப்படைப் பாதுகாப்பு (நிலை 1–9)', /* [TRANSLATOR_CHECK] */
-        desc: 'கூரியர் SMS, KYC OTP, தொலைத்தொடர்பு & UPI அன்றாடப் பழக்கங்கள்.', /* [TRANSLATOR_CHECK] */
+        title: 'அடிப்படைப் பாதுகாப்பு', /* [TRANSLATOR_CHECK] */
+        desc: 'அனைத்து 9 நிலைகள்: கூரியர் SMS, KYC OTP, தொலைத்தொடர்பு & UPI அன்றாடப் பழக்கங்கள்.', /* [TRANSLATOR_CHECK] */
         persona: 'அடிப்படைப் பாதுகாப்பு', /* [TRANSLATOR_CHECK] */
       },
     }

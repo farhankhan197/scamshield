@@ -98,7 +98,15 @@ export function computeTrackScore(
   );
 }
 
-export function getBadgeKey(totalScore: number, maxScore: number = 18): BadgeKey {
+export function computeMaxScore(scenarios: readonly Scenario[]): number {
+  return scenarios.length * 2;
+}
+
+export function computeLevelCount(scenarios: readonly Scenario[]): number {
+  return new Set(scenarios.map((s) => s.level).filter((l): l is LevelNumber => l !== undefined)).size;
+}
+
+export function getBadgeKey(totalScore: number, maxScore: number): BadgeKey {
   if (maxScore <= 0) return 'apprentice';
   const ratio = totalScore / maxScore;
   if (ratio >= 0.85) return 'pro';

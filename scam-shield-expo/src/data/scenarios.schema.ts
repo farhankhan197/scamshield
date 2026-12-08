@@ -2,7 +2,15 @@ import type { LanguageCode } from '../i18n/types';
 
 export type DeviceType = 'android' | 'iphone' | 'tablet' | 'laptop';
 export type LevelNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
-export type TrackId = 'basics' | 'ai' | 'dating' | 'gaming' | 'social' | 'campus';
+export type TrackId = 'chats' | 'careers' | 'campus' | 'bills' | 'basics';
+export type PressureType =
+  | 'urgency'
+  | 'fear'
+  | 'greed'
+  | 'romance'
+  | 'authority'
+  | 'shame';
+export type ScenarioIntensity = 'normal' | 'sensitive';
 export type ChannelType =
   | 'browser'
   | 'sms'
@@ -13,7 +21,8 @@ export type ChannelType =
   | 'social'
   | 'dating'
   | 'discord'
-  | 'repo';
+  | 'repo'
+  | 'remote_app';
 export type ScoreTier = 0 | 1 | 2;
 export type ActionType = 'safe' | 'cautious' | 'risky' | 'trap';
 
@@ -166,7 +175,13 @@ export interface Scenario {
   learningObjective: LocalizedText;
   courseModule: string;
   channel: ChannelType;
+  pressure?: PressureType;
+  intensity?: ScenarioIntensity;
   timedSeconds?: number;
+  safeSteps?: LocalizedText[];
+  reportTo?: LocalizedText[];
+  sources?: string[];
+  verify?: string[];
   deviceVariants: Record<DeviceType, DeviceVariantInfo>;
   base: ScenarioVariantPack;
   variant: ScenarioVariantPack;

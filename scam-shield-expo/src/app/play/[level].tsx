@@ -62,7 +62,10 @@ function makeSeededRng(seedText: string): () => number {
 
 export default function ScenarioStageScreen() {
   const router = useRouter();
-  const { level: rawLevel } = useLocalSearchParams<{ level?: string }>();
+  const { level: rawLevel, scenario: rawScenario } = useLocalSearchParams<{
+    level?: string;
+    scenario?: string;
+  }>();
   const {
     lang,
     t,
@@ -113,14 +116,14 @@ export default function ScenarioStageScreen() {
   useEffect(() => {
     if (scenarios.length === 0 || activeScenario) return;
     if (rawLevel && TRACK_IDS.includes(rawLevel as TrackId)) {
-      prepareTrackQueue(rawLevel as TrackId);
+      prepareTrackQueue(rawLevel as TrackId, rawScenario);
       return;
     }
     const parsed = Number(rawLevel) as LevelNumber;
     if (LEVEL_NUMBERS.includes(parsed)) {
       prepareLevelQueue(parsed);
     }
-  }, [activeScenario, prepareLevelQueue, prepareTrackQueue, rawLevel, scenarios.length]);
+  }, [activeScenario, prepareLevelQueue, prepareTrackQueue, rawLevel, rawScenario, scenarios.length]);
 
   const activeStep = useMemo(() => {
     if (!activeScenario) return null;
@@ -132,6 +135,9 @@ export default function ScenarioStageScreen() {
     return activeScenario.steps[currentStepId] ? currentStepId : activeScenario.startStep;
   }, [activeScenario, currentStepId]);
 
+  const isSensitive = activeScenario?.intensity === 'sensitive';
+  const effectiveTimedSeconds = isSensitive ? 0 : activeScenario?.timedSeconds ?? 0;
+
   useEffect(() => {
     if (!activeScenario || !scenarioKey) return;
     if (lastScenarioKeyRef.current === scenarioKey) return;
@@ -142,14 +148,14 @@ export default function ScenarioStageScreen() {
     setActiveClue(null);
     setTimerState({
       key: scenarioKey,
-      left: activeScenario.timedSeconds ?? 0,
+      left: effectiveTimedSeconds,
     });
-  }, [activeScenario, scenarioKey]);
+  }, [activeScenario, effectiveTimedSeconds, scenarioKey]);
 
   const timerLeft =
     timerState.key === scenarioKey
       ? timerState.left
-      : activeScenario?.timedSeconds ?? 0;
+      : effectiveTimedSeconds;
 
   useEffect(() => {
     if (!activeScenario || !activeStep || !scenarioKey) return;
@@ -196,7 +202,7 @@ export default function ScenarioStageScreen() {
     const id = setInterval(() => {
       setTimerState((prev) => {
         const current =
-          prev.key === scenarioKey ? prev.left : activeScenario.timedSeconds ?? 0;
+          prev.key === scenarioKey ? prev.left : effectiveTimedSeconds;
         if (current <= 1) {
           clearInterval(id);
           return { key: scenarioKey, left: 0 };
@@ -210,10 +216,10 @@ export default function ScenarioStageScreen() {
     }, 1000);
 
     return () => clearInterval(id);
-  }, [activeScenario?.timedSeconds, isPaused, scenarioKey, timerLeft]);
+  }, [effectiveTimedSeconds, isPaused, scenarioKey, timerLeft]);
 
   useEffect(() => {
-    if (!activeScenario?.timedSeconds || completedRef.current || !scenarioKey) return;
+    if (!activeScenario || !effectiveTimedSeconds || completedRef.current || !scenarioKey) return;
     if (timerState.key === scenarioKey && timerState.left === 0) {
       finishWithOutcome({
         score: 1,
@@ -323,7 +329,7 @@ export default function ScenarioStageScreen() {
           </View>
 
           <View style={styles.actionsRow}>
-            {activeScenario.timedSeconds ? (
+            {effectiveTimedSeconds > 0 ? (
               <View
                 style={[styles.timerPill, timerLeft <= 10 && styles.timerPillUrgent]}
               >
@@ -342,6 +348,19 @@ export default function ScenarioStageScreen() {
                 </Text>
               </View>
             ) : null}
+            {isSensitive ? (
+              <ArcadeButton
+                label={t.skipScenarioBtn}
+                variant="secondary"
+                compact
+                lang={lang}
+                reducedMotion={reducedMotion}
+                onPress={() => {
+                  SoundFX.play('click');
+                  router.replace('/');
+                }}
+              />
+            ) : null}
             <ArcadeButton
               label={t.pauseExitBtn}
               variant="secondary"
@@ -355,6 +374,23 @@ export default function ScenarioStageScreen() {
             />
           </View>
         </View>
+
+        {isSensitive ? (
+          <View
+            style={{
+              backgroundColor: TOKENS.warnBg,
+              borderRadius: RADII.sm,
+              paddingHorizontal: 12,
+              paddingVertical: 8,
+              borderWidth: 1,
+              borderColor: TOKENS.warn,
+            }}
+          >
+            <Text style={[{ fontSize: 13, color: TOKENS.ink }, { fontFamily: getBodyFont(lang, '600') }]}>
+              {t.sensitiveBannerText}
+            </Text>
+          </View>
+        ) : null}
 
         <AnimatedXPBar
           progress={progressRatio}

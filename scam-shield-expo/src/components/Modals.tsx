@@ -2,7 +2,6 @@ import React from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ArcadeButton } from '@/components/GameUI';
-import { PILOT_SCENARIOS } from '@/data/scenarios';
 import { interpolate, loc, type LevelNumber, type TrackId } from '@/data/scenarios.schema';
 import { TRACK_IDS } from '@/data/tracks';
 import { useGame } from '@/engine/gameStore';
@@ -24,6 +23,7 @@ export function ModalsHost({
   const {
     lang,
     t,
+    scenarios,
     modal,
     projectorMode,
     reducedMotion,
@@ -31,7 +31,6 @@ export function ModalsHost({
     closeModal,
     openModal,
     toggleProjector,
-    unlockAllLevels,
     resetSession,
   } = useGame();
 
@@ -190,7 +189,6 @@ export function ModalsHost({
                       key={lvl}
                       onPress={() => {
                         SoundFX.play('click');
-                        unlockAllLevels();
                         closeModal();
                         onJumpLevel?.(lvl);
                       }}
@@ -204,7 +202,6 @@ export function ModalsHost({
                   <Pressable
                     onPress={() => {
                       SoundFX.play('click');
-                      unlockAllLevels();
                       closeModal();
                       onJumpSummary?.();
                     }}
@@ -221,18 +218,30 @@ export function ModalsHost({
                 <Text style={[styles.analyticsTitle, { fontFamily: getDisplayFont(lang, '700') }]}>
                   {t.facSourcesTitle}
                 </Text>
-                {PILOT_SCENARIOS.map((scn) => (
-                  <View key={scn.id} style={styles.analyticsItem}>
-                    <Text style={[styles.analyticsRow, { fontFamily: getBodyFont(lang, '700') }]}>
-                      [{scn.courseModule}] {loc(scn.reveal.source.label, lang)} ({scn.reveal.source.type})
-                    </Text>
-                    {scn.reveal.source.verificationNote ? (
-                      <Text style={[styles.analyticsEmpty, { fontFamily: getBodyFont(lang, '400') }]}>
-                        {loc(scn.reveal.source.verificationNote, lang)}
+                {scenarios
+                  .filter((s) => Boolean(s.trackId || s.sources?.length || s.verify?.length))
+                  .map((scn) => (
+                    <View key={scn.id} style={styles.analyticsItem}>
+                      <Text style={[styles.analyticsRow, { fontFamily: getBodyFont(lang, '700') }]}>
+                        [{scn.id}] {loc(scn.reveal.source.label, lang)} ({scn.reveal.source.type})
                       </Text>
-                    ) : null}
-                  </View>
-                ))}
+                      {scn.sources && scn.sources.length > 0 ? (
+                        <Text style={[styles.analyticsEmpty, { fontFamily: getBodyFont(lang, '400') }]}>
+                          {t.facSourceVerified}: {scn.sources.join(' · ')}
+                        </Text>
+                      ) : null}
+                      {scn.verify && scn.verify.length > 0 ? (
+                        <Text style={[styles.analyticsEmpty, { color: TOKENS.danger, fontFamily: getBodyFont(lang, '600') }]}>
+                          {t.facSourcePending}: {scn.verify.join(' | ')}
+                        </Text>
+                      ) : null}
+                      {scn.reveal.source.verificationNote ? (
+                        <Text style={[styles.analyticsEmpty, { fontFamily: getBodyFont(lang, '400') }]}>
+                          {loc(scn.reveal.source.verificationNote, lang)}
+                        </Text>
+                      ) : null}
+                    </View>
+                  ))}
               </View>
 
               <View style={styles.analyticsBox}>

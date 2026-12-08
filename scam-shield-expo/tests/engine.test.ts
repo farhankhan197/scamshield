@@ -13,7 +13,9 @@ import {
   applyScenarioOutcome,
   buildLevelQueue,
   buildTrackQueue,
+  computeLevelCount,
   computeLevelScore,
+  computeMaxScore,
   computeTotalScore,
   computeTrackScore,
   getBadgeKey,
@@ -32,9 +34,19 @@ test('validateScenarios passes for all 33 scenarios (27 basics L1-9 + 6 pilot tr
       `Level ${lvl} should have 3 scenarios`
     );
   }
-  assert.equal(TRACKS.length, 6);
-  for (const tr of TRACKS) {
-    assert.ok(getTrackScenarios(tr.id, SCENARIOS).length >= 1, `Track ${tr.id} should have scenarios`);
+  assert.equal(TRACKS.length, 5);
+  assert.ok(getTrackScenarios('chats', SCENARIOS).length >= 1, 'Track chats should have scenarios');
+  assert.ok(getTrackScenarios('careers', SCENARIOS).length >= 1, 'Track careers should have scenarios');
+  assert.ok(getTrackScenarios('campus', SCENARIOS).length >= 1, 'Track campus should have scenarios');
+  assert.ok(getTrackScenarios('basics', SCENARIOS).length >= 27, 'Track basics should have all 27 L1-L9 scenarios');
+  assert.equal(computeLevelCount(SCENARIOS), 9);
+  assert.equal(computeMaxScore(SCENARIOS), SCENARIOS.length * 2);
+
+  const ids = SCENARIOS.map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length, 'Every scenario ID must be unique');
+  for (const s of SCENARIOS) {
+    assert.ok(Object.keys(s.steps).length >= 2, `${s.id} should have at least 2 steps`);
+    assert.ok(Boolean(s.variant?.brand), `${s.id} should define a replay variant`);
   }
 });
 
@@ -114,13 +126,13 @@ test('buildLevelQueue builds 3 non-retry items for a level', () => {
 });
 
 test('buildTrackQueue & computeTrackScore group scenarios by config track IDs cleanly', () => {
-  const campusScns = getTrackScenarios('campus', SCENARIOS);
-  const campusQ = buildTrackQueue(campusScns);
-  assert.equal(campusQ.length, 2);
-  assert.ok(campusQ.some((item) => item.scenarioId === 'scn_p5_dev_repo'));
-  assert.ok(campusQ.some((item) => item.scenarioId === 'scn_p6_predatory_journal'));
+  const careersScns = getTrackScenarios('careers', SCENARIOS);
+  const careersQ = buildTrackQueue(careersScns);
+  assert.equal(careersQ.length, 2);
+  assert.ok(careersQ.some((item) => item.scenarioId === 'scn_p1_ai_liveness'));
+  assert.ok(careersQ.some((item) => item.scenarioId === 'scn_p5_dev_repo'));
   assert.equal(
-    computeTrackScore(campusScns, {
+    computeTrackScore(careersScns, {
       scn_p5_dev_repo: {
         firstScore: 2,
         finalScore: 2,
@@ -133,6 +145,22 @@ test('buildTrackQueue & computeTrackScore group scenarios by config track IDs cl
     }),
     2
   );
+});
+
+test('legacy saved results & preferences remain backward-compatible', () => {
+  const legacyResults = {
+    scn_1_voucher_phish: {
+      firstScore: 2 as const,
+      finalScore: 2 as const,
+      retried: false,
+      masteredOnRetry: false,
+      timeMs: 5000,
+      inspectedCount: 2,
+      totalFlags: 3,
+    },
+  };
+  assert.equal(computeTotalScore(SCENARIOS, legacyResults), 2);
+  assert.equal(computeLevelScore(SCENARIOS, 1, legacyResults), 2);
 });
 
 test('applyScenarioOutcome queues variant retry on score 0 and masters on retry', () => {
@@ -205,10 +233,10 @@ test('computeTotalScore, computeLevelScore, and getBadgeKey compute accurate tie
   };
   assert.equal(computeLevelScore(SCENARIOS, 1, results), 3);
   assert.equal(computeTotalScore(SCENARIOS, results), 3);
-  assert.equal(getBadgeKey(5), 'apprentice');
-  assert.equal(getBadgeKey(9), 'defender');
-  assert.equal(getBadgeKey(13), 'spotter');
-  assert.equal(getBadgeKey(17), 'pro');
+  assert.equal(getBadgeKey(5, 18), 'apprentice');
+  assert.equal(getBadgeKey(9, 18), 'defender');
+  assert.equal(getBadgeKey(13, 18), 'spotter');
+  assert.equal(getBadgeKey(17, 18), 'pro');
   assert.equal(getBadgeKey(16, 18), 'pro');
   assert.equal(getBadgeKey(26, 30), 'pro');
   assert.equal(getBadgeKey(46, 54), 'pro');

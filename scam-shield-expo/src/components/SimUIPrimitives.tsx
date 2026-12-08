@@ -584,6 +584,181 @@ export function SimEmailInbox({
   );
 }
 
+// 7. Reusable APK / Unknown-Source Install Prompt Primitive (e-challan / remote-support / APK traps)
+export function SimInstallPrompt({
+  WrapRegion,
+  sharedProps,
+  lang,
+  warningTitle,
+  appName,
+  sourceNote,
+  regionKey,
+  permissionsHeading,
+  permissions,
+  cancelLabel,
+  installLabel,
+}: {
+  WrapRegion: RegionRenderer;
+  sharedProps: RegionSharedProps;
+  lang: LanguageCode;
+  warningTitle: string;
+  appName: string;
+  sourceNote?: string;
+  regionKey: string;
+  permissionsHeading: string;
+  permissions: string[];
+  cancelLabel: string;
+  installLabel: string;
+}) {
+  const fBody = (w: '400' | '600' | '700' = '400') => ({ fontFamily: getBodyFont(lang, w) });
+
+  return (
+    <View style={styles.installBg}>
+      <View style={styles.installCard}>
+        <View style={styles.installHeadRow}>
+          <WarnIcon color="#B91C1C" size={18} />
+          <Text style={[styles.installWarnTitle, fBody('700')]}>{warningTitle}</Text>
+        </View>
+        <Text style={[styles.installAppName, fBody('700')]}>{appName}</Text>
+        {sourceNote ? (
+          <Text style={[styles.installSourceNote, fBody('400')]}>{sourceNote}</Text>
+        ) : null}
+        <WrapRegion regionKey={regionKey} {...sharedProps} style={styles.installPermsBox}>
+          <Text style={[styles.installPermsHead, fBody('700')]}>{permissionsHeading}</Text>
+          {permissions.map((perm, idx) => (
+            <Text key={idx} style={[styles.installPermItem, fBody('400')]}>
+              • {perm}
+            </Text>
+          ))}
+        </WrapRegion>
+        <View style={styles.installBtnRow}>
+          <Text style={[styles.installCancelText, fBody('700')]}>{cancelLabel}</Text>
+          <View style={styles.installActionBtn}>
+            <Text style={[styles.installActionText, fBody('700')]}>{installLabel}</Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+// 8. Reusable Mock Browser Page Primitive (visible address bar, optional static camera guide, form fields)
+export function SimMockBrowserPage({
+  WrapRegion,
+  sharedProps,
+  lang,
+  url,
+  urlRegionKey,
+  title,
+  subtitle,
+  noticeText,
+  noticeRegionKey,
+  cameraGuideText,
+  cameraRegionKey,
+  fields,
+  ctaLabel,
+}: {
+  WrapRegion: RegionRenderer;
+  sharedProps: RegionSharedProps;
+  lang: LanguageCode;
+  url: string;
+  urlRegionKey?: string;
+  title: string;
+  subtitle?: string;
+  noticeText?: string;
+  noticeRegionKey?: string;
+  cameraGuideText?: string;
+  cameraRegionKey?: string;
+  fields: {
+    label: string;
+    placeholder: string;
+    regionKey?: string;
+  }[];
+  ctaLabel: string;
+}) {
+  const fBody = (w: '400' | '600' | '700' = '400') => ({ fontFamily: getBodyFont(lang, w) });
+
+  return (
+    <View style={[styles.fill, { backgroundColor: COLORS.white }]}>
+      <View style={styles.browserAddressWrap}>
+        {urlRegionKey ? (
+          <WrapRegion regionKey={urlRegionKey} {...sharedProps} style={styles.browserUrlPill}>
+            <LockIcon color="#64748B" size={12} />
+            <Text style={[styles.browserUrlText, fBody('600')]} numberOfLines={1}>
+              {url}
+            </Text>
+          </WrapRegion>
+        ) : (
+          <View style={styles.browserUrlPill}>
+            <LockIcon color="#64748B" size={12} />
+            <Text style={[styles.browserUrlText, fBody('600')]} numberOfLines={1}>
+              {url}
+            </Text>
+          </View>
+        )}
+      </View>
+
+      <View style={styles.browserBody}>
+        <Text style={[styles.browserTitle, fBody('700')]}>{title}</Text>
+        {subtitle ? (
+          <Text style={[styles.browserSub, fBody('400')]}>{subtitle}</Text>
+        ) : null}
+
+        {noticeText ? (
+          noticeRegionKey ? (
+            <WrapRegion regionKey={noticeRegionKey} {...sharedProps} style={styles.browserNoticeBox}>
+              <Text style={[styles.browserNoticeText, fBody('600')]}>{noticeText}</Text>
+            </WrapRegion>
+          ) : (
+            <View style={styles.browserNoticeBox}>
+              <Text style={[styles.browserNoticeText, fBody('600')]}>{noticeText}</Text>
+            </View>
+          )
+        ) : null}
+
+        {cameraGuideText ? (
+          cameraRegionKey ? (
+            <WrapRegion regionKey={cameraRegionKey} {...sharedProps} style={styles.staticCameraGuide}>
+              <View style={styles.staticCameraOval} />
+              <Text style={[styles.staticCameraText, fBody('600')]}>{cameraGuideText}</Text>
+            </WrapRegion>
+          ) : (
+            <View style={styles.staticCameraGuide}>
+              <View style={styles.staticCameraOval} />
+              <Text style={[styles.staticCameraText, fBody('600')]}>{cameraGuideText}</Text>
+            </View>
+          )
+        ) : null}
+
+        <View style={styles.browserFieldsWrap}>
+          {fields.map((fld, idx) => (
+            <View key={idx} style={styles.browserFieldGroup}>
+              <Text style={[styles.browserFieldLabel, fBody('600')]}>{fld.label}</Text>
+              {fld.regionKey ? (
+                <WrapRegion regionKey={fld.regionKey} {...sharedProps} style={styles.browserFieldMock}>
+                  <Text style={[styles.browserFieldPlaceholder, fBody('400')]}>
+                    {fld.placeholder}
+                  </Text>
+                </WrapRegion>
+              ) : (
+                <View style={styles.browserFieldMock}>
+                  <Text style={[styles.browserFieldPlaceholder, fBody('400')]}>
+                    {fld.placeholder}
+                  </Text>
+                </View>
+              )}
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.browserCtaBtn}>
+          <Text style={[styles.browserCtaText, fBody('700')]}>{ctaLabel}</Text>
+        </View>
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   fill: {
     flex: 1,
@@ -1019,5 +1194,176 @@ const styles = StyleSheet.create({
   mailCtaText: {
     color: COLORS.white,
     fontSize: 11.5,
+  },
+  installBg: {
+    flex: 1,
+    backgroundColor: '#F1F5F9',
+    justifyContent: 'center',
+    padding: 12,
+  },
+  installCard: {
+    backgroundColor: COLORS.white,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    padding: 12,
+    gap: 8,
+  },
+  installHeadRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  installWarnTitle: {
+    fontSize: 11.5,
+    color: '#B91C1C',
+    flex: 1,
+  },
+  installAppName: {
+    fontSize: 13.5,
+    color: '#0F172A',
+  },
+  installSourceNote: {
+    fontSize: 11,
+    color: '#475569',
+  },
+  installPermsBox: {
+    backgroundColor: '#FEF2F2',
+    borderWidth: 1,
+    borderColor: '#FCA5A5',
+    borderRadius: 8,
+    padding: 9,
+    gap: 4,
+  },
+  installPermsHead: {
+    fontSize: 11.5,
+    color: '#991B1B',
+  },
+  installPermItem: {
+    fontSize: 11,
+    color: '#1E293B',
+    lineHeight: 16,
+  },
+  installBtnRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    gap: 12,
+    marginTop: 4,
+  },
+  installCancelText: {
+    fontSize: 11.5,
+    color: '#475569',
+  },
+  installActionBtn: {
+    backgroundColor: '#B91C1C',
+    borderRadius: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  installActionText: {
+    color: COLORS.white,
+    fontSize: 11.5,
+  },
+  browserAddressWrap: {
+    backgroundColor: '#E2E8F0',
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderBottomWidth: 1,
+    borderBottomColor: '#CBD5E1',
+  },
+  browserUrlPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: COLORS.white,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+  },
+  browserUrlText: {
+    fontSize: 11,
+    color: '#0F172A',
+    flex: 1,
+  },
+  browserBody: {
+    padding: 12,
+    gap: 8,
+  },
+  browserTitle: {
+    fontSize: 14,
+    color: '#0F172A',
+  },
+  browserSub: {
+    fontSize: 11.5,
+    color: '#475569',
+    lineHeight: 16,
+  },
+  browserNoticeBox: {
+    backgroundColor: '#FEF3C7',
+    borderWidth: 1,
+    borderColor: '#F59E0B',
+    borderRadius: 8,
+    padding: 8,
+  },
+  browserNoticeText: {
+    fontSize: 11.5,
+    color: '#92400E',
+    lineHeight: 16,
+  },
+  staticCameraGuide: {
+    backgroundColor: '#0F172A',
+    borderRadius: 10,
+    padding: 10,
+    alignItems: 'center',
+    gap: 6,
+  },
+  staticCameraOval: {
+    width: 44,
+    height: 54,
+    borderRadius: 22,
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: '#94A3B8',
+  },
+  staticCameraText: {
+    fontSize: 11,
+    color: '#E2E8F0',
+    textAlign: 'center',
+  },
+  browserFieldsWrap: {
+    gap: 7,
+  },
+  browserFieldGroup: {
+    gap: 3,
+  },
+  browserFieldLabel: {
+    fontSize: 11,
+    color: '#334155',
+  },
+  browserFieldMock: {
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+  },
+  browserFieldPlaceholder: {
+    fontSize: 11.5,
+    color: '#64748B',
+  },
+  browserCtaBtn: {
+    backgroundColor: '#1D4ED8',
+    borderRadius: 8,
+    paddingVertical: 8,
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  browserCtaText: {
+    color: COLORS.white,
+    fontSize: 12,
   },
 });

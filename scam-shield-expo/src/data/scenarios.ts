@@ -5959,7 +5959,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   // #1 AI Research / Internship Liveness & Biometric KYC Harvest (Track: AI & deepfakes)
   {
     id: 'scn_p1_ai_liveness',
-    trackId: 'ai',
+    trackId: 'careers',
     courseModule: '10.1',
     channel: 'social',
     learningObjective: {
@@ -6280,7 +6280,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   // #5 Dating App -> Specific Venue "Cafe Trap" (Track: Dating & extortion)
   {
     id: 'scn_p2_dating_cafe',
-    trackId: 'dating',
+    trackId: 'chats',
     courseModule: '11.1',
     channel: 'dating',
     learningObjective: {
@@ -6617,7 +6617,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   // #8 Discord/Steam "Accidentally Reported You" & QR Token Hijack (Track: Gaming & Discord)
   {
     id: 'scn_p3_discord_qr',
-    trackId: 'gaming',
+    trackId: 'chats',
     courseModule: '12.1',
     channel: 'discord',
     learningObjective: {
@@ -6938,7 +6938,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   // #9 BGMI/Free Fire Cheap UC, Account Trade & NCRP Bank-Freeze Chain (Tracks: Gaming & Discord / Social & creator)
   {
     id: 'scn_p4_bgmi_ncrp',
-    trackId: 'gaming',
+    trackId: 'chats',
     courseModule: '12.2',
     channel: 'social',
     learningObjective: {
@@ -7259,7 +7259,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   // #13 Malicious AI/Web3 Interview Coding Test Repo (Track: Campus, dev & career)
   {
     id: 'scn_p5_dev_repo',
-    trackId: 'campus',
+    trackId: 'careers',
     courseModule: '13.1',
     channel: 'repo',
     learningObjective: {

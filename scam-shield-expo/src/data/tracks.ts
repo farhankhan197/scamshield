@@ -5,50 +5,59 @@ export interface TrackConfig {
   order: number;
   /** Permanent scenario IDs in config-controlled sequence (never derived from level numbers). */
   scenarioIds?: readonly string[];
-  /** Legacy level numbers grouped under this track (used for Everyday Basics L1-L9). */
+  /** Legacy level numbers grouped under this track (used for Everyday basics L1-L9). */
   levels?: readonly LevelNumber[];
   /** Optional first-launch persona match tag for the one-tap selector. */
-  personaKey: 'ai' | 'dating' | 'gaming' | 'social' | 'campus' | 'basics';
+  personaKey: TrackId;
 }
 
 /**
- * Authoritative curriculum track configuration.
+ * Authoritative 5-track curriculum configuration.
  * Reordering tracks or reassigning scenarios happens strictly here without breaking saved scenario IDs.
  */
 export const TRACKS: readonly TrackConfig[] = [
   {
-    id: 'ai',
+    id: 'chats',
     order: 1,
-    scenarioIds: ['scn_p1_ai_liveness'],
-    personaKey: 'ai',
+    scenarioIds: [
+      'scn_p3_discord_qr',
+      'scn_p4_bgmi_ncrp',
+      'whatsapp-ghost-pairing',
+      'scn_p2_dating_cafe',
+    ],
+    personaKey: 'chats',
   },
   {
-    id: 'dating',
+    id: 'careers',
     order: 2,
-    scenarioIds: ['scn_p2_dating_cafe'],
-    personaKey: 'dating',
-  },
-  {
-    id: 'gaming',
-    order: 3,
-    scenarioIds: ['scn_p3_discord_qr', 'scn_p4_bgmi_ncrp'],
-    personaKey: 'gaming',
-  },
-  {
-    id: 'social',
-    order: 4,
-    scenarioIds: ['scn_p4_bgmi_ncrp'],
-    personaKey: 'social',
+    scenarioIds: [
+      'scn_p1_ai_liveness',
+      'scn_p5_dev_repo',
+      'overseas-job-offer',
+    ],
+    personaKey: 'careers',
   },
   {
     id: 'campus',
-    order: 5,
-    scenarioIds: ['scn_p5_dev_repo', 'scn_p6_predatory_journal'],
+    order: 3,
+    scenarioIds: [
+      'scn_p6_predatory_journal',
+      'mule-account-rental',
+    ],
     personaKey: 'campus',
   },
   {
+    id: 'bills',
+    order: 4,
+    scenarioIds: [
+      'fake-customer-care-remote-access',
+      'fake-echallan-apk',
+    ],
+    personaKey: 'bills',
+  },
+  {
     id: 'basics',
-    order: 6,
+    order: 5,
     levels: [1, 2, 3, 4, 5, 6, 7, 8, 9],
     personaKey: 'basics',
   },

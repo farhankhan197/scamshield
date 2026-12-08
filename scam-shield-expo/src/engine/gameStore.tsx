@@ -22,7 +22,6 @@ import {
   buildLevelQueue,
   buildTrackQueue,
   computeTotalScore,
-  MAX_LEVEL,
   type MissedFlagEntry,
   type QueueItem,
   type ScenarioResultRecord,
@@ -55,11 +54,10 @@ const INITIAL_COMPLETED_LEVELS: Record<LevelNumber, boolean> = {
 };
 
 const INITIAL_COMPLETED_TRACKS: Record<TrackId, boolean> = {
-  ai: false,
-  dating: false,
-  gaming: false,
-  social: false,
+  chats: false,
+  careers: false,
   campus: false,
+  bills: false,
   basics: false,
 };
 
@@ -73,7 +71,6 @@ interface GameContextValue {
   projectorMode: boolean;
   reducedMotion: boolean;
   selectedPersona: TrackId | null;
-  unlockedLevel: LevelNumber;
   completedLevels: Record<LevelNumber, boolean>;
   completedTracks: Record<TrackId, boolean>;
   currentLevel: LevelNumber;
@@ -97,9 +94,8 @@ interface GameContextValue {
   toggleProjector: () => void;
   openModal: (kind: ModalKind) => void;
   closeModal: () => void;
-  unlockAllLevels: () => void;
   prepareLevelQueue: (lvl: LevelNumber) => QueueItem[];
-  prepareTrackQueue: (trackId: TrackId) => QueueItem[];
+  prepareTrackQueue: (trackId: TrackId, startScenarioId?: string) => QueueItem[];
   markFlagInspected: (flagId: string) => void;
   advanceToStep: (nextStepId: string) => void;
   recordOutcome: (params: {
@@ -150,8 +146,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   // Accessibility: reduced motion
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  // Anonymous in-memory session state (all tracks & levels unlocked from start)
-  const [unlockedLevel, setUnlockedLevel] = useState<LevelNumber>(MAX_LEVEL);
+  // Anonymous in-memory session state (all tracks & levels playable with zero gating)
   const [completedLevels, setCompletedLevels] = useState<Record<LevelNumber, boolean>>(
     INITIAL_COMPLETED_LEVELS
   );
@@ -275,10 +270,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     setIsPaused(false);
   }, []);
 
-  const unlockAllLevels = useCallback(() => {
-    setUnlockedLevel(MAX_LEVEL);
-  }, []);
-
   const prepareLevelQueue = useCallback(
     (lvl: LevelNumber): QueueItem[] => {
       const q = buildLevelQueue(scenarios, lvl);
@@ -296,8 +287,20 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   );
 
   const prepareTrackQueue = useCallback(
-    (trackId: TrackId): QueueItem[] => {
-      const q = buildTrackQueue(getTrackScenarios(trackId, scenarios));
+    (trackId: TrackId, startScenarioId?: string): QueueItem[] => {
+      const trackScns = getTrackScenarios(trackId, scenarios);
+      let q: QueueItem[];
+      if (startScenarioId && trackScns.some((s) => s.id === startScenarioId)) {
+        const picked = trackScns.find((s) => s.id === startScenarioId)!;
+        const rest = trackScns.filter((s) => s.id !== startScenarioId);
+        q = [picked, ...rest].map((s) => ({
+          scenarioId: s.id,
+          useVariant: false,
+          isRetry: false,
+        }));
+      } else {
+        q = buildTrackQueue(trackScns);
+      }
       setActiveTrackId(trackId);
       const firstScn = q[0] ? scenarios.find((s) => s.id === q[0].scenarioId) : null;
       setCurrentLevel(firstScn?.level ?? 1);
@@ -375,7 +378,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   }, [activeTrackId, currentLevel, levelQueue, queueIndex, scenarios]);
 
   const resetSession = useCallback(() => {
-    setUnlockedLevel(MAX_LEVEL);
     setCompletedLevels(INITIAL_COMPLETED_LEVELS);
     setCompletedTracks(INITIAL_COMPLETED_TRACKS);
     setCurrentLevel(1);
@@ -419,7 +421,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       projectorMode,
       reducedMotion,
       selectedPersona,
-      unlockedLevel,
       completedLevels,
       completedTracks,
       currentLevel,
@@ -443,7 +444,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       toggleProjector,
       openModal,
       closeModal,
-      unlockAllLevels,
       prepareLevelQueue,
       prepareTrackQueue,
       markFlagInspected,
@@ -462,7 +462,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       projectorMode,
       reducedMotion,
       selectedPersona,
-      unlockedLevel,
       completedLevels,
       completedTracks,
       currentLevel,
@@ -486,7 +485,6 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       toggleProjector,
       openModal,
       closeModal,
-      unlockAllLevels,
       prepareLevelQueue,
       prepareTrackQueue,
       markFlagInspected,
