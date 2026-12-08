@@ -173,6 +173,7 @@ export interface Scenario {
   id: string;
   level?: LevelNumber;
   trackId?: TrackId;
+  teaser?: LocalizedText;
   learningObjective: LocalizedText;
   courseModule: string;
   channel: ChannelType;

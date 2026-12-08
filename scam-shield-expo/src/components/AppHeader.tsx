@@ -65,13 +65,14 @@ export function AppHeader() {
                   fontFamily: getDisplayFont(lang, '700'),
                   fontSize: projectorMode ? 20 : 18,
                 },
+                lang !== 'en' && { letterSpacing: 0, textTransform: 'none' },
               ]}
               numberOfLines={1}
             >
               {t.appTitle}
             </Text>
             {showDivision ? (
-              <MiniLabel style={styles.brandSub} numberOfLines={1}>
+              <MiniLabel lang="en" style={styles.brandSub} numberOfLines={1}>
                 {t.division}
               </MiniLabel>
             ) : null}
@@ -164,7 +165,13 @@ export function AppHeader() {
                 ];
               }}
             >
-              <Text style={[styles.textLinkLabel, { fontFamily: getBodyFont(lang, '500') }]}>
+              <Text
+                style={[
+                  styles.textLinkLabel,
+                  { fontFamily: getBodyFont(lang, '500') },
+                  lang !== 'en' && { textTransform: 'none' },
+                ]}
+              >
                 {t.facilitatorBtn}
               </Text>
             </Pressable>

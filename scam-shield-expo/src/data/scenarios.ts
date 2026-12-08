@@ -5961,6 +5961,11 @@ export const PILOT_SCENARIOS: Scenario[] = [
     id: 'scn_p1_ai_liveness',
     trackId: 'careers',
     translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Recruiter sent an AI video screening link',
+      hi: 'रिक्रूटर ने AI वीडियो स्क्रीनिंग लिंक भेजा',
+      ta: 'நிறுவனர் AI வீடியோ தேர்வு இணைப்பை அனுப்பினார்',
+    },
     courseModule: '10.1',
     channel: 'social',
     learningObjective: {
@@ -6283,6 +6288,11 @@ export const PILOT_SCENARIOS: Scenario[] = [
     id: 'scn_p2_dating_cafe',
     trackId: 'chats',
     translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'A new match insists on one small cafe',
+      hi: 'नया मैच सिर्फ एक खास कैफे में मिलने की ज़िद करता है',
+      ta: 'புதிய இணைப்பு ஒரு குறிப்பிட்ட கஃபேயில் மட்டும் சந்திக்கச் சொல்கிறது',
+    },
     courseModule: '11.1',
     channel: 'dating',
     learningObjective: {
@@ -6621,6 +6631,11 @@ export const PILOT_SCENARIOS: Scenario[] = [
     id: 'scn_p3_discord_qr',
     trackId: 'chats',
     translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Friend says they reported my account by mistake',
+      hi: 'दोस्त का संदेश कि उसने गलती से मेरे खाते की रिपोर्ट कर दी',
+      ta: 'நண்பர் என் கணக்கைத் தவறாகப் புகாரளித்ததாகச் சொல்கிறார்',
+    },
     courseModule: '12.1',
     channel: 'discord',
     learningObjective: {
@@ -6943,6 +6958,11 @@ export const PILOT_SCENARIOS: Scenario[] = [
     id: 'scn_p4_bgmi_ncrp',
     trackId: 'chats',
     translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Someone wants to buy my game ID via UPI',
+      hi: 'कोई UPI से मेरी गेम ID खरीदना चाहता है',
+      ta: 'ஒருவர் UPI வழியாக என் கேம் ID-ஐ வாங்க விரும்புகிறார்',
+    },
     courseModule: '12.2',
     channel: 'social',
     learningObjective: {
@@ -7265,6 +7285,11 @@ export const PILOT_SCENARIOS: Scenario[] = [
     id: 'scn_p5_dev_repo',
     trackId: 'careers',
     translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Startup CTO sent a 1-hour repo coding test',
+      hi: 'स्टार्टअप CTO ने 1 घंटे का रिपो कोडिंग टेस्ट भेजा',
+      ta: 'ஸ்டார்ட்அப் CTO 1 மணி நேர குறியீட்டுத் தேர்வு அனுப்பினார்',
+    },
     courseModule: '13.1',
     channel: 'repo',
     learningObjective: {
@@ -7587,6 +7612,11 @@ export const PILOT_SCENARIOS: Scenario[] = [
     id: 'scn_p6_predatory_journal',
     trackId: 'campus',
     translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Email offers 48-hour indexed paper review',
+      hi: 'ईमेल में 48 घंटे में पेपर इंडेक्स करने का प्रस्ताव आया',
+      ta: 'மின்னஞ்சலில் 48 மணி நேரத்தில் ஆய்வுக் கட்டுரை மதிப்பாய்வு வாய்ப்பு',
+    },
     courseModule: '14.1',
     channel: 'email',
     learningObjective: {

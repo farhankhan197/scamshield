@@ -17,9 +17,9 @@ export const STRINGS = {
     footerPrivacy: 'Practice only — nothing you type here leaves this device.',
     footerHelpline: 'Real fraud helpline: 1930 · cybercrime.gov.in',
 
-    heroTitle: 'A "courier" just texted you a link. What now?',
-    heroLead: 'Practice with real scams going around India — fake parcel fees, KYC blocks, and UPI payment tricks — before a real one catches you off guard.',
-    heroBadge1: 'Works offline',
+    heroTitle: 'A “courier” just texted you a link. What now?',
+    heroLead: 'Practice with real scams going around India, including fake parcel fees, KYC blocks, and UPI payment tricks, before a real one catches you off guard.',
+    heroBadge1: 'No sign-up',
     heroBadge2: 'No blame',
     heroBadge3: 'Real Indian scams',
     heroCardTitle: 'How a round works',
@@ -74,7 +74,7 @@ export const STRINGS = {
     closeClueBtn: 'Close',
     timeRemaining: 'Time left: {{sec}}s',
     timeoutTitle: 'Time ran out under pressure!',
-    timeoutSummary: 'Scammers use countdowns to rush your judgement. Stepping back without giving away details kept you safe — verifying or reporting makes it even stronger.',
+    timeoutSummary: 'Scammers use countdowns to rush your judgement. Stepping back without giving away details kept you safe, and verifying or reporting makes it even stronger.',
 
     revealHeading: 'Replay & Reveal',
     redFlagCounter: 'Red Flag {{idx}} of {{total}}',
@@ -168,17 +168,17 @@ export const STRINGS = {
     tracks: {
       chats: {
         title: 'Chats, games & dating',
-        desc: 'Discord QR hijacks, WhatsApp pairing codes, game-trade NCRP freezes & cafe bill traps.',
+        desc: 'Friend DM QR requests, game ID UPI trades & specific cafe meetups.',
         persona: 'Chats, games & dating',
       },
       careers: {
         title: 'Jobs & careers',
-        desc: 'Fake AI liveness interviews, malicious coding test repos & overseas job traps.',
+        desc: 'AI video screening links & take-home repo coding tests.',
         persona: 'Jobs & careers',
       },
       campus: {
         title: 'Study & campus',
-        desc: 'Predatory journal/scholarship fees & student mule bank account rentals.',
+        desc: 'Express 48-hour journal review invitations & scholarship fee prompts.',
         persona: 'Study & campus',
       },
       bills: {
@@ -207,9 +207,9 @@ export const STRINGS = {
     footerPrivacy: 'अभ्यास के लिए: आपका कोई भी डेटा सेव नहीं होता।', /* [TRANSLATOR_CHECK] */
     footerHelpline: 'धोखाधड़ी हेल्पलाइन: 1930 · cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
 
-    heroTitle: 'किसी "कूरियर" ने अभी लिंक भेजा है। अब क्या करें?', /* [TRANSLATOR_CHECK] */
-    heroLead: 'नकली पार्सल शुल्क, KYC बंद होने की धमकी और UPI झाँसे — देश में चल रहे असली जैसे संदेशों को टैप करने से पहले परखें।', /* [TRANSLATOR_CHECK] */
-    heroBadge1: 'ऑफ़लाइन चलता है', /* [TRANSLATOR_CHECK] */
+    heroTitle: 'किसी “कूरियर” ने अभी लिंक भेजा है। अब क्या करें?', /* [TRANSLATOR_CHECK] */
+    heroLead: 'नकली पार्सल शुल्क, KYC बंद होने की धमकी और UPI झाँसे जैसे असली दिखने वाले संदेशों को टैप करने से पहले परखें।', /* [TRANSLATOR_CHECK] */
+    heroBadge1: 'बिना लॉग-इन', /* [TRANSLATOR_CHECK] */
     heroBadge2: 'कोई दोष नहीं', /* [TRANSLATOR_CHECK] */
     heroBadge3: 'असली भारतीय झाँसे', /* [TRANSLATOR_CHECK] */
     heroCardTitle: 'अभ्यास कैसे चलता है', /* [TRANSLATOR_CHECK] */
@@ -264,7 +264,7 @@ export const STRINGS = {
     closeClueBtn: 'बंद करें', /* [TRANSLATOR_CHECK] */
     timeRemaining: 'शेष समय: {{sec}}s', /* [TRANSLATOR_CHECK] */
     timeoutTitle: 'जल्दबाज़ी के दबाव में समय समाप्त!', /* [TRANSLATOR_CHECK] */
-    timeoutSummary: 'ठग जानबूझकर जल्दबाज़ी करवाते हैं। बिना जानकारी दिए रुक जाना सुरक्षित कदम था — पुष्टि या रिपोर्ट करना इसे और मज़बूत बनाता है।', /* [TRANSLATOR_CHECK] */
+    timeoutSummary: 'ठग जानबूझकर जल्दबाज़ी करवाते हैं। बिना जानकारी दिए रुक जाना सुरक्षित कदम था, और पुष्टि या रिपोर्ट करना इसे और मज़बूत बनाता है।', /* [TRANSLATOR_CHECK] */
 
     revealHeading: 'रीप्ले और खुलासा', /* [TRANSLATOR_CHECK] */
     redFlagCounter: 'खतरे का संकेत {{idx}} / {{total}}', /* [TRANSLATOR_CHECK] */
@@ -358,17 +358,17 @@ export const STRINGS = {
     tracks: {
       chats: {
         title: 'चैट, गेम और डेटिंग', /* [TRANSLATOR_CHECK] */
-        desc: 'Discord QR हाइजैक, WhatsApp पेयरिंग कोड, गेम ट्रेड NCRP फ़्रीज़ और कैफे बिल ट्रैप।', /* [TRANSLATOR_CHECK] */
+        desc: 'दोस्त के DM से QR अनुरोध, गेम ID UPI सौदे और खास कैफे मुलाकातें।', /* [TRANSLATOR_CHECK] */
         persona: 'चैट, गेम और डेटिंग', /* [TRANSLATOR_CHECK] */
       },
       careers: {
         title: 'नौकरी और करियर', /* [TRANSLATOR_CHECK] */
-        desc: 'नकली AI लाइवनेस इंटरव्यू, कोडिंग टेस्ट मैलवेयर और विदेश नौकरी जालसाज़ी।', /* [TRANSLATOR_CHECK] */
+        desc: 'AI वीडियो स्क्रीनिंग लिंक और टेक-होम कोडिंग टेस्ट रिपो।', /* [TRANSLATOR_CHECK] */
         persona: 'नौकरी और करियर', /* [TRANSLATOR_CHECK] */
       },
       campus: {
         title: 'पढ़ाई और कैंपस', /* [TRANSLATOR_CHECK] */
-        desc: 'शिकारी जर्नल/स्कॉलरशिप शुल्क और छात्र म्यूल बैंक खाता किराया जाल।', /* [TRANSLATOR_CHECK] */
+        desc: '48 घंटे में जर्नल समीक्षा के निमंत्रण और स्कॉलरशिप शुल्क पृष्ठ।', /* [TRANSLATOR_CHECK] */
         persona: 'पढ़ाई और कैंपस', /* [TRANSLATOR_CHECK] */
       },
       bills: {
@@ -397,9 +397,9 @@ export const STRINGS = {
     footerPrivacy: 'பயிற்சி மட்டுமே: நீங்கள் இங்கு தட்டச்சு செய்யும் எதுவும் சேமிக்கப்படாது.', /* [TRANSLATOR_CHECK] */
     footerHelpline: 'மோசடி உதவி எண்: 1930 · cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
 
-    heroTitle: 'ஒரு "கூரியர்" மெசேஜில் லிங்க் வந்துள்ளது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
-    heroLead: 'போலி பார்சல் கட்டணம், KYC மிரட்டல், UPI பொறி — இந்தியாவில் நடக்கும் மோசடிச் செய்திகளைத் தட்டும் முன் சரிபார்க்கப் பழகுங்கள்.', /* [TRANSLATOR_CHECK] */
-    heroBadge1: 'ஆஃப்லைனில் இயங்கும்', /* [TRANSLATOR_CHECK] */
+    heroTitle: 'ஒரு “கூரியர்” மெசேஜில் லிங்க் வந்துள்ளது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+    heroLead: 'போலி பார்சல் கட்டணம், KYC மிரட்டல், UPI பொறி போன்ற இந்தியாவில் நடக்கும் மோசடிச் செய்திகளைத் தட்டும் முன் சரிபார்க்கப் பழகுங்கள்.', /* [TRANSLATOR_CHECK] */
+    heroBadge1: 'பதிவு தேவையில்லை', /* [TRANSLATOR_CHECK] */
     heroBadge2: 'குற்றச்சாட்டு இல்லை', /* [TRANSLATOR_CHECK] */
     heroBadge3: 'உண்மை இந்திய மோசடிகள்', /* [TRANSLATOR_CHECK] */
     heroCardTitle: 'பயிற்சி எப்படி இயங்கும்', /* [TRANSLATOR_CHECK] */
@@ -454,7 +454,7 @@ export const STRINGS = {
     closeClueBtn: 'மூடு', /* [TRANSLATOR_CHECK] */
     timeRemaining: 'மீதமுள்ள நேரம்: {{sec}}வி', /* [TRANSLATOR_CHECK] */
     timeoutTitle: 'அவசர அழுத்தத்தில் நேரம் முடிந்தது!', /* [TRANSLATOR_CHECK] */
-    timeoutSummary: 'மோசடியாளர்கள் உங்களை அவசரப்படுத்த நேர அழுத்தம் கொடுப்பார்கள். எந்தத் தகவலும் கொடுக்காமல் நிறுத்தியது உங்களைப் பாதுகாத்தது — உறுதிப்படுத்துவதும் புகாரளிப்பதும் இன்னும் சிறந்தது.', /* [TRANSLATOR_CHECK] */
+    timeoutSummary: 'மோசடியாளர்கள் உங்களை அவசரப்படுத்த நேர அழுத்தம் கொடுப்பார்கள். எந்தத் தகவலும் கொடுக்காமல் நிறுத்தியது உங்களைப் பாதுகாத்தது; உறுதிப்படுத்துவதும் புகாரளிப்பதும் இன்னும் சிறந்தது.', /* [TRANSLATOR_CHECK] */
 
     revealHeading: 'மீள் பார்வை & விளக்கம்', /* [TRANSLATOR_CHECK] */
     redFlagCounter: 'ஆபத்து அறிகுறி {{idx}} / {{total}}', /* [TRANSLATOR_CHECK] */
@@ -548,17 +548,17 @@ export const STRINGS = {
     tracks: {
       chats: {
         title: 'அரட்டை, கேம் & டேட்டிங்', /* [TRANSLATOR_CHECK] */
-        desc: 'Discord QR திருட்டு, WhatsApp இணைப்பு குறியீடு, கேம் வர்த்தக NCRP முடக்கம் & கஃபே பில் பொறி.', /* [TRANSLATOR_CHECK] */
+        desc: 'நண்பர் DM QR கோரிக்கைகள், கேம் ID UPI வர்த்தகம் & குறிப்பிட்ட கஃபே சந்திப்புகள்.', /* [TRANSLATOR_CHECK] */
         persona: 'அரட்டை, கேம் & டேட்டிங்', /* [TRANSLATOR_CHECK] */
       },
       careers: {
         title: 'வேலை & தொழில்', /* [TRANSLATOR_CHECK] */
-        desc: 'போலி AI நேரலை நேர்காணல், குறியீடு மால்வேர் & வெளிநாட்டு வேலை மோசடி.', /* [TRANSLATOR_CHECK] */
+        desc: 'AI வீடியோ தேர்வு இணைப்புகள் & வீட்டுக் குறியீட்டுத் தேர்வுகள்.', /* [TRANSLATOR_CHECK] */
         persona: 'வேலை & தொழில்', /* [TRANSLATOR_CHECK] */
       },
       campus: {
         title: 'படிப்பு & வளாகம்', /* [TRANSLATOR_CHECK] */
-        desc: 'போலி ஆய்வு இதழ்/உதவித்தொகை கட்டணம் & மாணவர் மியூல் வங்கிக் கணக்கு வாடகை.', /* [TRANSLATOR_CHECK] */
+        desc: '48 மணி நேர ஆய்வு இதழ் அழைப்புகள் & உதவித்தொகை கட்டணப் பக்கங்கள்.', /* [TRANSLATOR_CHECK] */
         persona: 'படிப்பு & வளாகம்', /* [TRANSLATOR_CHECK] */
       },
       bills: {

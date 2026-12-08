@@ -52,15 +52,18 @@ export function MiniLabel({
   children,
   color = TOKENS.muted,
   mono = false,
+  lang,
   style,
   numberOfLines,
 }: {
   children: React.ReactNode;
   color?: string;
   mono?: boolean;
+  lang?: LanguageCode;
   style?: StyleProp<TextStyle>;
   numberOfLines?: number;
 }) {
+  const nonLatin = lang === 'hi' || lang === 'ta';
   return (
     <Text
       numberOfLines={numberOfLines}
@@ -68,8 +71,9 @@ export function MiniLabel({
         styles.miniLabel,
         {
           color,
-          fontFamily: mono ? MONO_FONT : getBodyFont('en', '600'),
+          fontFamily: mono ? MONO_FONT : getBodyFont(lang ?? 'en', '600'),
         },
+        nonLatin && { letterSpacing: 0, textTransform: 'none' },
         style,
       ]}
     >

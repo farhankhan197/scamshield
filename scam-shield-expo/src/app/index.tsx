@@ -99,8 +99,11 @@ export default function WelcomeScreen() {
     );
   };
 
+  const visibleTracks = TRACKS.filter(
+    (tr) => getTrackScenarios(tr.id, activeScenarios).length > 0
+  );
   // Order tracks smoothly when user taps a persona chip (matching card comes first without hiding any track)
-  const orderedTracks = [...TRACKS].sort((a, b) => {
+  const orderedTracks = [...visibleTracks].sort((a, b) => {
     if (selectedPersona && a.id === selectedPersona && b.id !== selectedPersona) return -1;
     if (selectedPersona && b.id === selectedPersona && a.id !== selectedPersona) return 1;
     return a.order - b.order;
@@ -123,11 +126,11 @@ export default function WelcomeScreen() {
           <View style={styles.heroCopyCol}>
             <View style={styles.eyebrowRow}>
               <View style={styles.eyebrowMark} />
-              <MiniLabel>{t.heroBadge3}</MiniLabel>
+              <MiniLabel lang={lang}>{t.heroBadge3}</MiniLabel>
               <Text style={styles.eyebrowSep}>·</Text>
-              <MiniLabel>{t.heroBadge2}</MiniLabel>
+              <MiniLabel lang={lang}>{t.heroBadge2}</MiniLabel>
               <Text style={styles.eyebrowSep}>·</Text>
-              <MiniLabel>{t.heroBadge1}</MiniLabel>
+              <MiniLabel lang={lang}>{t.heroBadge1}</MiniLabel>
             </View>
 
             <Text
@@ -137,10 +140,10 @@ export default function WelcomeScreen() {
                   fontFamily: getDisplayFont(lang, '700'),
                   fontSize: (isWide ? 58 : 36) * scale,
                   lineHeight: (isWide ? 60 : 38) * scale,
-                  letterSpacing: isWide ? TRACKING.display : -0.7,
+                  letterSpacing: lang === 'en' ? (isWide ? TRACKING.display : -0.7) : 0,
                   ...(Platform.OS === 'web' && lang === 'en'
                     ? { textTransform: 'lowercase' as const }
-                    : {}),
+                    : { textTransform: 'none' as const }),
                 },
               ]}
             >
@@ -227,7 +230,7 @@ export default function WelcomeScreen() {
                 <View style={styles.artifactPanelHead}>
                   <View style={styles.artifactPanelHeadLeft}>
                     <View style={styles.liveDot} />
-                    <Text style={[styles.artifactPanelLabel, { fontFamily: MONO_FONT }]}>
+                  <Text style={[styles.artifactPanelLabel, { fontFamily: MONO_FONT }, lang !== 'en' && { letterSpacing: 0, textTransform: 'none' }]}>
                       {t.pilotTag}
                     </Text>
                   </View>
@@ -316,10 +319,10 @@ export default function WelcomeScreen() {
                 fontFamily: getDisplayFont(lang, '700'),
                 fontSize: (isWide ? 34 : 26) * scale,
                 lineHeight: (isWide ? 40 : 32) * scale,
-                letterSpacing: isWide ? -0.9 : -0.3,
+                letterSpacing: lang === 'en' ? (isWide ? -0.9 : -0.3) : 0,
                 ...(Platform.OS === 'web' && lang === 'en'
                   ? { textTransform: 'lowercase' as const }
-                  : {}),
+                  : { textTransform: 'none' as const }),
               },
             ]}
           >
@@ -327,9 +330,9 @@ export default function WelcomeScreen() {
           </Text>
 
           <View style={styles.personaWrap}>
-            <MiniLabel>{t.personaPrompt}</MiniLabel>
+            <MiniLabel lang={lang}>{t.personaPrompt}</MiniLabel>
             <View style={styles.personaChipsRow}>
-              {TRACKS.map((tr) => {
+              {visibleTracks.map((tr) => {
                 const active = selectedPersona === tr.id;
                 return (
                   <Pressable
@@ -371,7 +374,7 @@ export default function WelcomeScreen() {
             const isMatched = selectedPersona === tr.id;
             const isHighlightedCta = isMatched || (!selectedPersona && tr.id === 'chats');
             const cardWidth = isTwoCol ? '48.2%' : '100%';
-            const trackOrderLabel = `${String(trIdx + 1).padStart(2, '0')} / ${String(TRACKS.length).padStart(2, '0')}`;
+            const trackOrderLabel = `${String(trIdx + 1).padStart(2, '0')} / ${String(orderedTracks.length).padStart(2, '0')}`;
             const countLabel =
               trackScns.length === 1
                 ? t.scenarioSingular
@@ -404,13 +407,14 @@ export default function WelcomeScreen() {
                           style={[
                             styles.recommendedChipText,
                             { fontFamily: getBodyFont(lang, '600') },
+                            lang !== 'en' && { letterSpacing: 0, textTransform: 'none' },
                           ]}
                         >
                           {t.recommendedBadge}
                         </Text>
                       </View>
                     ) : tr.id !== 'basics' ? (
-                      <MiniLabel style={styles.pilotMetaTag}>{t.pilotTag}</MiniLabel>
+                      <MiniLabel lang={lang} style={styles.pilotMetaTag}>{t.pilotTag}</MiniLabel>
                     ) : null}
 
                     {hasPlayedInTrack && tr.id !== 'basics' ? (
@@ -439,10 +443,10 @@ export default function WelcomeScreen() {
                         fontFamily: getDisplayFont(lang, '700'),
                         fontSize: 22 * scale,
                         lineHeight: 28 * scale,
-                        letterSpacing: -0.4,
+                        letterSpacing: lang === 'en' ? -0.4 : 0,
                         ...(Platform.OS === 'web' && lang === 'en'
                           ? { textTransform: 'lowercase' as const }
-                          : {}),
+                          : { textTransform: 'none' as const }),
                       },
                     ]}
                   >
@@ -530,9 +534,8 @@ export default function WelcomeScreen() {
                                   styles.trackScenarioTitle,
                                   { fontFamily: getBodyFont(lang, '600') },
                                 ]}
-                                numberOfLines={2}
                               >
-                                {loc(scn.learningObjective, lang)}
+                                {loc(scn.teaser ?? scn.learningObjective, lang)}
                               </Text>
                             </View>
                             {sIdx === 0 ? (
