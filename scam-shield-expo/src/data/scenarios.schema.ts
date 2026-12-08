@@ -92,7 +92,11 @@ export type ScreenUIType =
   | 'dev_linkedin_repo_dm'
   | 'repo_package_viewer'
   | 'predatory_journal_email'
-  | 'journal_apc_invoice';
+  | 'journal_apc_invoice'
+  | 'mule_rental_dm'
+  | 'mule_rental_credit_alert'
+  | 'echallan_wa_apk'
+  | 'echallan_apk_install';
 
 export interface LocalizedText {
   en: string;
@@ -253,7 +257,7 @@ export function validateScenarios(list: Scenario[]): true {
     '5.1', '5.2', '5.3',
     '6.1', '6.2', '6.3',
     '7.1', '7.2', '7.3',
-    '8.1', '8.2', '8.3',
+    '8.1', '8.2', '8.3', '8.4',
     '10.1', '11.1', '12.1', '12.2', '13.1', '14.1', '14.2',
   ]);
   const seenIds = new Set<string>();

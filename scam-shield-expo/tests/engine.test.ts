@@ -24,8 +24,8 @@ import {
 } from '../src/engine/scoring.ts';
 import { STRINGS } from '../src/i18n/strings.ts';
 
-test('validateScenarios passes for all 33 scenarios (27 basics L1-9 + 6 pilot tracks)', () => {
-  assert.equal(SCENARIOS.length, 33);
+test('validateScenarios passes for all 35 scenarios (27 basics L1-9 + 8 track scenarios)', () => {
+  assert.equal(SCENARIOS.length, 35);
   assert.equal(validateScenarios(SCENARIOS), true);
   for (const lvl of [1, 2, 3, 4, 5, 6, 7, 8, 9] as const) {
     assert.equal(
@@ -50,13 +50,11 @@ test('validateScenarios passes for all 33 scenarios (27 basics L1-9 + 6 pilot tr
     assert.ok(Boolean(s.variant?.brand), `${s.id} should define a replay variant`);
   }
 
-  // Unbuilt Phase 2 IDs queued in TRACKS are filtered out by getTrackScenarios so Home never renders missing rows
+  // Unbuilt Phase 2b/2c IDs queued in TRACKS are filtered out by getTrackScenarios so Home never renders missing rows
   const pendingPhase2Ids = new Set([
     'whatsapp-ghost-pairing',
     'overseas-job-offer',
-    'mule-account-rental',
     'fake-customer-care-remote-access',
-    'fake-echallan-apk',
   ]);
   for (const tr of TRACKS) {
     const resolved = getTrackScenarios(tr.id, SCENARIOS);
@@ -69,11 +67,19 @@ test('validateScenarios passes for all 33 scenarios (27 basics L1-9 + 6 pilot tr
     }
   }
 
-  // All 6 existing pilot scenarios must have translationStatus marked as draft
+  // All 8 track scenarios must have translationStatus marked as draft
   const pilotScns = SCENARIOS.filter((s) => Boolean(s.trackId));
-  assert.equal(pilotScns.length, 6);
+  assert.equal(pilotScns.length, 8);
   for (const p of pilotScns) {
     assert.deepEqual(p.translationStatus, { hi: 'draft', ta: 'draft' }, `${p.id} must be marked draft`);
+  }
+  for (const newId of ['mule-account-rental', 'fake-echallan-apk']) {
+    const s = SCENARIOS.find((x) => x.id === newId);
+    assert.ok(s, `Missing ${newId}`);
+    assert.ok(Array.isArray(s.safeSteps) && s.safeSteps.length >= 2, `${newId} needs safeSteps`);
+    assert.ok(Array.isArray(s.reportTo) && s.reportTo.length >= 1, `${newId} needs reportTo`);
+    assert.ok(Array.isArray(s.sources) && s.sources.length >= 1, `${newId} needs sources`);
+    assert.ok(Array.isArray(s.verify), `${newId} needs verify[]`);
   }
 });
 

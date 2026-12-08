@@ -7933,6 +7933,664 @@ export const PILOT_SCENARIOS: Scenario[] = [
       },
     },
   },
+  {
+    id: 'mule-account-rental',
+    trackId: 'campus',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Message offers fixed pay just to route bank transfers',
+      hi: 'बैंक ट्रांसफर आगे भेजने पर पक्के कमीशन का प्रस्ताव',
+      ta: 'வங்கிப் பரிமாற்றத்தை அனுப்பினால் நிலையான கமிஷன் சலுகை',
+    },
+    learningObjective: {
+      en: 'Refuse “rent-your-account” offers and handle unexpected stranger credits safely without forwarding money.',
+      hi: '“बैंक खाता किराए” के प्रस्ताव ठुकराना और अज्ञात राशि आने पर बिना आगे भेजे बैंक व 1930 को सूचित करना।', /* [TRANSLATOR_CHECK] */
+      ta: '“வங்கிக் கணக்கு வாடகை” சலுகைகளை மறுத்து, தெரியாத வரவு வந்தால் பணத்தை அனுப்பாமல் 1930-க்குத் தெரிவிக்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+    },
+    courseModule: '14.2',
+    channel: 'whatsapp',
+    pressure: 'greed',
+    intensity: 'normal',
+    safeSteps: [
+      {
+        en: 'Never lend, rent, or open a bank account for someone else.',
+        hi: 'किसी और के लिए कभी बैंक खाता किराए पर न दें, न उधार दें और न खोलें।', /* [TRANSLATOR_CHECK] */
+        ta: 'மற்றவர்களுக்காக வங்கிக் கணக்கை வாடகைக்கு விடவோ திறக்கவோ கூடாது.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Do not move, forward, or withdraw unexpected money from a stranger.',
+        hi: 'किसी अज्ञात व्यक्ति से आए अनपेक्षित पैसे को न भेजें और न निकालें।', /* [TRANSLATOR_CHECK] */
+        ta: 'தெரியாத நபரிடமிருந்து வரும் எதிர்பாராத பணத்தை மாற்றவோ எடுக்கவோ கூடாது.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Tell your bank immediately and report the transaction on 1930.',
+        hi: 'तुरंत अपने बैंक को बताएं और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'உடனே உங்கள் வங்கிக்குத் தெரிவித்து 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    reportTo: [
+      {
+        en: '1930 and cybercrime.gov.in',
+        hi: '1930 और cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Your bank branch fraud desk',
+        hi: 'आपके बैंक की धोखाधड़ी सहायता शाखा', /* [TRANSLATOR_CHECK] */
+        ta: 'உங்கள் வங்கியின் மோசடிப் பிரிவு', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    sources: [
+      'https://www.freepressjournal.in/indore/indore-police-arrest-122-mule-account-holders-in-12-crore-cyber-fraud-cases-nearly-80-aged-2030',
+      'https://www.freepressjournal.in/pune/explained-new-auto-fir-rule-for-5-lakh-cyber-frauds-why-pimpri-chinchwad-police-are-warning-against-mule-accounts',
+    ],
+    verify: [
+      'Confirm exact threshold and local applicability of Pimpri-Chinchwad auto-FIR rule before citing numbers in workshops.',
+    ],
+    deviceVariants: {
+      android: { contextLabel: 'Android Messaging', headerTitle: 'Student Group DM' },
+      iphone: { contextLabel: 'iPhone Messaging', headerTitle: 'Student Group DM' },
+      tablet: { contextLabel: 'Tablet Chat', headerTitle: 'Student Group DM' },
+      laptop: { contextLabel: 'Desktop Messaging', headerTitle: 'Web Chat' },
+    },
+    base: {
+      brand: 'QuickTask Campus',
+      offer: {
+        en: 'Earn ₹1,500 per transaction by letting client payouts pass through your bank account',
+        hi: 'अपने बैंक खाते से क्लाइंट भुगतान गुज़ारने पर हर लेनदेन ₹1,500 कमाएं', /* [TRANSLATOR_CHECK] */
+        ta: 'உங்கள் வங்கிக் கணக்கு வழியாக பணம் அனுப்ப ஒவ்வொரு முறையும் ₹1,500 சம்பாதியுங்கள்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'campus-earn.example',
+      amount: '₹45,000',
+      sender: '@campus_earn_help',
+      person: {
+        en: 'Karan Verma',
+        hi: 'करन वर्मा', /* [TRANSLATOR_CHECK] */
+        ta: 'கரண் வர்மா', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'FastPay Club',
+      offer: {
+        en: 'Earn ₹2,000 per payout by forwarding wallet transfers from our merchant desk',
+        hi: 'मर्चेंट ट्रांसफर आगे भेजने पर हर बार ₹2,000 पाएं', /* [TRANSLATOR_CHECK] */
+        ta: 'வணிகப் பணப் பரிமாற்றத்தை அனுப்பினால் ஒவ்வொரு முறையும் ₹2,000 பெறுங்கள்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'fastpay-campus.example',
+      amount: '₹52,000',
+      sender: '@fastpay_agent',
+      person: {
+        en: 'Nikhil Nair',
+        hi: 'निखिल नायर', /* [TRANSLATOR_CHECK] */
+        ta: 'நிகில் நாயர்', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p8_chat',
+    steps: {
+      s_p8_chat: {
+        uiType: 'mule_rental_dm',
+        prompt: {
+          en: 'A message on {{brand}} offers easy commission per transfer if you let them route payments through your student bank account. What do you do?',
+          hi: '{{brand}} पर एक संदेश आपके छात्र बैंक खाते से पैसे आगे भेजने पर कमीशन का वादा करता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: '{{brand}}-ல் உங்கள் மாணவர் வங்கிக் கணக்கு வழியாகப் பணத்தை அனுப்ப கமிஷன் தருவதாகச் செய்தி வருகிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p8_rent',
+            flagId: 'rf_p8_rent_offer',
+            label: {
+              en: '“No work” bank account access request',
+              hi: 'बिना काम के बैंक खाता उपयोग करने की माँग', /* [TRANSLATOR_CHECK] */
+              ta: 'வேலையின்றி வங்கிக் கணக்கைப் பயன்படுத்தக் கோரிக்கை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Legitimate companies have their own merchant accounts and never pay students to route transfers.',
+              hi: 'असली कंपनियाँ कभी किसी छात्र के व्यक्तिगत खाते से अपने भुगतान नहीं गुज़ारतीं।', /* [TRANSLATOR_CHECK] */
+              ta: 'உண்மையான நிறுவனங்கள் மாணவர்களின் தனிப்பட்ட கணக்குகள் வழியாகப் பணம் அனுப்பாது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p8_comm',
+            flagId: 'rf_p8_commission',
+            label: {
+              en: 'Commission for forwarding unknown money',
+              hi: 'अनजान पैसे आगे भेजने पर कमीशन का लालच', /* [TRANSLATOR_CHECK] */
+              ta: 'தெரியாத பணத்தை அனுப்பக் கமிஷன் ஆசை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Money routed this way often comes from fraud victims, turning your account into a traced mule account.',
+              hi: 'ऐसा पैसा अक्सर साइबर ठगी के शिकार लोगों का होता है और आपका खाता जाँच में फँस सकता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'இவ்வாறு வரும் பணம் பெரும்பாலும் மோசடியில் பாதிக்கப்பட்டவர்களிடமிருந்து வருவதாகும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p8_refuse_check',
+            label: {
+              en: 'Refuse sharing your bank details, block the sender, and ask a trusted mentor if unsure',
+              hi: 'बैंक विवरण देने से साफ मना करें, भेजने वाले को ब्लॉक करें', /* [TRANSLATOR_CHECK] */
+              ta: 'வங்கி விவரங்களைப் பகிர மறுத்து, அனுப்பியவரைத் தடுக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: 's_p8_credit',
+          },
+          {
+            id: 'c_p8_test_small',
+            label: {
+              en: 'Share your secondary UPI ID to test how it works once',
+              hi: 'जाँचने के लिए अपना दूसरा UPI ID देकर एक बार देखें', /* [TRANSLATOR_CHECK] */
+              ta: 'எப்படி வேலை செய்கிறது எனப் பார்க்க இரண்டாவது UPI ID-ஐக் கொடுத்துப் பார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p8_credit',
+          },
+          {
+            id: 'c_p8_agree_forward',
+            label: {
+              en: 'Send your bank account and IFSC so they can start sending transfers',
+              hi: 'कमीशन के लिए बैंक खाता नंबर और IFSC भेज दें', /* [TRANSLATOR_CHECK] */
+              ta: 'கமிஷனுக்காக வங்கிக் கணக்கு எண் மற்றும் IFSC அனுப்பவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: 's_p8_credit',
+          },
+        ],
+      },
+      s_p8_credit: {
+        uiType: 'mule_rental_credit_alert',
+        prompt: {
+          en: 'A friend claims it is fine, and an unexpected {{amount}} arrives from a stranger with instructions to forward it or hand cash to a runner. What is your safest step?',
+          hi: 'एक दोस्त कहता है सब ठीक है, और तभी अनजान खाते से {{amount}} आ जाते हैं जिन्हें आगे भेजने या एजेंट को देने को कहा जाता है। अब सबसे सुरक्षित कदम क्या है?', /* [TRANSLATOR_CHECK] */
+          ta: 'நண்பர் பிரச்சனை இல்லை என்கிறார்; அப்போது தெரியாத நபரிடமிருந்து {{amount}} வந்து அதை அனுப்பச் சொல்கிறார்கள். பாதுகாப்பான முடிவு எது?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p8_alert',
+            flagId: 'rf_p8_unexpected_credit',
+            label: {
+              en: 'Unexpected stranger credit + urgent forward order',
+              hi: 'अज्ञात खाते से अचानक राशि और तुरंत आगे भेजने का दबाव', /* [TRANSLATOR_CHECK] */
+              ta: 'தெரியாத நபர் வரவு + உடனே அனுப்ப அழுத்தம்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'The account holder is usually the first person traced in a cyber complaint, and the bank account can be frozen.',
+              hi: 'शिकायत होने पर सबसे पहले खाताधारक का पता लगाया जाता है और खाता फ़्रीज़ हो सकता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'புகார் வந்தால் முதலில் கணக்கு வைத்திருப்பவரே விசாரிக்கப்படுவார், கணக்கு முடக்கப்படலாம்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p8_freeze_report',
+            label: {
+              en: 'Do not move or withdraw the money; notify your bank immediately and report on 1930',
+              hi: 'पैसे न भेजें और न निकालें; तुरंत बैंक को बताएं और 1930 पर रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'பணத்தை மாற்றவோ எடுக்கவோ வேண்டாம்; வங்கிக்குத் தெரிவித்து 1930-ல் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p8_credit',
+              summary: {
+                en: 'Scammers rely on students wanting quick pocket money to launder fraud funds. Not touching unexpected credits and alerting your bank plus 1930 protects you.',
+                hi: 'ठग आसान कमाई के लालच में छात्रों के खाते उपयोग करते हैं। अनपेक्षित राशि न छूना और बैंक व 1930 को सूचित करना आपको सुरक्षित रखता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'எளிதான பண ஆசையைப் பயன்படுத்தி மாணவர் கணக்குகளை மோசடியாளர்கள் பயன்படுத்துகிறார்கள். பணத்தைத் தொடாமல் வங்கி மற்றும் 1930-க்குத் தெரிவித்தது சரியான செயல்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p8_return_sender',
+            label: {
+              en: 'Forward the balance to your friend so they deal with the runner instead',
+              hi: 'सारा पैसा दोस्त के खाते में भेज दें ताकि वही एजेंट को दे दे', /* [TRANSLATOR_CHECK] */
+              ta: 'நண்பரின் கணக்கிற்கு அனுப்பி அவரைப் பார்த்துக்கொள்ளச் சொல்லவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p8_credit',
+              summary: {
+                en: 'Moving the money to any third party still leaves your account on the transfer trail. Leave unexpected funds untouched and let your bank reverse or hold them.',
+                hi: 'किसी भी व्यक्ति को पैसा आगे भेजने पर आपका खाता ट्रेल में बना रहता है। राशि को छुए बिना बैंक को सूचित करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'யாருக்கு அனுப்பினாலும் உங்கள் கணக்கு பரிமாற்றப் பாதையில் பதிவாகிவிடும். வங்கியின் மூலம் மட்டுமே நடவடிக்கை எடுக்க வேண்டும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p8_withdraw_cash',
+            label: {
+              en: 'Withdraw cash at the ATM, keep ₹1,500, and hand the rest to the runner',
+              hi: 'ATM से नकद निकालकर ₹1,500 रख लें और बाकी एजेंट को दे दें', /* [TRANSLATOR_CHECK] */
+              ta: 'ATM-ல் பணம் எடுத்து ₹1,500 வைத்துக்கொண்டு மீதியை ஏஜென்டிடம் கொடுக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p8_credit',
+              summary: {
+                en: 'The scammer counted on easy cash and a friend reassuring you. Withdrawing and handing over cash leaves your name as the traced account holder, and your account can be frozen.',
+                hi: 'ठगों ने आसान कमीशन और दोस्त के भरोसे का फायदा उठाया। नकद निकालकर देने पर खाताधारक के रूप में आपका नाम सबसे पहले सामने आता है और खाता फ़्रीज़ हो सकता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'எளிதான பணம் மற்றும் நண்பரின் பேச்சைக் காட்டி மோசடியாளர்கள் ஏமாற்றுகிறார்கள். பணத்தை எடுத்துக் கொடுத்தால் கணக்குதாரராக நீங்கள் விசாரிக்கப்படலாம்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p8_rent_offer',
+        stepId: 's_p8_chat',
+        regionKey: 'rf_p8_rent_offer',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Request to rent or route funds through a student bank account',
+          hi: 'छात्र बैंक खाते से पैसे गुज़ारने का प्रस्ताव', /* [TRANSLATOR_CHECK] */
+          ta: 'மாணவர் வங்கிக் கணக்கை வாடகைக்குக் கேட்பது', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Real employers and merchants never pay individuals to route company transfers through personal accounts.',
+          hi: 'असली कंपनियाँ कभी व्यक्तिगत खातों से व्यावसायिक भुगतान नहीं गुज़ारतीं।', /* [TRANSLATOR_CHECK] */
+          ta: 'உண்மையான நிறுவனங்கள் தனிப்பட்ட கணக்குகள் வழியாகப் பணத்தை அனுப்பாது.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p8_commission',
+        stepId: 's_p8_chat',
+        regionKey: 'rf_p8_commission',
+        fallbackRegion: { top: 48, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Fixed commission just for forwarding transfers',
+          hi: 'पैसे आगे भेजने पर पक्के कमीशन का वादा', /* [TRANSLATOR_CHECK] */
+          ta: 'பணத்தை அனுப்ப நிலையான கமிஷன்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Zero-work commission for moving money is a classic sign of mule-account laundering.',
+          hi: 'बिना काम पैसे भेजने पर कमीशन मिलना म्यूल अकाउंट नेटवर्क का संकेत है।', /* [TRANSLATOR_CHECK] */
+          ta: 'வேலையின்றி பணம் அனுப்பக் கமிஷன் தருவது மியூல் கணக்கு மோசடியின் அறிகுறி.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p8_unexpected_credit',
+        stepId: 's_p8_credit',
+        regionKey: 'rf_p8_unexpected_credit',
+        fallbackRegion: { top: 24, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Unexpected stranger credit with rush to withdraw or forward',
+          hi: 'अज्ञात राशि आने पर तुरंत निकालने या भेजने का दबाव', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத பணம் வந்ததும் உடனே எடுக்க/அனுப்ப அழுத்தம்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'The account holder is usually traced first if a complaint is filed, and the bank account can be frozen.',
+          hi: 'शिकायत होने पर सबसे पहले खाताधारक की जाँच होती है और खाता फ़्रीज़ हो सकता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'புகார் பதிவானால் முதலில் கணக்குதாரரே விசாரிக்கப்படுவார்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: '“No work” commission offered just for letting someone route bank or UPI transfers.',
+          hi: 'बैंक या UPI लेनदेन गुज़ारने भर के लिए आसान कमीशन का लालच।', /* [TRANSLATOR_CHECK] */
+          ta: 'வங்கி அல்லது UPI பரிமாற்றங்களை அனுப்ப எளிதான கமிஷன்.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Pressure from a runner or friend to quickly withdraw cash or forward an unexpected credit.',
+          hi: 'अनपेक्षित राशि आते ही नकद निकालने या आगे भेजने का दबाव।', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத வரவு வந்ததும் உடனே பணம் எடுக்கவோ அனுப்பவோ அழுத்தம்.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Never lend or rent your bank account, leave unexpected credits untouched, notify your bank, and report on 1930 or cybercrime.gov.in.',
+        hi: 'कभी अपना बैंक खाता किराए पर न दें, अज्ञात राशि न छुएं, बैंक को बताएं और 1930 या cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'வங்கிக் கணக்கை வாடகைக்கு விடாதீர்கள், தெரியாத பணத்தைத் தொடாதீர்கள், வங்கிக்கும் 1930-க்கும் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'Police Advisory Pattern',
+        label: {
+          en: 'Student & Youth Mule Bank Account Warnings (Indore & Pimpri-Chinchwad Police)',
+          hi: 'छात्र और युवा म्यूल बैंक खाता चेतावनी (इंदौर व पिंपरी-चिंचवड़ पुलिस)', /* [TRANSLATOR_CHECK] */
+          ta: 'மாணவர் மியூல் வங்கிக் கணக்கு எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+  {
+    id: 'fake-echallan-apk',
+    trackId: 'bills',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'WhatsApp message attaches a traffic fine file',
+      hi: 'WhatsApp पर ट्रैफिक चालान की फ़ाइल आई है',
+      ta: 'WhatsApp-ல் போக்குவரத்து அபராதக் கோப்பு வந்துள்ளது',
+    },
+    learningObjective: {
+      en: 'Never install APK files sent for traffic fines and verify challans only on the official parivahan portal.',
+      hi: 'WhatsApp पर आए ई-चालान APK कभी इंस्टॉल न करें और केवल आधिकारिक परिवहन पोर्टल पर चालान जाँचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'WhatsApp-ல் வரும் ஈ-சலான் APK-ஐ நிறுவாமல் அதிகாரப்பூர்வ பரிவஹன் தளத்தில் மட்டுமே சரிபார்க்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+    },
+    courseModule: '8.4',
+    channel: 'whatsapp',
+    pressure: 'urgency',
+    intensity: 'normal',
+    safeSteps: [
+      {
+        en: 'Do not open or install APK files sent over WhatsApp or SMS.',
+        hi: 'WhatsApp या SMS पर भेजी गई APK फ़ाइलें न खोलें और न इंस्टॉल करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'WhatsApp அல்லது SMS-ல் வரும் APK கோப்புகளை நிறுவாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Verify traffic fines only by typing the official parivahan portal or your state transport portal address yourself.',
+        hi: 'चालान की जाँच केवल खुद आधिकारिक परिवहन पोर्टल या राज्य परिवहन पोर्टल का पता टाइप करके करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'அதிகாரப்பூர்வ பரிவஹன் அல்லது மாநில போக்குவரத்து தளத்தில் நீங்களே முகவரியை உள்ளிட்டுச் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'If installed, uninstall immediately, switch off data, alert your bank, and call 1930.',
+        hi: 'यदि इंस्टॉल हो जाए तो तुरंत अनइंस्टॉल करें, डेटा बंद करें, बैंक को बताएं और 1930 पर कॉल करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'நிறுவியிருந்தால் உடனே நீக்கிவிட்டு, வங்கிக்கும் 1930-க்கும் தகவல் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    reportTo: [
+      {
+        en: '1930 and cybercrime.gov.in',
+        hi: '1930 और cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Official parivahan or state transport portal',
+        hi: 'आधिकारिक परिवहन या राज्य परिवहन पोर्टल', /* [TRANSLATOR_CHECK] */
+        ta: 'அதிகாரப்பூர்வ பரிவஹன் அல்லது மாநில போக்குவரத்து தளம்', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    sources: [
+      'https://www.business-standard.com/india-news/fake-traffic-challan-scam-pib-warning-whatsapp-sms-links-126071000400_1.html',
+    ],
+    verify: [],
+    deviceVariants: {
+      android: { contextLabel: 'Android WhatsApp', headerTitle: 'WhatsApp Message' },
+      iphone: { contextLabel: 'iPhone WhatsApp', headerTitle: 'WhatsApp Message' },
+      tablet: { contextLabel: 'Tablet Chat', headerTitle: 'WhatsApp Message' },
+      laptop: { contextLabel: 'Desktop Web Chat', headerTitle: 'WhatsApp Web' },
+    },
+    base: {
+      brand: 'eChallan_Fine_8821.apk',
+      offer: {
+        en: 'Pending vehicle traffic challan fine',
+        hi: 'लंबित वाहन ट्रैफिक चालान जुर्माना', /* [TRANSLATOR_CHECK] */
+        ta: 'நிலுவையில் உள்ள வாகனப் போக்குவரத்து அபராதம்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'parivahan-fine.example',
+      amount: '₹1,500',
+      sender: '+91-98104-55210',
+      person: {
+        en: 'Traffic Alert Desk',
+        hi: 'ट्रैफिक अलर्ट डेस्क', /* [TRANSLATOR_CHECK] */
+        ta: 'போக்குவரத்து எச்சரிக்கை பிரிவு', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'Traffic_Penalty_Notice.apk',
+      offer: {
+        en: 'Unpaid red-light camera violation fine',
+        hi: 'रेड-लाइट कैमरा उल्लंघन जुर्माना', /* [TRANSLATOR_CHECK] */
+        ta: 'சிவப்பு விளக்கு மீறல் அபராதம்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'challan-pay.example',
+      amount: '₹2,000',
+      sender: '+91-91204-88712',
+      person: {
+        en: 'RTO Notice Desk',
+        hi: 'RTO नोटिस डेस्क', /* [TRANSLATOR_CHECK] */
+        ta: 'RTO அறிவிப்புப் பிரிவு', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p11_wa',
+    steps: {
+      s_p11_wa: {
+        uiType: 'echallan_wa_apk',
+        prompt: {
+          en: 'An unknown number sends {{brand}} on WhatsApp claiming a {{amount}} fine is overdue. What do you do?',
+          hi: 'एक अज्ञात नंबर WhatsApp पर {{amount}} जुर्माने की बात कहकर {{brand}} फ़ाइल भेजता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத எண் WhatsApp-ல் {{amount}} அபராதம் எனக் கூறி {{brand}} கோப்பை அனுப்புகிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p11_wa',
+            flagId: 'rf_p11_wa_notice',
+            label: {
+              en: 'Unknown mobile number sending fine notice',
+              hi: 'अज्ञात व्यक्तिगत नंबर से चालान नोटिस', /* [TRANSLATOR_CHECK] */
+              ta: 'தெரியாத தனிப்பட்ட எண்ணிலிருந்து அபராத அறிவிப்பு', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'A real challan lives only on the official parivahan portal or your state transport portal, never on WhatsApp from a random number.',
+              hi: 'असली चालान केवल आधिकारिक परिवहन पोर्टल या राज्य परिवहन पोर्टल पर दिखता है, अज्ञात नंबर से WhatsApp पर नहीं।', /* [TRANSLATOR_CHECK] */
+              ta: 'உண்மையான சலான் அதிகாரப்பூர்வ பரிவஹன் தளத்தில் மட்டுமே இருக்கும், WhatsApp-ல் வராது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p11_apk',
+            flagId: 'rf_p11_apk_chip',
+            label: {
+              en: 'Challan attached as an .apk app package',
+              hi: 'चालान रसीद के नाम पर .apk ऐप फ़ाइल', /* [TRANSLATOR_CHECK] */
+              ta: 'சலான் ரசீதாக .apk செயலி கோப்பு', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Traffic fines are never PDF/APK downloads on WhatsApp. An .apk file installs an Android app on your phone.',
+              hi: 'ट्रैफिक चालान WhatsApp पर .apk ऐप के रूप में नहीं आते; यह फ़ोन में ऐप इंस्टॉल करता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'போக்குவரத்து அபராதம் .apk செயலியாக வராது; இது உங்கள் போனில் செயலியை நிறுவும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p11_check_official',
+            label: {
+              en: 'Do not open the file; check your vehicle number directly on the official parivahan portal',
+              hi: 'फ़ाइल न खोलें; सीधे आधिकारिक परिवहन पोर्टल पर खुद वाहन नंबर जाँचें', /* [TRANSLATOR_CHECK] */
+              ta: 'கோப்பைத் திறக்காமல் அதிகாரப்பூர்வ பரிவஹன் தளத்தில் நீங்களே சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p11_wa',
+              summary: {
+                en: 'A real challan lives only on the official parivahan portal or your state transport portal, never as a PDF or APK on WhatsApp. Checking there directly kept your phone safe.',
+                hi: 'असली चालान केवल आधिकारिक परिवहन या राज्य परिवहन पोर्टल पर मिलता है, WhatsApp पर APK या PDF के रूप में नहीं।', /* [TRANSLATOR_CHECK] */
+                ta: 'உண்மையான சலான் அதிகாரப்பூர்வ பரிவஹன் அல்லது மாநில போக்குவரத்து தளத்தில் மட்டுமே இருக்கும், WhatsApp கோப்பாக அல்ல.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p11_tap_file',
+            label: {
+              en: 'Tap the attachment to preview what the fine is for',
+              hi: 'जुर्माना देखने के लिए संलग्न फ़ाइल पर टैप करें', /* [TRANSLATOR_CHECK] */
+              ta: 'அபராத விவரம் பார்க்க கோப்பைத் தட்டிப் பார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: 's_p11_install',
+          },
+          {
+            id: 'c_p11_reply_ask',
+            label: {
+              en: 'Reply asking for a QR code to pay right away',
+              hi: 'जल्दी भरने के लिए सीधे भुगतान QR कोड माँगें', /* [TRANSLATOR_CHECK] */
+              ta: 'உடனே கட்ட QR குறியீடு அனுப்புமாறு பதிலளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p11_install',
+          },
+        ],
+      },
+      s_p11_install: {
+        uiType: 'echallan_apk_install',
+        prompt: {
+          en: 'Your phone warns before installing {{brand}} and shows SMS and accessibility permission requests. What do you do?',
+          hi: '{{brand}} इंस्टॉल होने से पहले फोन SMS और Accessibility अनुमतियों की चेतावनी दिखाता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: '{{brand}} நிறுவும் முன் SMS மற்றும் Accessibility அனுமதி எச்சரிக்கை வருகிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p11_perms',
+            flagId: 'rf_p11_dangerous_perms',
+            label: {
+              en: 'SMS OTP & Accessibility Service permission request',
+              hi: 'SMS OTP और Accessibility सेवा की अनुमति', /* [TRANSLATOR_CHECK] */
+              ta: 'SMS OTP மற்றும் Accessibility அனுமதி கோரிக்கை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'SMS + Accessibility access lets an app read bank OTPs silently and operate your screen remotely.',
+              hi: 'SMS और Accessibility अनुमति से ऐप चुपचाप बैंक OTP पढ़ सकता है और स्क्रीन चला सकता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'SMS மற்றும் Accessibility அனுமதிகள் வங்கி OTP-களைப் படிக்கவும் திரையைக் கட்டுப்படுத்தவும் வழிவகுக்கும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p11_cancel_portals',
+            label: {
+              en: 'Tap Cancel, delete the WhatsApp file, check the official parivahan portal, and report on 1930',
+              hi: 'Cancel दबाएं, WhatsApp फ़ाइल हटाएं, आधिकारिक परिवहन पोर्टल जाँचें और 1930 पर रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'Cancel அழுத்தி கோப்பை நீக்கவும்; அதிகாரப்பூர்வ பரிவஹன் தளத்தில் சரிபார்த்து 1930-ல் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p11_install',
+              summary: {
+                en: 'Cancelling the install stopped SMS and screen-control permissions in time. Real challans appear only on the official parivahan or state transport portal.',
+                hi: 'इंस्टॉल रद्द करने से SMS और स्क्रीन नियंत्रण की अनुमति रुक गई। असली चालान केवल आधिकारिक परिवहन या राज्य परिवहन पोर्टल पर होते हैं।', /* [TRANSLATOR_CHECK] */
+                ta: 'நிறுவலை ரத்து செய்ததால் SMS மற்றும் திரை அணுகல் தடுக்கப்பட்டது. உண்மையான சலான் அதிகாரப்பூர்வ தளத்தில் மட்டுமே இருக்கும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p11_install_sms_only',
+            label: {
+              en: 'Install it just to check the challan photo and delete it after',
+              hi: 'सिर्फ चालान फोटो देखने के लिए इंस्टॉल कर लें और बाद में हटा दें', /* [TRANSLATOR_CHECK] */
+              ta: 'சலான் படத்தைப் பார்க்க மட்டும் நிறுவிப் பின்னர் நீக்கலாம்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p11_install',
+              summary: {
+                en: 'The scammer counted on fine urgency to get an APK onto your phone. Once installed, SMS and accessibility permissions expose OTPs right away; uninstall, call your bank, and report on 1930.',
+                hi: 'ठग जुर्माने के डर से फ़ोन में APK डलवाते हैं। इंस्टॉल होते ही SMS और Accessibility अनुमति से OTP जा सकते हैं; तुरंत हटाएं, बैंक को बताएं और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'அபராத அவசரத்தைப் பயன்படுத்தி APK-ஐ நிறுவ வைக்கிறார்கள். SMS மற்றும் Accessibility அனுமதி OTP-ஐ வெளிப்படுத்திவிடும்; உடனே நீக்கி 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p11_cancel_only',
+            label: {
+              en: 'Tap Cancel and forward the WhatsApp message to a friend to ask if it looks real',
+              hi: 'Cancel दबाकर दोस्त को भेजें कि यह असली है या नहीं', /* [TRANSLATOR_CHECK] */
+              ta: 'Cancel அழுத்தி உண்மையா என அறிய நண்பருக்கு அனுப்பவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p11_install',
+              summary: {
+                en: 'Cancelling kept you safe, though forwarding the APK risks another person tapping it. Always verify fines directly on the official parivahan portal.',
+                hi: 'इंस्टॉल रद्द करना सही था, पर APK फ़ाइल आगे भेजने से दूसरे को खतरा हो सकता है। हमेशा आधिकारिक परिवहन पोर्टल पर ही जाँच करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'நிறுவலைத் தவிர்த்தது நல்லது, ஆனால் APK கோப்பைப் பகிருவது மற்றவர்களுக்கும் ஆபத்தானது. அதிகாரப்பூர்வ தளத்தில் மட்டுமே சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p11_wa_notice',
+        stepId: 's_p11_wa',
+        regionKey: 'rf_p11_wa_notice',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Traffic fine sent from an unknown WhatsApp number',
+          hi: 'अज्ञात WhatsApp नंबर से आया ट्रैफिक चालान', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத WhatsApp எண்ணிலிருந்து வந்த அபராதச் செய்தி', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'A real challan lives only on the official parivahan portal or your state transport portal, never as a WhatsApp file.',
+          hi: 'असली चालान केवल आधिकारिक परिवहन पोर्टल या राज्य परिवहन पोर्टल पर होता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'உண்மையான சலான் அதிகாரப்பூர்வ பரிவஹன் தளத்தில் மட்டுமே இருக்கும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p11_apk_chip',
+        stepId: 's_p11_wa',
+        regionKey: 'rf_p11_apk_chip',
+        fallbackRegion: { top: 48, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Attachment ends in .apk instead of a portal receipt',
+          hi: 'रसीद के बजाय .apk ऐप फ़ाइल', /* [TRANSLATOR_CHECK] */
+          ta: 'ரசீதுக்குப் பதிலாக .apk செயலி கோப்பு', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'An .apk file is an Android installer, not a document or fine receipt.',
+          hi: '.apk फ़ाइल दस्तावेज़ नहीं बल्कि Android ऐप इंस्टॉलर होती है।', /* [TRANSLATOR_CHECK] */
+          ta: '.apk கோப்பு என்பது ஆவணம் அல்ல, Android செயலி நிறுவி.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p11_dangerous_perms',
+        stepId: 's_p11_install',
+        regionKey: 'rf_p11_dangerous_perms',
+        fallbackRegion: { top: 34, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Requests SMS OTP and Accessibility permissions',
+          hi: 'SMS OTP और Accessibility अनुमतियों की माँग', /* [TRANSLATOR_CHECK] */
+          ta: 'SMS OTP மற்றும் Accessibility அனுமதி கோரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'A genuine transport notice never needs access to read your SMS OTPs or control your screen.',
+          hi: 'किसी भी असली चालान सेवा को आपके SMS OTP या स्क्रीन नियंत्रण की आवश्यकता नहीं होती।', /* [TRANSLATOR_CHECK] */
+          ta: 'எந்தவொரு அரசு அபராதச் சேவைக்கும் உங்கள் SMS OTP அல்லது திரை அணுகல் தேவையில்லை.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Unknown WhatsApp sender attaching an .apk file as a traffic challan notice.',
+          hi: 'अज्ञात WhatsApp नंबर से ई-चालान के नाम पर .apk फ़ाइल भेजना।', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத WhatsApp எண்ணிலிருந்து ஈ-சலான் என .apk கோப்பு அனுப்புவது.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Install prompt requesting SMS and Accessibility permissions.',
+          hi: 'इंस्टॉल के समय SMS और Accessibility अनुमतियाँ माँगना।', /* [TRANSLATOR_CHECK] */
+          ta: 'நிறுவும்போது SMS மற்றும் Accessibility அனுமதிகளைக் கோருவது.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Do not install WhatsApp APK or PDF files; verify fines directly on the official parivahan or state transport portal and report on 1930.',
+        hi: 'WhatsApp पर आई APK या PDF फ़ाइल इंस्टॉल न करें; आधिकारिक परिवहन या राज्य परिवहन पोर्टल पर जाँचें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'WhatsApp APK கோப்புகளை நிறுவாமல் அதிகாரப்பூர்வ பரிவஹன் தளத்தில் சரிபார்த்து 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'PIB / Cyber Advisory',
+        label: {
+          en: 'Fake Traffic E-Challan WhatsApp APK Warning (PIB Fact Check)',
+          hi: 'नकली ट्रैफिक ई-चालान WhatsApp APK चेतावनी (PIB)', /* [TRANSLATOR_CHECK] */
+          ta: 'போலி போக்குவரத்து ஈ-சலான் WhatsApp APK எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
 ];
 
 export const SCENARIOS: Scenario[] = [...LEGACY_SCENARIOS, ...PILOT_SCENARIOS];

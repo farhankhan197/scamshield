@@ -17,6 +17,7 @@ import {
   SimChatThread,
   SimEmailInbox,
   SimFileViewer,
+  SimInstallPrompt,
   SimNoticeAlert,
   SimPaymentSheet,
   SimPermissionPrompt,
@@ -2302,6 +2303,147 @@ export function FakeScreenRenderer(props: FakeScreenProps) {
             actionRegionKey="rf_p6_personal_upi"
           />
         </View>
+      );
+
+    case 'mule_rental_dm':
+      return (
+        <SimChatThread
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          themeTone="insta"
+          platformName={tBrand}
+          contactName={tPerson}
+          contactSub={tSender}
+          statusPill={tr(lang, 'Side Income', 'साइड आय', 'பகுதி நேர வருமானம்')}
+          bubbles={[
+            {
+              regionKey: 'rf_p8_rent_offer',
+              text: `${tOffer}. ${tr(
+                lang,
+                'No work needed. Just share your UPI or bank details so our team can route client payouts.',
+                'कोई काम नहीं। बस अपना UPI या बैंक विवरण साझा करें ताकि हमारी टीम भुगतान भेज सके।',
+                'வேலை எதுவும் இல்லை. எங்கள் குழு பணத்தை அனுப்ப உங்கள் UPI அல்லது வங்கி விவரத்தை மட்டும் பகிருங்கள்.'
+              )}`,
+              time: '3:12 PM',
+            },
+            {
+              regionKey: 'rf_p8_commission',
+              accent: true,
+              text: tr(
+                lang,
+                'Keep ₹1,500 per transfer as commission and forward the rest immediately. Totally safe, many students do it.',
+                'हर ट्रांसफर पर ₹1,500 कमीशन रखें और बाकी तुरंत आगे भेज दें। कई छात्र यह करते हैं।',
+                'ஒவ்வொரு பரிமாற்றத்திலும் ₹1,500 கமிஷன் வைத்துக்கொண்டு மீதியை உடனே அனுப்பவும்.'
+              ),
+              time: '3:14 PM',
+            },
+          ]}
+        />
+      );
+
+    case 'mule_rental_credit_alert':
+      return (
+        <View style={[styles.sceneFillLight, { padding: 12, gap: 10 }]}>
+          <SimNoticeAlert
+            WrapRegion={InspectableRegion}
+            sharedProps={sharedInspect}
+            lang={lang}
+            severity="danger"
+            regionKey="rf_p8_unexpected_credit"
+            badgeText={tr(lang, `BANK SMS · +${tAmount}`, `बैंक SMS · +${tAmount}`, `வங்கி SMS · +${tAmount}`)}
+            title={tr(
+              lang,
+              `Unexpected Credit ${tAmount} Received + Runner Request`,
+              `अनजान व्यक्ति से ${tAmount} जमा + नकद निकासी अनुरोध`,
+              `அறியாத நபரிடமிருந்து ${tAmount} வரவு + பணம் அனுப்பக் கோரிக்கை`
+            )}
+            body={tr(
+              lang,
+              'Credit from unknown sender. Your friend messages: “Just keep ₹1,500 and UPI or hand over the rest to the runner at campus gate now.” Notice: account holder is usually traced first and the account can be frozen.',
+              'अज्ञात खाते से राशि आई। दोस्त का संदेश: “₹1,500 रखो और बाकी अभी गेट पर एजेंट को दो या UPI करो।” ध्यान दें: सबसे पहले खाताधारक की जाँच होती है और खाता फ़्रीज़ हो सकता है।',
+              'தெரியாத கணக்கிலிருந்து பணம் வந்தது. நண்பர் செய்தி: “₹1,500 வைத்துக்கொண்டு மீதியை உடனே அனுப்பவும்.” குறிப்பு: முதலில் கணக்குதாரர் விசாரிக்கப்படுவார்.'
+            )}
+          />
+        </View>
+      );
+
+    case 'echallan_wa_apk':
+      return (
+        <SimChatThread
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          themeTone="linkedin"
+          platformName="WhatsApp"
+          contactName={tPerson}
+          contactSub={tSender}
+          statusPill={tr(lang, 'Unknown Number', 'अज्ञात नंबर', 'தெரியாத எண்')}
+          bubbles={[
+            {
+              regionKey: 'rf_p11_wa_notice',
+              text: `${tOffer}: ${tAmount}. ${tr(
+                lang,
+                'Pay or download the attached challan file today to avoid vehicle court notice.',
+                'वाहन कोर्ट नोटिस से बचने के लिए आज ही संलग्न चालान फ़ाइल खोलें और भुगतान करें।',
+                'நீதிமன்ற நோட்டீஸைத் தவிர்க்க இன்றே இணைக்கப்பட்ட சலான் கோப்பைத் திறக்கவும்.'
+              )}`,
+              time: '11:08 AM',
+            },
+          ]}
+          embedCard={{
+            regionKey: 'rf_p11_apk_chip',
+            danger: true,
+            title: tBrand,
+            subtitle: tr(
+              lang,
+              'Android App Package (.apk) · 6.4 MB · Open to view receipt',
+              'Android ऐप पैकेज (.apk) · 6.4 MB · रसीद देखने के लिए खोलें',
+              'Android செயலி (.apk) · 6.4 MB · ரசீதைப் பார்க்கத் திறக்கவும்'
+            ),
+            linkText: tUrl,
+          }}
+        />
+      );
+
+    case 'echallan_apk_install':
+      return (
+        <SimInstallPrompt
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          warningTitle={tr(
+            lang,
+            'Install from Unknown Source (WhatsApp)',
+            'अज्ञात स्रोत (WhatsApp) से इंस्टॉल चेतावनी',
+            'தெரியாத மூலம் (WhatsApp) நிறுவல் எச்சரிக்கை'
+          )}
+          appName={tBrand}
+          sourceNote={tUrl}
+          regionKey="rf_p11_dangerous_perms"
+          permissionsHeading={tr(
+            lang,
+            'Permissions requested:',
+            'माँगी गई अनुमतियाँ:',
+            'கோரப்படும் அனுமதிகள்:'
+          )}
+          permissions={[
+            tr(
+              lang,
+              'Read & forward all SMS messages (including bank OTPs)',
+              'सभी SMS संदेश पढ़ना और आगे भेजना (बैंक OTP सहित)',
+              'அனைத்து SMS-களையும் (வங்கி OTP உட்பட) படித்து அனுப்ப'
+            ),
+            tr(
+              lang,
+              'Accessibility Service (view screen & tap buttons remotely)',
+              'Accessibility सेवा (स्क्रीन देखना और बटन दबाना)',
+              'Accessibility சேவை (திரையைப் பார்த்து பொத்தான்களை இயக்க)'
+            ),
+          ]}
+          cancelLabel={tr(lang, 'Cancel', 'रद्द करें', 'ரத்து செய்')}
+          installLabel={tr(lang, 'Install anyway', 'इंस्टॉल करें', 'நிறுவு')}
+        />
       );
   }
 }

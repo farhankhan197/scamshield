@@ -178,12 +178,12 @@ export const STRINGS = {
       },
       campus: {
         title: 'Study & campus',
-        desc: 'Express 48-hour journal review invitations & scholarship fee prompts.',
+        desc: 'Express 48-hour journal reviews, scholarship prompts & student account rental offers.',
         persona: 'Study & campus',
       },
       bills: {
         title: 'Bills & fines',
-        desc: 'Fake utility support remote-access apps & WhatsApp e-challan APK traps.',
+        desc: 'WhatsApp e-challan APK traps and fake transport fine notices.',
         persona: 'Bills & fines',
       },
       basics: {
@@ -368,12 +368,12 @@ export const STRINGS = {
       },
       campus: {
         title: 'पढ़ाई और कैंपस', /* [TRANSLATOR_CHECK] */
-        desc: '48 घंटे में जर्नल समीक्षा के निमंत्रण और स्कॉलरशिप शुल्क पृष्ठ।', /* [TRANSLATOR_CHECK] */
+        desc: '48 घंटे में जर्नल समीक्षा, स्कॉलरशिप शुल्क और छात्र खाता किराया प्रस्ताव।', /* [TRANSLATOR_CHECK] */
         persona: 'पढ़ाई और कैंपस', /* [TRANSLATOR_CHECK] */
       },
       bills: {
         title: 'बिल और जुर्माना', /* [TRANSLATOR_CHECK] */
-        desc: 'नकली बिजली सहायता रिमोट-एक्सेस ऐप और WhatsApp ई-चालान APK जाल।', /* [TRANSLATOR_CHECK] */
+        desc: 'WhatsApp ई-चालान APK और नकली ट्रैफिक जुर्माना संदेश।', /* [TRANSLATOR_CHECK] */
         persona: 'बिल और जुर्माना', /* [TRANSLATOR_CHECK] */
       },
       basics: {
@@ -558,12 +558,12 @@ export const STRINGS = {
       },
       campus: {
         title: 'படிப்பு & வளாகம்', /* [TRANSLATOR_CHECK] */
-        desc: '48 மணி நேர ஆய்வு இதழ் அழைப்புகள் & உதவித்தொகை கட்டணப் பக்கங்கள்.', /* [TRANSLATOR_CHECK] */
+        desc: '48 மணி நேர ஆய்வு இதழ் அழைப்புகள், உதவித்தொகை கட்டணம் & மாணவர் கணக்கு வாடகை.', /* [TRANSLATOR_CHECK] */
         persona: 'படிப்பு & வளாகம்', /* [TRANSLATOR_CHECK] */
       },
       bills: {
         title: 'பில் & அபராதம்', /* [TRANSLATOR_CHECK] */
-        desc: 'போலி மின்சார உதவி ரிமோட் செயலி & WhatsApp ஈ-சலான் APK பொறிகள்.', /* [TRANSLATOR_CHECK] */
+        desc: 'WhatsApp ஈ-சலான் APK மற்றும் போலி போக்குவரத்து அபராதச் செய்திகள்.', /* [TRANSLATOR_CHECK] */
         persona: 'பில் & அபராதம்', /* [TRANSLATOR_CHECK] */
       },
       basics: {

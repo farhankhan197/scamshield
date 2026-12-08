@@ -12,11 +12,11 @@ All Hindi (`hi`) and Tamil (`ta`) strings for new track UI copy (`src/i18n/strin
 | `scn_p4_bgmi_ncrp` | `chats` | `draft` | `draft` |
 | `scn_p5_dev_repo` | `careers` | `draft` | `draft` |
 | `scn_p6_predatory_journal` | `campus` | `draft` | `draft` |
+| `mule-account-rental` | `campus` | `draft` | `draft` |
+| `fake-echallan-apk` | `bills` | `draft` | `draft` |
 
 ## Pending Phase 2 Scenarios (Will Enter as `draft`)
 
-- `mule-account-rental` (`campus`)
-- `fake-echallan-apk` (`bills`)
 - `fake-customer-care-remote-access` (`bills`)
 - `whatsapp-ghost-pairing` (`chats`)
 - `overseas-job-offer` (`careers`, `sensitive`)
