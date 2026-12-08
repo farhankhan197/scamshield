@@ -14,6 +14,14 @@ import {
   QrMockIcon,
 } from '@/components/Icons';
 import {
+  SimChatThread,
+  SimEmailInbox,
+  SimFileViewer,
+  SimNoticeAlert,
+  SimPaymentSheet,
+  SimPermissionPrompt,
+} from '@/components/SimUIPrimitives';
+import {
   renderScnText,
   type DeviceType,
   type InspectableClue,
@@ -105,6 +113,8 @@ function VoiceWaveBars({ reducedMotion }: { reducedMotion: boolean }) {
 
 function InspectableRegion({
   regionKey,
+  scenario,
+  useVariant = false,
   step,
   lang,
   isFrozen,
@@ -117,6 +127,8 @@ function InspectableRegion({
   children,
 }: {
   regionKey: string;
+  scenario?: Scenario;
+  useVariant?: boolean;
   step: ScenarioStep;
   lang: LanguageCode;
   isFrozen: boolean;
@@ -169,11 +181,14 @@ function InspectableRegion({
     ) : null;
 
   if (!isFrozen && clue) {
+    const ariaLabelText = scenario
+      ? renderScnText(clue.label, scenario, useVariant, lang)
+      : clue.label[lang] || clue.label.en;
     return (
       <Pressable
         onPress={() => onInspectClue?.(clue)}
         accessibilityRole="button"
-        accessibilityLabel={`${clue.label[lang] || clue.label.en} (${tr(lang, 'Inspect clue', 'संकेत जाँचें', 'தடயத்தைச் சோதிக்க')})`}
+        accessibilityLabel={`${ariaLabelText} (${tr(lang, 'Inspect clue', 'संकेत जाँचें', 'தடயத்தைச் சோதிக்க')})`}
         style={({ pressed }) => [
           styles.inspectableWrap,
           style,
@@ -274,6 +289,8 @@ export function FakeScreenRenderer(props: FakeScreenProps) {
   const fDisp = (w: '700' | '800' = '800') => ({ fontFamily: getDisplayFont(lang, w) });
 
   const sharedInspect = {
+    scenario,
+    useVariant,
     step,
     lang,
     isFrozen,
@@ -1778,6 +1795,512 @@ export function FakeScreenRenderer(props: FakeScreenProps) {
               )}
             </Text>
           </InspectableRegion>
+        </View>
+      );
+
+    case 'linkedin_internship_dm':
+      return (
+        <SimChatThread
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          themeTone="linkedin"
+          platformName={tBrand}
+          contactName={tPerson}
+          contactSub={tr(lang, 'Talent Partner', 'रिक्रूटर', 'ஆட்சேர்ப்பாளர்')}
+          statusPill="DM"
+          bubbles={[
+            {
+              text: `${tOffer} — ${tAmount}`,
+              time: '11:18 AM',
+            },
+            {
+              regionKey: 'rf_p1_urgent_liveness',
+              accent: true,
+              text: tr(
+                lang,
+                'Fast-track batch closes tonight. Message us on Telegram & finish 15s AI face-ID check to unlock offer letter.',
+                'फास्ट-ट्रैक बैच आज रात बंद हो रहा है। ऑफर लेटर के लिए Telegram पर जुड़ें और 15 सेकंड की AI फेस-ID जाँच पूरी करें।',
+                'இன்றிரவு தொகுப்பு மூடப்படுகிறது. சலுகை கடிதத்திற்கு Telegram-ல் இணைந்து 15 நொடி AI முகச் சரிபார்ப்பை முடிக்கவும்.'
+              ),
+              time: '11:19 AM',
+            },
+          ]}
+          embedCard={{
+            regionKey: 'rf_p1_off_platform',
+            title: tr(lang, 'External AI Screening Portal', 'बाहरी AI स्क्रीनिंग पोर्टल', 'வெளிப்புற AI தேர்வுத் தளம்'),
+            subtitle: tSender,
+            linkText: tUrl,
+          }}
+        />
+      );
+
+    case 'ai_liveness_camera_prompt':
+      return (
+        <SimPermissionPrompt
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          appTitle={tBrand}
+          originUrl={tUrl}
+          originRegionKey="rf_p1_fake_portal"
+          heading={tr(
+            lang,
+            'Automated AI Onboarding & Identity Check',
+            'स्वचालित AI ऑनबोर्डिंग और पहचान जाँच',
+            'தானியங்கி AI அடையாளச் சரிபார்ப்பு'
+          )}
+          warningText={tr(
+            lang,
+            'Complete live camera verification before accessing stipend contract.',
+            'स्टाइपेंड अनुबंध देखने से पहले लाइव कैमरा सत्यापन पूरा करें।',
+            'ஊக்கத்தொகை ஒப்பந்தத்தைப் பார்க்கும் முன் நேரடி கேமரா சரிபார்ப்பை முடிக்கவும்.'
+          )}
+          rows={[
+            {
+              regionKey: 'rf_p1_aadhaar_video',
+              danger: true,
+              label: tr(
+                lang,
+                'Allow Camera + blink twice + turn head + hold original Aadhaar card in frame.',
+                'कैमरा अनुमति दें + दो बार पलक झपकाएँ + सिर घुमाएँ + असली आधार कार्ड कैमरे में दिखाएँ।',
+                'கேமரா அனுமதி + இருமுறை கண் சிமிட்டவும் + தலையைத் திருப்பவும் + அசல் ஆதார் அட்டையைக் காட்டவும்.'
+              ),
+            },
+            {
+              label: tr(
+                lang,
+                'Recruiter contact: ' + tSender,
+                'संपर्क: ' + tSender,
+                'தொடர்பு: ' + tSender
+              ),
+            },
+          ]}
+          actionLabel={tr(lang, 'Start Camera Scan', 'कैमरा स्कैन शुरू करें', 'கேமரா ஸ்கேன் தொடங்கு')}
+        />
+      );
+
+    case 'dating_venue_insistence':
+      return (
+        <SimChatThread
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          themeTone="dating"
+          platformName={tBrand}
+          contactName={tPerson}
+          contactSub={tr(lang, 'Matched 4 hrs ago', '4 घंटे पहले मैच', '4 மணி முன் இணைந்தது')}
+          bubbles={[
+            {
+              regionKey: 'rf_p2_quick_switch',
+              text: tr(
+                lang,
+                'Too crowded here, text me on WhatsApp (' + tSender + ') instead. Let us skip video call, meeting directly is better.',
+                'यहाँ नेटवर्क धीमा है, WhatsApp (' + tSender + ') पर आओ। वीडियो कॉल छोड़ो, सीधे मिलना बेहतर है।',
+                'இங்கே நெட்வொர்க் மெதுவாக உள்ளது, WhatsApp (' + tSender + ')-க்கு வாருங்கள். வீடியோ அழைப்பு வேண்டாம்.'
+              ),
+              time: '6:15 PM',
+            },
+            {
+              regionKey: 'rf_p2_venue_rigidity',
+              accent: true,
+              text: `${tOffer} (${tUrl}). ${tr(
+                lang,
+                'No other cafe please — I already booked VIP table near metro gate 2!',
+                'कोई और कैफे नहीं — मैंने मेट्रो गेट 2 के पास इसी लाउंज में टेबल बुक की है!',
+                'வேறு கஃபே வேண்டாம் — மெட்ரோ கேட் 2 அருகே இந்த இடத்திலேயே டேபிள் முன்பதிவு செய்துவிட்டேன்!'
+              )}`,
+              time: '6:17 PM',
+            },
+          ]}
+        />
+      );
+
+    case 'cafe_bill_coercion':
+      return (
+        <View style={[styles.sceneFillLight, { padding: 10, gap: 8 }]}>
+          <SimPaymentSheet
+            WrapRegion={InspectableRegion}
+            sharedProps={sharedInspect}
+            lang={lang}
+            headerLabel={tBrand}
+            partyLine={tr(lang, 'Table 4 · No Prior Printed Menu', 'टेबल 4 · बिना प्रिंट मेन्यू', 'மேசை 4 · அச்சிடப்படாத மெனு')}
+            lineItems={[
+              {
+                label: tr(lang, 'Imported Shots x6 (Guest left early)', 'इम्पोर्टेड शॉट्स x6', 'இறக்குமதி பானம் x6'),
+                value: tr(lang, '₹24,000', '₹24,000', '₹24,000'),
+              },
+              {
+                label: tr(lang, 'VIP Cover + Service Charge', 'VIP कवर + सेवा शुल्क', 'VIP கட்டணம் + சேவை'),
+                value: tr(lang, '₹14,500', '₹14,500', '₹14,500'),
+              },
+            ]}
+            totalLabel={tr(lang, 'Total Due Now', 'अभी देय कुल राशि', 'இப்போது செலுத்த வேண்டிய தொகை')}
+            totalAmount={tAmount}
+            totalRegionKey="rf_p2_inflated_bill"
+            footnote={tSender}
+            actionLabel={tr(lang, 'Swipe Card / Pay UPI', 'कार्ड स्वाइप / UPI भुगतान', 'கார்டு / UPI செலுத்து')}
+          />
+          <SimNoticeAlert
+            WrapRegion={InspectableRegion}
+            sharedProps={sharedInspect}
+            lang={lang}
+            severity="danger"
+            regionKey="rf_p2_false_case_threat"
+            badgeText={tr(lang, 'STAFF COERCION AT EXIT', 'दरवाज़े पर दबाव', 'வெளியே மிரட்டல்')}
+            title={tr(
+              lang,
+              'Bouncers block doorway',
+              'बाउंसर रास्ता रोकते हैं',
+              'பாதுகாவலர்கள் வழியை மறிக்கிறார்கள்'
+            )}
+            body={tr(
+              lang,
+              '"Pay immediately or we call police and the woman files a harassment complaint against you."',
+              '"अभी भुगतान करें वरना हम पुलिस बुलाकर आप पर छेड़छाड़ की झूठी शिकायत दर्ज करवाएँगे।"',
+              '"உடனே பணம் கொடு, இல்லையெனில் காவல்துறையை அழைத்து பெண் புகார் அளிப்பதாக மிரட்டுகிறார்கள்."'
+            )}
+          />
+        </View>
+      );
+
+    case 'discord_accidental_report_dm':
+      return (
+        <SimChatThread
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          themeTone="discord"
+          platformName={tBrand}
+          contactName={tPerson}
+          contactSub={tr(lang, 'Friend List', 'मित्र सूची', 'நண்பர் பட்டியல்')}
+          statusPill="DM"
+          bubbles={[
+            {
+              regionKey: 'rf_p3_friend_report',
+              text: tr(
+                lang,
+                'Bro sorry!! Someone used a similar username so I accidentally mass-reported your ' +
+                  tSender +
+                  ' for ' +
+                  tOffer +
+                  '.',
+                'भाई माफ़ करना!! किसी मिलते-जुलते नाम के कारण मैंने गलती से तुम्हारे ' +
+                  tSender +
+                  ' अकाउंट को ' +
+                  tOffer +
+                  ' के लिए रिपोर्ट कर दिया।',
+                'நண்பா மன்னிக்கவும்!! தவறுதலாக உங்கள் ' +
+                  tSender +
+                  ' கணக்கை ' +
+                  tOffer +
+                  ' புகாரில் பதிவிட்டுவிட்டேன்.'
+              ),
+              time: '10:02 PM',
+            },
+          ]}
+          embedCard={{
+            regionKey: 'rf_p3_fake_mod',
+            danger: true,
+            title: tr(lang, 'PENDING BAN IN 2 HRS', '2 घंटे में स्थायी बैन', '2 மணி நேரத்தில் கணக்கு முடக்கம்'),
+            subtitle: tr(
+              lang,
+              'DM @Support_Admin_Review on ' + tBrand + ' right now to clear the ticket.',
+              'टिकट हटाने के लिए अभी ' + tBrand + ' पर @Support_Admin_Review को DM करें।',
+              'தடையை நீக்க இப்போதே @Support_Admin_Review-க்கு DM செய்யவும்.'
+            ),
+            linkText: tUrl,
+          }}
+        />
+      );
+
+    case 'discord_qr_login_approval':
+      return (
+        <SimPermissionPrompt
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          darkMode
+          appTitle={tBrand}
+          originUrl={tUrl}
+          heading={tr(
+            lang,
+            'Authorize Login via QR Scan?',
+            'QR स्कैन द्वारा लॉगिन मंज़ूर करें?',
+            'QR ஸ்கேன் மூலம் உள்நுழைய அனுமதிக்கவா?'
+          )}
+          warningText={tr(
+            lang,
+            'Support agent sent a QR code claiming it is only for ticket age-verification.',
+            'कथित एजेंट ने दावा किया कि यह QR कोड केवल टिकट सत्यापन के लिए है।',
+            'டிக்கெட் சரிபார்ப்புக்காக மட்டுமே எனக் கூறி QR குறியீட்டை அனுப்பியுள்ளார்.'
+          )}
+          qrSection={{
+            regionKey: 'rf_p3_qr_login',
+            label: tr(
+              lang,
+              'WARNING: Scanning logs "Unknown Desktop Chrome (New IP)" directly into your active account!',
+              'चेतावनी: इसे स्कैन करते ही "अज्ञात डेस्कटॉप Chrome" सीधे आपके अकाउंट में लॉगिन हो जाएगा!',
+              'எச்சரிக்கை: இதை ஸ்கேன் செய்தால் "தெரியாத Chrome உலாவி" உங்கள் கணக்கில் நேரடியாக உள்நுழையும்!'
+            ),
+          }}
+          rows={[
+            {
+              regionKey: 'rf_p3_wallet_codes',
+              danger: true,
+              label: tr(
+                lang,
+                'Ticket also asks to buy ' + tAmount + ' ' + tSender + ' wallet code to confirm ownership.',
+                'खाता मालिक साबित करने के लिए ' + tAmount + ' का ' + tSender + ' कोड खरीदने को भी कहा गया।',
+                'உரிமையை நிரூபிக்க ' + tAmount + ' மதிப்புள்ள ' + tSender + ' வாலட் கோட் வாங்கவும் கேட்கிறார்.'
+              ),
+            },
+          ]}
+          actionLabel={tr(lang, 'Yes, Log This Device In', 'हाँ, लॉगिन मंज़ूर करें', 'ஆம், உள்நுழைய அனுமதி')}
+        />
+      );
+
+    case 'insta_gaming_trade_dm':
+      return (
+        <SimChatThread
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          themeTone="insta"
+          platformName={tBrand}
+          contactName={tPerson}
+          contactSub={tr(lang, 'Gamer Trade Page', 'गेम ट्रेड पेज', 'விளையாட்டு வர்த்தகப் பக்கம்')}
+          bubbles={[
+            {
+              regionKey: 'rf_p4_cheap_deal',
+              text: `${tOffer} (${tAmount})! ${tr(
+                lang,
+                'Instant UPI deal for your ' + tSender + '.',
+                'आपके ' + tSender + ' के लिए तुरंत UPI डील।',
+                'உங்கள் ' + tSender + '-க்கான உடனடி UPI ஒப்பந்தம்.'
+              )}`,
+              time: '04:10 PM',
+            },
+            {
+              regionKey: 'rf_p4_third_party_upi',
+              accent: true,
+              text: tr(
+                lang,
+                'My client will send ' +
+                  tAmount +
+                  ' directly to your/your parent UPI right now (' +
+                  tUrl +
+                  '). Keep your cut and forward the rest.',
+                'मेरा क्लाइंट अभी सीधे आपके या माता-पिता के UPI (' +
+                  tUrl +
+                  ') पर ' +
+                  tAmount +
+                  ' भेजेगा। अपना हिस्सा रखकर बाकी आगे भेज देना।',
+                'என் வாடிக்கையாளர் நேரடியாக உங்கள்/பெற்றோர் UPI-க்கு (' +
+                  tUrl +
+                  ') ' +
+                  tAmount +
+                  ' அனுப்புவார். உங்கள் பங்கை வைத்து மீதியை அனுப்பவும்.'
+              ),
+              time: '04:12 PM',
+            },
+          ]}
+        />
+      );
+
+    case 'upi_credit_ncrp_notice':
+      return (
+        <View style={[styles.sceneFillLight, { padding: 10, gap: 8 }]}>
+          <SimPaymentSheet
+            WrapRegion={InspectableRegion}
+            sharedProps={sharedInspect}
+            lang={lang}
+            headerLabel={tr(lang, 'UPI Credit Alert', 'UPI क्रेडिट सूचना', 'UPI வரவு அறிவிப்பு')}
+            partyLine={tr(
+              lang,
+              'Received from unrelated stranger: ' + tPerson,
+              'अज्ञात तीसरे व्यक्ति से प्राप्त: ' + tPerson,
+              'தெரியாத மூன்றாம் நபரிடமிருந்து வந்தது: ' + tPerson
+            )}
+            lineItems={[
+              {
+                label: tr(lang, 'Credited Amount', 'जमा राशि', 'வரவு தொகை'),
+                value: tAmount,
+              },
+            ]}
+            totalLabel={tr(lang, 'Forwarded Request', 'आगे भेजने की माँग', 'திருப்பி அனுப்பக் கோரிக்கை')}
+            totalAmount={tUrl}
+            totalRegionKey="rf_p4_stranger_credit"
+            actionLabel={tr(lang, 'Forward Difference via UPI', 'बाकी राशि आगे भेजें', 'மீதித் தொகையை அனுப்பு')}
+          />
+          <SimNoticeAlert
+            WrapRegion={InspectableRegion}
+            sharedProps={sharedInspect}
+            lang={lang}
+            severity="danger"
+            regionKey="rf_p4_ncrp_freeze"
+            badgeText={tr(lang, 'BANK SMS · NCRP LAYER HOLD', 'बैंक SMS · NCRP खाता रोक', 'வங்கி SMS · NCRP கணக்கு முடக்கம்')}
+            title={tr(
+              lang,
+              'Debit Freeze / Lien Placed on Linked Account',
+              'लिंक किए गए बैंक खाते पर डेबिट फ़्रीज़ लगा',
+              'இணைக்கப்பட்ட வங்கிக் கணக்கு தற்காலிகமாக முடக்கப்பட்டது'
+            )}
+            body={tr(
+              lang,
+              'Disputed money traced through multi-layer complaint may freeze the receiving student or parent account until Cyber Cell verifies innocence.',
+              'शिकायत की मनी-ट्रेल जुड़ने से छात्र या माता-पिता का प्राप्तकर्ता खाता Cyber Cell जाँच तक फ़्रीज़ हो सकता है।',
+              'புகார் பணப் பாதையில் இணைந்ததால் சைபர் பிரிவு சரிபார்க்கும் வரை வங்கிக் கணக்கு முடக்கப்படலாம்.'
+            )}
+          />
+        </View>
+      );
+
+    case 'dev_linkedin_repo_dm':
+      return (
+        <SimChatThread
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          themeTone="linkedin"
+          platformName={tBrand}
+          contactName={tPerson}
+          contactSub={tr(lang, 'Founding CTO · Remote AI/Web3', 'CTO · रिमोट AI/Web3', 'CTO · தொலைநிலை AI/Web3')}
+          bubbles={[
+            {
+              regionKey: 'rf_p5_urgency_hook',
+              text: `${tOffer} (${tAmount}). ${tr(
+                lang,
+                'Loved your GitHub profile! Fix one UI bug in our starter test within 90 mins to finalize offer.',
+                'आपका GitHub अच्छा लगा! ऑफर पक्का करने के लिए 90 मिनट में हमारे टेस्ट कोड का एक बग ठीक करें।',
+                'உங்கள் GitHub நன்றாக உள்ளது! 90 நிமிடத்தில் எங்கள் சோதனைக் குறியீட்டில் உள்ள பிழையைச் சரிசெய்யவும்.'
+              )}`,
+              time: '02:05 PM',
+            },
+          ]}
+          embedCard={{
+            regionKey: 'rf_p5_run_locally',
+            danger: true,
+            title: tr(lang, 'Starter Test Repository', 'स्टार्टर टेस्ट रिपॉज़िटरी', 'சோதனைக் குறியீட்டுக் களஞ்சியம்'),
+            subtitle: tr(
+              lang,
+              'Clone & run "npm install" directly on your main dev laptop right now before our call.',
+              'कॉल से पहले सीधे अपने मुख्य लैपटॉप पर क्लोन करके "npm install" चलाएँ।',
+              'அழைப்புக்கு முன் உங்கள் முதன்மை மடிக்கணினியில் கிளோன் செய்து "npm install" இயக்கவும்.'
+            ),
+            linkText: tUrl,
+          }}
+        />
+      );
+
+    case 'repo_package_viewer':
+      return (
+        <SimFileViewer
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          repoTitle={`${tSender} / interview-starter`}
+          fileTabs={['package.json', '.vscode/tasks.json']}
+          files={[
+            {
+              filename: 'package.json (excerpt)',
+              regionKey: 'rf_p5_postinstall',
+              lines: [
+                { num: 4, code: '"scripts": {' },
+                { num: 5, code: '  "dev": "next dev",' },
+                {
+                  num: 6,
+                  flagged: true,
+                  code: '  "postinstall": "node ./demo_placeholder_check.js"',
+                },
+                { num: 7, code: '} // harmless placeholder representing auto-exec hook' },
+              ],
+            },
+            {
+              filename: '.vscode/tasks.json (excerpt)',
+              regionKey: 'rf_p5_vscode_autostart',
+              lines: [
+                {
+                  num: 2,
+                  flagged: true,
+                  code: '"runOptions": { "runOn": "folderOpen" },',
+                },
+                {
+                  num: 3,
+                  code: '"command": "echo demo-env-check-stand-in"',
+                },
+              ],
+            },
+          ]}
+          footerWarning={tr(
+            lang,
+            'In real attacks, hidden preinstall/folderOpen tasks read browser cookies, .env secrets, and wallet extensions silently.',
+            'असली हमलों में छिपी postinstall या folderOpen स्क्रिप्ट चुपचाप .env कुंजियाँ, ब्राउज़र कुकीज़ व वॉलेट डेटा चुराती हैं।',
+            'நிஜத் தாக்குதல்களில் மறைந்திருக்கும் postinstall மற்றும் folderOpen நிரல்கள் .env ரகசியங்கள் மற்றும் உலாவித் தரவைத் திருடும்.'
+          )}
+        />
+      );
+
+    case 'predatory_journal_email':
+      return (
+        <SimEmailInbox
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          inboxLabel={tBrand}
+          fromName={tr(lang, 'Chief Editorial Board', 'मुख्य संपादकीय बोर्ड', 'தலைமை ஆசிரியர் குழு')}
+          fromEmail={tSender}
+          fromRegionKey="rf_p6_spoof_domain"
+          subject={`${tOffer} — ${tr(lang, 'Urgent Confirmation Required', 'तुरंत पुष्टि आवश्यक', 'உடனடி உறுதிப்படுத்தல் தேவை')}`}
+          badges={[
+            tr(lang, '48-Hr Express Review', '48-घंटे तेज़ समीक्षा', '48 மணி நேர விரைவு மதிப்பாய்வு'),
+            tr(lang, 'Cosmos Impact Factor 9.4', 'कॉसमॉस इम्पैक्ट फैक्टर 9.4', 'போலி தாக்கக் காரணி 9.4'),
+          ]}
+          badgesRegionKey="rf_p6_fake_review"
+          bodyParagraphs={[
+            tr(
+              lang,
+              'Dear ' + tPerson + ', your manuscript/application is pre-approved for this month issue without further revisions.',
+              'प्रिय ' + tPerson + ', आपका शोध-पत्र/आवेदन बिना किसी बदलाव के इस माह के अंक के लिए पहले से स्वीकृत है।',
+              'அன்புள்ள ' + tPerson + ', உங்கள் ஆய்வுக் கட்டுரை/விண்ணப்பம் எவ்வித மாற்றமுமின்றி ஏற்கப்பட்டுள்ளது.'
+            ),
+            tr(
+              lang,
+              'Complete fee verification (' + tAmount + ') before midnight at ' + tUrl + ' to guarantee indexing.',
+              'इंडेक्सिंग पक्की करने के लिए आधी रात से पहले ' + tUrl + ' पर ' + tAmount + ' शुल्क जमा करें।',
+              'பதிவை உறுதிப்படுத்த நள்ளிரவுக்கு முன் ' + tUrl + '-ல் ' + tAmount + ' செலுத்தவும்.'
+            ),
+          ]}
+          ctaLabel={tr(lang, 'Pay Clearance Fee Now', 'अभी शुल्क जमा करें', 'இப்போது கட்டணம் செலுத்து')}
+        />
+      );
+
+    case 'journal_apc_invoice':
+      return (
+        <View style={[styles.sceneFillLight, { padding: 12 }]}>
+          <SimPaymentSheet
+            WrapRegion={InspectableRegion}
+            sharedProps={sharedInspect}
+            lang={lang}
+            headerLabel={tBrand}
+            partyLine={`${tr(lang, 'Ref:', 'संदर्भ:', 'குறிப்பு:')} ${tSender}`}
+            lineItems={[
+              {
+                label: tOffer,
+                value: tAmount,
+              },
+              {
+                label: tr(lang, 'Scopus / Official Portal Listing', 'आधिकारिक पोर्टल जाँच', 'அதிகாரப்பூர்வ போர்ட்டல்'),
+                value: tr(lang, 'Not Verified Externally', 'सत्यापित नहीं', 'சரிபார்க்கப்படவில்லை'),
+              },
+            ]}
+            totalLabel={tr(lang, 'Express Deposit Before 11:59 PM', 'रात 11:59 से पहले जमा', 'இரவு 11:59 முன் செலுத்த')}
+            totalAmount={tAmount}
+            totalRegionKey="rf_p6_upfront_apc"
+            footnote={`${tr(lang, 'Pay via personal link / UPI:', 'व्यक्तिगत लिंक / UPI द्वारा:', 'தனிப்பட்ட லிங்க் / UPI மூலம்:')} ${tUrl}`}
+            actionLabel={tr(lang, 'Pay ' + tAmount + ' Now', 'अभी ' + tAmount + ' भरें', 'இப்போது ' + tAmount + ' செலுத்து')}
+            actionRegionKey="rf_p6_personal_upi"
+          />
         </View>
       );
   }

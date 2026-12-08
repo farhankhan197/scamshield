@@ -6,8 +6,7 @@ import { SPACING, TOKENS, getBodyFont } from '@/theme/tokens';
 
 export function AppFooter() {
   const { lang, t, projectorMode } = useGame();
-  const maxWidth = projectorMode ? 1200 : 1040;
-  const fontSize = projectorMode ? 15 : 13.5;
+  const maxWidth = projectorMode ? 1320 : 1120;
 
   return (
     <View style={styles.footerOuter} accessibilityRole="summary">
@@ -15,19 +14,22 @@ export function AppFooter() {
         <Text
           style={[
             styles.privacyText,
-            { fontFamily: getBodyFont(lang, '400'), fontSize },
+            { fontFamily: getBodyFont(lang, '400'), fontSize: projectorMode ? 13.5 : 12.5 },
           ]}
         >
           {t.footerPrivacy}
         </Text>
-        <Text
-          style={[
-            styles.helplineText,
-            { fontFamily: getBodyFont(lang, '700'), fontSize },
-          ]}
-        >
-          {t.footerHelpline}
-        </Text>
+        <View style={styles.helplineRow}>
+          <View style={styles.helplineMark} />
+          <Text
+            style={[
+              styles.helplineText,
+              { fontFamily: getBodyFont(lang, '600'), fontSize: projectorMode ? 13.5 : 12.5 },
+            ]}
+          >
+            {t.footerHelpline}
+          </Text>
+        </View>
       </View>
     </View>
   );
@@ -35,11 +37,11 @@ export function AppFooter() {
 
 const styles = StyleSheet.create({
   footerOuter: {
-    backgroundColor: TOKENS.surface,
+    backgroundColor: TOKENS.bg,
     borderTopWidth: 1,
-    borderTopColor: TOKENS.rule,
+    borderTopColor: 'rgba(18, 17, 16, 0.18)',
     paddingHorizontal: SPACING.lg,
-    paddingVertical: 14,
+    paddingVertical: 16,
   },
   footerInner: {
     width: '100%',
@@ -52,10 +54,22 @@ const styles = StyleSheet.create({
   },
   privacyText: {
     color: TOKENS.muted,
-    lineHeight: 20,
+    lineHeight: 18,
+    flexShrink: 1,
+  },
+  helplineRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  helplineMark: {
+    width: 7,
+    height: 7,
+    backgroundColor: TOKENS.accent,
+    transform: [{ rotate: '45deg' }],
   },
   helplineText: {
     color: TOKENS.ink,
-    lineHeight: 20,
+    lineHeight: 18,
   },
 });

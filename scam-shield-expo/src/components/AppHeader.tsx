@@ -2,11 +2,14 @@ import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ShieldLogoIcon, SoundIcon } from '@/components/Icons';
+import { MiniLabel } from '@/components/GameUI';
 import { useGame } from '@/engine/gameStore';
 import {
+  MONO_FONT,
   RADII,
   SPACING,
   TOKENS,
+  TRACKING,
   getBodyFont,
   getDisplayFont,
   useSafeWidth,
@@ -32,16 +35,27 @@ export function AppHeader() {
     openModal,
   } = useGame();
   const width = useSafeWidth();
-  const isCompact = width < 640;
+  const isCompact = width < 720;
+  const showDivision = width >= 980;
   const hasProgress = Object.keys(results).length > 0;
-  const maxWidth = projectorMode ? 1200 : 1040;
+  const maxWidth = projectorMode ? 1320 : 1120;
 
   return (
-    <View style={styles.headerOuter}>
+    <View
+      style={[
+        styles.headerOuter,
+        Platform.OS === 'web' &&
+          ({
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+            backgroundColor: 'rgba(250, 248, 244, 0.86)',
+          } as object),
+      ]}
+    >
       <View style={[styles.headerInner, { maxWidth }]}>
         <View style={styles.brand}>
-          <View accessible={false}>
-            <ShieldLogoIcon size={26} />
+          <View style={styles.brandMark} accessible={false}>
+            <ShieldLogoIcon size={17} />
           </View>
           <View style={styles.brandTextWrap}>
             <Text
@@ -49,34 +63,28 @@ export function AppHeader() {
                 styles.brandTitle,
                 {
                   fontFamily: getDisplayFont(lang, '700'),
-                  fontSize: projectorMode ? 21 : 18.5,
+                  fontSize: projectorMode ? 20 : 18,
                 },
               ]}
               numberOfLines={1}
             >
               {t.appTitle}
             </Text>
-            <Text
-              style={[
-                styles.brandSub,
-                {
-                  fontFamily: getBodyFont(lang, '400'),
-                  fontSize: projectorMode ? 12.5 : 11.5,
-                },
-              ]}
-              numberOfLines={isCompact ? 2 : 1}
-            >
-              {t.division}
-            </Text>
+            {showDivision ? (
+              <MiniLabel style={styles.brandSub} numberOfLines={1}>
+                {t.division}
+              </MiniLabel>
+            ) : null}
           </View>
         </View>
 
         <View style={styles.controls}>
           {hasProgress ? (
             <Text
-              style={[styles.scoreText, { fontFamily: getBodyFont(lang, '600') }]}
+              style={[styles.scoreText, { fontFamily: MONO_FONT }]}
+              accessibilityLabel={`${totalScore} / ${scenarios.length * 2}`}
             >
-              {totalScore} / {scenarios.length * 2}
+              {String(totalScore).padStart(2, '0')} / {String(scenarios.length * 2).padStart(2, '0')}
             </Text>
           ) : null}
 
@@ -100,8 +108,8 @@ export function AppHeader() {
                     return [
                       styles.langOpt,
                       active && styles.langOptActive,
-                      !active && hovered && styles.hoverBg,
-                      state.pressed && styles.pressedBg,
+                      !active && hovered && styles.langOptHover,
+                      state.pressed && !active && styles.langOptPressed,
                     ];
                   }}
                 >
@@ -137,28 +145,30 @@ export function AppHeader() {
             <SoundIcon
               muted={muted}
               color={muted ? TOKENS.muted : TOKENS.ink}
-              size={17}
+              size={16}
             />
           </Pressable>
 
-          <Pressable
-            onPress={() => openModal('facilitator')}
-            accessibilityRole="button"
-            accessibilityLabel={`${t.facilitatorBtn} (Ctrl+Shift+F)`}
-            style={(state) => {
-              const hovered =
-                'hovered' in state ? Boolean((state as { hovered?: boolean }).hovered) : false;
-              return [
-                styles.textLinkBtn,
-                hovered && styles.hoverBg,
-                state.pressed && styles.pressedBg,
-              ];
-            }}
-          >
-            <Text style={[styles.textLinkLabel, { fontFamily: getBodyFont(lang, '600') }]}>
-              {t.facilitatorBtn}
-            </Text>
-          </Pressable>
+          {!isCompact ? (
+            <Pressable
+              onPress={() => openModal('facilitator')}
+              accessibilityRole="button"
+              accessibilityLabel={`${t.facilitatorBtn} (Ctrl+Shift+F)`}
+              style={(state) => {
+                const hovered =
+                  'hovered' in state ? Boolean((state as { hovered?: boolean }).hovered) : false;
+                return [
+                  styles.textLinkBtn,
+                  hovered && styles.hoverBg,
+                  state.pressed && styles.pressedBg,
+                ];
+              }}
+            >
+              <Text style={[styles.textLinkLabel, { fontFamily: getBodyFont(lang, '500') }]}>
+                {t.facilitatorBtn}
+              </Text>
+            </Pressable>
+          ) : null}
         </View>
       </View>
     </View>
@@ -167,99 +177,120 @@ export function AppHeader() {
 
 const styles = StyleSheet.create({
   headerOuter: {
-    backgroundColor: TOKENS.surface,
+    backgroundColor: TOKENS.bg,
     borderBottomWidth: 1,
-    borderBottomColor: TOKENS.rule,
+    borderBottomColor: 'rgba(18, 17, 16, 0.18)',
     zIndex: 20,
   },
   headerInner: {
     width: '100%',
     alignSelf: 'center',
     paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.md,
+    height: 64,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    flexWrap: 'wrap',
     gap: SPACING.md,
   },
   brand: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: SPACING.sm,
+    gap: 10,
     flexShrink: 1,
     minWidth: 0,
   },
+  brandMark: {
+    width: 32,
+    height: 32,
+    borderRadius: RADII.sm,
+    borderWidth: 1,
+    borderColor: TOKENS.ink,
+    backgroundColor: TOKENS.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   brandTextWrap: {
     flexShrink: 1,
+    minWidth: 0,
   },
   brandTitle: {
     color: TOKENS.ink,
-    lineHeight: 24,
+    lineHeight: 22,
+    letterSpacing: TRACKING.title,
+    ...(Platform.OS === 'web' ? { textTransform: 'lowercase' as const } : {}),
   },
   brandSub: {
-    color: TOKENS.muted,
-    lineHeight: 16,
+    fontSize: 9.5,
+    lineHeight: 13,
+    letterSpacing: 1.3,
+    marginTop: 1,
   },
   controls: {
     flexDirection: 'row',
     alignItems: 'center',
-    flexWrap: 'wrap',
-    maxWidth: '100%',
-    flexShrink: 1,
-    gap: SPACING.xs,
+    flexShrink: 0,
+    gap: 4,
   },
   scoreText: {
-    fontSize: 13.5,
-    color: TOKENS.ink,
-    paddingHorizontal: SPACING.sm,
-    ...(Platform.OS === 'web' ? { fontVariantNumeric: 'tabular-nums' } : {}),
+    fontSize: 12,
+    color: TOKENS.muted,
+    paddingHorizontal: 10,
+    letterSpacing: 0.4,
+    ...(Platform.OS === 'web' ? { fontVariantNumeric: 'tabular-nums' as const } : {}),
   } as object,
   langSwitch: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: TOKENS.surfaceSubtle,
+    backgroundColor: TOKENS.surface,
     borderRadius: RADII.sm,
-    padding: 2,
-    gap: 2,
+    borderWidth: 1,
+    borderColor: TOKENS.ink,
+    padding: 1,
+    gap: 1,
   },
   langOpt: {
-    minHeight: 32,
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-    borderRadius: RADII.xs,
+    minHeight: 30,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 4,
     justifyContent: 'center',
     alignItems: 'center',
   },
   langOptActive: {
-    backgroundColor: TOKENS.heroBg,
+    backgroundColor: TOKENS.ink,
+  },
+  langOptHover: {
+    backgroundColor: TOKENS.surfaceSubtle,
+  },
+  langOptPressed: {
+    backgroundColor: TOKENS.surfaceHover,
   },
   langOptText: {
-    fontSize: 12.5,
-    lineHeight: 18,
+    fontSize: 11.5,
+    lineHeight: 16,
     color: TOKENS.muted,
   },
   langOptTextActive: {
-    color: TOKENS.white,
+    color: TOKENS.heroInk,
   },
   iconUtilBtn: {
-    width: 36,
-    height: 36,
+    width: 34,
+    height: 34,
     borderRadius: RADII.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
   textLinkBtn: {
-    minHeight: 36,
+    minHeight: 34,
     paddingHorizontal: 8,
     paddingVertical: 6,
     borderRadius: RADII.sm,
     justifyContent: 'center',
-    flexShrink: 1,
   },
   textLinkLabel: {
-    fontSize: 13.5,
+    fontSize: 12.5,
     color: TOKENS.muted,
+    ...(Platform.OS === 'web' ? { textTransform: 'lowercase' as const } : {}),
   },
   hoverBg: {
     backgroundColor: TOKENS.surfaceSubtle,

@@ -2,7 +2,9 @@ import React from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ArcadeButton } from '@/components/GameUI';
-import { interpolate, loc, type LevelNumber } from '@/data/scenarios.schema';
+import { PILOT_SCENARIOS } from '@/data/scenarios';
+import { interpolate, loc, type LevelNumber, type TrackId } from '@/data/scenarios.schema';
+import { TRACK_IDS } from '@/data/tracks';
 import { useGame } from '@/engine/gameStore';
 import { getMissedFlagsRanked, LEVEL_NUMBERS } from '@/engine/scoring';
 import { SoundFX } from '@/engine/sound';
@@ -10,10 +12,12 @@ import { RADII, SHADOWS, SPACING, TOKENS, getBodyFont, getDisplayFont } from '@/
 
 export function ModalsHost({
   onJumpLevel,
+  onJumpTrack,
   onJumpSummary,
   onExitToMap,
 }: {
   onJumpLevel?: (lvl: LevelNumber) => void;
+  onJumpTrack?: (trackId: TrackId) => void;
   onJumpSummary?: () => void;
   onExitToMap?: () => void;
 }) {
@@ -155,6 +159,29 @@ export function ModalsHost({
 
               <View style={styles.sectionBlock}>
                 <Text style={[styles.sectionLabel, { fontFamily: getBodyFont(lang, '800') }]}>
+                  {t.facTracksLabel}
+                </Text>
+                <View style={styles.jumpRow}>
+                  {TRACK_IDS.map((tid) => (
+                    <Pressable
+                      key={tid}
+                      onPress={() => {
+                        SoundFX.play('click');
+                        closeModal();
+                        onJumpTrack?.(tid);
+                      }}
+                      style={({ pressed }) => [styles.jumpChipHighlight, pressed && styles.pressed]}
+                    >
+                      <Text style={[styles.jumpChipHighlightText, { fontFamily: getBodyFont(lang, '700') }]}>
+                        {t.tracks[tid].title}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </View>
+
+              <View style={styles.sectionBlock}>
+                <Text style={[styles.sectionLabel, { fontFamily: getBodyFont(lang, '800') }]}>
                   {t.facSkipLabel}
                 </Text>
                 <View style={styles.jumpRow}>
@@ -188,6 +215,24 @@ export function ModalsHost({
                     </Text>
                   </Pressable>
                 </View>
+              </View>
+
+              <View style={styles.analyticsBox}>
+                <Text style={[styles.analyticsTitle, { fontFamily: getDisplayFont(lang, '700') }]}>
+                  {t.facSourcesTitle}
+                </Text>
+                {PILOT_SCENARIOS.map((scn) => (
+                  <View key={scn.id} style={styles.analyticsItem}>
+                    <Text style={[styles.analyticsRow, { fontFamily: getBodyFont(lang, '700') }]}>
+                      [{scn.courseModule}] {loc(scn.reveal.source.label, lang)} ({scn.reveal.source.type})
+                    </Text>
+                    {scn.reveal.source.verificationNote ? (
+                      <Text style={[styles.analyticsEmpty, { fontFamily: getBodyFont(lang, '400') }]}>
+                        {loc(scn.reveal.source.verificationNote, lang)}
+                      </Text>
+                    ) : null}
+                  </View>
+                ))}
               </View>
 
               <View style={styles.analyticsBox}>
@@ -243,19 +288,19 @@ export function ModalsHost({
 const styles = StyleSheet.create({
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(22, 35, 59, 0.65)',
+    backgroundColor: 'rgba(18, 17, 16, 0.55)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: SPACING.lg,
   },
   modalCard: {
     width: '100%',
-    maxWidth: 560,
+    maxWidth: 580,
     maxHeight: '88%',
     backgroundColor: TOKENS.surface,
     borderRadius: RADII.md,
     borderWidth: 1,
-    borderColor: TOKENS.rule,
+    borderColor: TOKENS.ink,
     padding: SPACING.xxl,
     overflow: 'hidden',
     ...(SHADOWS.md as object),
@@ -267,26 +312,28 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   modalTitle: {
-    fontSize: 22,
+    fontSize: 26,
+    letterSpacing: -0.5,
+    textTransform: 'lowercase',
     color: TOKENS.ink,
   },
   modalSub: {
-    fontSize: 14,
+    fontSize: 13.5,
     color: TOKENS.muted,
     marginBottom: 14,
   },
   closeBtn: {
     minWidth: 36,
     minHeight: 36,
-    borderRadius: RADII.sm,
+    borderRadius: RADII.xs,
     borderWidth: 1,
-    borderColor: TOKENS.ruleStrong,
-    backgroundColor: TOKENS.surfaceSubtle,
+    borderColor: TOKENS.ink,
+    backgroundColor: TOKENS.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   closeBtnText: {
-    fontSize: 15,
+    fontSize: 14,
     color: TOKENS.ink,
     fontWeight: '700',
   },
@@ -304,39 +351,41 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   sectionLabel: {
-    fontSize: 13.5,
-    color: TOKENS.ink,
+    fontSize: 10.5,
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+    color: TOKENS.muted,
     marginBottom: 8,
   },
   jumpRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: 7,
   },
   jumpChip: {
-    minHeight: 36,
-    paddingHorizontal: 12,
-    borderRadius: RADII.sm,
+    minHeight: 34,
+    paddingHorizontal: 11,
+    borderRadius: RADII.xs,
     borderWidth: 1,
-    borderColor: TOKENS.ruleStrong,
+    borderColor: TOKENS.ink,
     backgroundColor: TOKENS.surface,
     justifyContent: 'center',
   },
   jumpChipText: {
-    fontSize: 13,
+    fontSize: 12.5,
     color: TOKENS.ink,
   },
   jumpChipHighlight: {
-    minHeight: 36,
-    paddingHorizontal: 12,
-    borderRadius: RADII.sm,
+    minHeight: 34,
+    paddingHorizontal: 11,
+    borderRadius: RADII.xs,
     borderWidth: 1,
     borderColor: TOKENS.ink,
-    backgroundColor: TOKENS.accentTint,
+    backgroundColor: TOKENS.accent,
     justifyContent: 'center',
   },
   jumpChipHighlightText: {
-    fontSize: 13,
+    fontSize: 12.5,
     color: TOKENS.ink,
   },
   analyticsBox: {
@@ -349,70 +398,77 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   analyticsTitle: {
-    fontSize: 15,
+    fontSize: 16,
+    letterSpacing: -0.2,
     color: TOKENS.ink,
   },
   analyticsEmpty: {
-    fontSize: 13.5,
+    fontSize: 12.5,
     color: TOKENS.muted,
   },
   analyticsItem: {
     gap: 4,
   },
   analyticsRow: {
-    fontSize: 13,
+    fontSize: 12.5,
     color: TOKENS.ink,
   },
   analyticsBarTrack: {
     height: 6,
-    borderRadius: 999,
+    borderRadius: 0,
     backgroundColor: TOKENS.surface,
+    borderWidth: 1,
+    borderColor: TOKENS.ink,
     overflow: 'hidden',
   },
   analyticsBarFill: {
     height: '100%',
     backgroundColor: TOKENS.danger,
-    borderRadius: 999,
   },
   discussBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(22, 35, 59, 0.92)',
+    backgroundColor: 'rgba(18, 17, 16, 0.9)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
   },
   discussCard: {
-    maxWidth: 640,
+    maxWidth: 660,
     backgroundColor: TOKENS.surface,
     borderRadius: RADII.md,
     borderWidth: 1,
-    borderColor: TOKENS.rule,
-    padding: 28,
+    borderColor: TOKENS.ink,
+    padding: 30,
     alignItems: 'center',
-    gap: 14,
+    gap: 15,
     ...(SHADOWS.md as object),
   },
   pillBadge: {
-    backgroundColor: TOKENS.accentTint,
-    borderColor: TOKENS.ruleStrong,
+    backgroundColor: TOKENS.accent,
+    borderColor: TOKENS.ink,
     borderWidth: 1,
-    borderRadius: RADII.sm,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
+    borderRadius: 4,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    transform: [{ rotate: '-2deg' }],
   },
   pillText: {
     color: TOKENS.ink,
-    fontSize: 12.5,
+    fontSize: 9.5,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
   },
   discussTitle: {
     color: TOKENS.ink,
-    fontSize: 28,
+    fontSize: 36,
+    letterSpacing: -0.9,
+    textTransform: 'lowercase',
     textAlign: 'center',
   },
   discussPrompt: {
     color: TOKENS.muted,
-    fontSize: 17,
-    lineHeight: 26,
+    fontSize: 16,
+    lineHeight: 25,
     textAlign: 'center',
     marginBottom: 8,
   },

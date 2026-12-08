@@ -2,7 +2,18 @@ import type { LanguageCode } from '../i18n/types';
 
 export type DeviceType = 'android' | 'iphone' | 'tablet' | 'laptop';
 export type LevelNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
-export type ChannelType = 'browser' | 'sms' | 'whatsapp' | 'email' | 'call' | 'video_call';
+export type TrackId = 'basics' | 'ai' | 'dating' | 'gaming' | 'social' | 'campus';
+export type ChannelType =
+  | 'browser'
+  | 'sms'
+  | 'whatsapp'
+  | 'email'
+  | 'call'
+  | 'video_call'
+  | 'social'
+  | 'dating'
+  | 'discord'
+  | 'repo';
 export type ScoreTier = 0 | 1 | 2;
 export type ActionType = 'safe' | 'cautious' | 'risky' | 'trap';
 
@@ -59,7 +70,19 @@ export type ScreenUIType =
   | 'grant_letter_email'
   | 'grant_deposit_invoice'
   | 'deepfake_meet_call'
-  | 'deepfake_meet_chat';
+  | 'deepfake_meet_chat'
+  | 'linkedin_internship_dm'
+  | 'ai_liveness_camera_prompt'
+  | 'dating_venue_insistence'
+  | 'cafe_bill_coercion'
+  | 'discord_accidental_report_dm'
+  | 'discord_qr_login_approval'
+  | 'insta_gaming_trade_dm'
+  | 'upi_credit_ncrp_notice'
+  | 'dev_linkedin_repo_dm'
+  | 'repo_package_viewer'
+  | 'predatory_journal_email'
+  | 'journal_apc_invoice';
 
 export interface LocalizedText {
   en: string;
@@ -132,12 +155,14 @@ export interface ScenarioReveal {
   source: {
     type: string;
     label: LocalizedText;
+    verificationNote?: LocalizedText;
   };
 }
 
 export interface Scenario {
   id: string;
-  level: LevelNumber;
+  level?: LevelNumber;
+  trackId?: TrackId;
   learningObjective: LocalizedText;
   courseModule: string;
   channel: ChannelType;
@@ -189,7 +214,6 @@ export function renderScnText(
 export function validateScenarios(list: Scenario[]): true {
   const requiredKeys: (keyof Scenario)[] = [
     'id',
-    'level',
     'learningObjective',
     'courseModule',
     'channel',
@@ -209,15 +233,24 @@ export function validateScenarios(list: Scenario[]): true {
     '6.1', '6.2', '6.3',
     '7.1', '7.2', '7.3',
     '8.1', '8.2', '8.3',
+    '10.1', '11.1', '12.1', '12.2', '13.1', '14.1', '14.2',
   ]);
+  const seenIds = new Set<string>();
   const errors: string[] = [];
 
   list.forEach((scn, idx) => {
+    if (seenIds.has(scn.id)) {
+      errors.push(`Duplicate scenario id: ${scn.id}`);
+    }
+    seenIds.add(scn.id);
     requiredKeys.forEach((k) => {
       if (scn[k] === undefined || scn[k] === null) {
         errors.push(`Scenario[${idx}] (${scn.id || 'unknown'}) missing key: ${k}`);
       }
     });
+    if (!scn.level && !scn.trackId) {
+      errors.push(`Scenario ${scn.id} must specify either level or trackId`);
+    }
     if (!validModules.has(scn.courseModule)) {
       errors.push(`Scenario ${scn.id} invalid courseModule: ${scn.courseModule}`);
     }

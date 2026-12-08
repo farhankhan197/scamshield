@@ -1,8 +1,8 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
-import { ArcadeButton, GameCard } from '@/components/GameUI';
+import { ArcadeButton, GameCard, MiniLabel } from '@/components/GameUI';
 import { ClockIcon, WarnIcon } from '@/components/Icons';
 import { interpolate } from '@/data/scenarios.schema';
 import { useGame } from '@/engine/gameStore';
@@ -40,16 +40,23 @@ export default function BriefingScreen() {
       <GameCard bgColor={TOKENS.surface} reducedMotion={reducedMotion} style={styles.card}>
         <View style={styles.cardBody}>
           <View style={styles.metaRow}>
-            <ClockIcon color={TOKENS.warn} size={15} />
-            <Text style={[styles.metaLabel, { fontFamily: getBodyFont(lang, '600') }]}>
-              {t.levelWord} {currentLevel}, {t.scenariosCount}
-            </Text>
+            <ClockIcon color={TOKENS.accentText} size={14} />
+            <MiniLabel color={TOKENS.muted}>
+              {t.levelWord} {currentLevel} · {t.scenariosCount}
+            </MiniLabel>
           </View>
 
           <Text
             style={[
               styles.heading,
-              { fontFamily: getDisplayFont(lang, '700'), fontSize: 25 * scale },
+              {
+                fontFamily: getDisplayFont(lang, '700'),
+                fontSize: 30 * scale,
+                letterSpacing: -0.6,
+                ...(Platform.OS === 'web' && lang === 'en'
+                  ? { textTransform: 'lowercase' as const }
+                  : {}),
+              },
             ]}
           >
             {titleText}
@@ -57,12 +64,12 @@ export default function BriefingScreen() {
 
           <View style={styles.warnBox}>
             <View style={{ marginTop: 2 }}>
-              <WarnIcon color={TOKENS.warn} size={19} />
+              <WarnIcon color={TOKENS.warn} size={18} />
             </View>
             <Text
               style={[
                 styles.warnText,
-                { fontFamily: getBodyFont(lang, '600'), fontSize: 15 * scale },
+                { fontFamily: getBodyFont(lang, '600'), fontSize: 14.5 * scale },
               ]}
             >
               {t.preLevel3Safety}
@@ -129,15 +136,11 @@ const styles = StyleSheet.create({
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-  },
-  metaLabel: {
-    fontSize: 13.5,
-    color: TOKENS.muted,
+    gap: 7,
   },
   heading: {
     color: TOKENS.ink,
-    lineHeight: 33,
+    lineHeight: 36,
   },
   warnBox: {
     flexDirection: 'row',
@@ -145,18 +148,18 @@ const styles = StyleSheet.create({
     gap: 10,
     backgroundColor: TOKENS.warnBg,
     borderWidth: 1,
-    borderColor: TOKENS.warnBorder,
+    borderColor: TOKENS.ink,
     borderRadius: RADII.sm,
     padding: 14,
   },
   warnText: {
     flex: 1,
     color: TOKENS.warn,
-    lineHeight: 22,
+    lineHeight: 21,
   },
   descText: {
     color: TOKENS.muted,
-    lineHeight: 24,
+    lineHeight: 25,
   },
   actionsRow: {
     flexDirection: 'row',

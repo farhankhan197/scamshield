@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { SCENARIOS } from '../src/data/scenarios.ts';
+import { getTrackScenarios, TRACKS } from '../src/data/tracks.ts';
 import {
   renderScnText,
   validateScenarios,
@@ -11,16 +12,18 @@ import { detectDeviceType } from '../src/engine/deviceDetect.ts';
 import {
   applyScenarioOutcome,
   buildLevelQueue,
+  buildTrackQueue,
   computeLevelScore,
   computeTotalScore,
+  computeTrackScore,
   getBadgeKey,
   getMissedFlagsRanked,
   shuffleArray,
 } from '../src/engine/scoring.ts';
 import { STRINGS } from '../src/i18n/strings.ts';
 
-test('validateScenarios passes for all 27 bundled scenarios across 9 levels', () => {
-  assert.equal(SCENARIOS.length, 27);
+test('validateScenarios passes for all 33 scenarios (27 basics L1-9 + 6 pilot tracks)', () => {
+  assert.equal(SCENARIOS.length, 33);
   assert.equal(validateScenarios(SCENARIOS), true);
   for (const lvl of [1, 2, 3, 4, 5, 6, 7, 8, 9] as const) {
     assert.equal(
@@ -28,6 +31,10 @@ test('validateScenarios passes for all 27 bundled scenarios across 9 levels', ()
       3,
       `Level ${lvl} should have 3 scenarios`
     );
+  }
+  assert.equal(TRACKS.length, 6);
+  for (const tr of TRACKS) {
+    assert.ok(getTrackScenarios(tr.id, SCENARIOS).length >= 1, `Track ${tr.id} should have scenarios`);
   }
 });
 
@@ -104,6 +111,28 @@ test('buildLevelQueue builds 3 non-retry items for a level', () => {
   const q = buildLevelQueue(SCENARIOS, 2);
   assert.equal(q.length, 3);
   assert.ok(q.every((item) => !item.useVariant && !item.isRetry));
+});
+
+test('buildTrackQueue & computeTrackScore group scenarios by config track IDs cleanly', () => {
+  const campusScns = getTrackScenarios('campus', SCENARIOS);
+  const campusQ = buildTrackQueue(campusScns);
+  assert.equal(campusQ.length, 2);
+  assert.ok(campusQ.some((item) => item.scenarioId === 'scn_p5_dev_repo'));
+  assert.ok(campusQ.some((item) => item.scenarioId === 'scn_p6_predatory_journal'));
+  assert.equal(
+    computeTrackScore(campusScns, {
+      scn_p5_dev_repo: {
+        firstScore: 2,
+        finalScore: 2,
+        retried: false,
+        masteredOnRetry: false,
+        timeMs: 4000,
+        inspectedCount: 2,
+        totalFlags: 3,
+      },
+    }),
+    2
+  );
 });
 
 test('applyScenarioOutcome queues variant retry on score 0 and masters on retry', () => {

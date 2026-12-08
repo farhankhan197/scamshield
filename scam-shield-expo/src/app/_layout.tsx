@@ -4,26 +4,23 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Slot, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
+import { useFonts } from 'expo-font';
 import {
-  useFonts,
-  NotoSerif_700Bold,
-} from '@expo-google-fonts/noto-serif';
+  SpaceGrotesk_400Regular,
+  SpaceGrotesk_500Medium,
+  SpaceGrotesk_600SemiBold,
+  SpaceGrotesk_700Bold,
+} from '@expo-google-fonts/space-grotesk';
 import {
   NotoSans_400Regular,
   NotoSans_600SemiBold,
   NotoSans_700Bold,
 } from '@expo-google-fonts/noto-sans';
 import {
-  NotoSerifDevanagari_700Bold,
-} from '@expo-google-fonts/noto-serif-devanagari';
-import {
   NotoSansDevanagari_400Regular,
   NotoSansDevanagari_600SemiBold,
   NotoSansDevanagari_700Bold,
 } from '@expo-google-fonts/noto-sans-devanagari';
-import {
-  NotoSerifTamil_700Bold,
-} from '@expo-google-fonts/noto-serif-tamil';
 import {
   NotoSansTamil_400Regular,
   NotoSansTamil_600SemiBold,
@@ -43,7 +40,15 @@ void SplashScreen.preventAutoHideAsync();
 
 function AppShell() {
   const router = useRouter();
-  const { lang, modal, scenarios, openModal, closeModal, prepareLevelQueue } = useGame();
+  const {
+    lang,
+    modal,
+    scenarios,
+    openModal,
+    closeModal,
+    prepareLevelQueue,
+    prepareTrackQueue,
+  } = useGame();
 
   useEffect(() => {
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
@@ -99,6 +104,10 @@ function AppShell() {
           const hasTimer = scenarios.some((s) => s.level === lvl && Boolean(s.timedSeconds));
           router.replace(hasTimer ? '/briefing' : `/play/${lvl}`);
         }}
+        onJumpTrack={(trackId) => {
+          prepareTrackQueue(trackId);
+          router.replace(`/play/${trackId}`);
+        }}
         onJumpSummary={() => {
           router.replace('/summary');
         }}
@@ -112,15 +121,16 @@ function AppShell() {
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    NotoSerif_700Bold,
+    SpaceGrotesk_400Regular,
+    SpaceGrotesk_500Medium,
+    SpaceGrotesk_600SemiBold,
+    SpaceGrotesk_700Bold,
     NotoSans_400Regular,
     NotoSans_600SemiBold,
     NotoSans_700Bold,
-    NotoSerifDevanagari_700Bold,
     NotoSansDevanagari_400Regular,
     NotoSansDevanagari_600SemiBold,
     NotoSansDevanagari_700Bold,
-    NotoSerifTamil_700Bold,
     NotoSansTamil_400Regular,
     NotoSansTamil_600SemiBold,
     NotoSansTamil_700Bold,

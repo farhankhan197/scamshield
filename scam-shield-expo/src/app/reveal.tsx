@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -10,13 +11,13 @@ import { useRouter } from 'expo-router';
 
 import { ConfettiBurst } from '@/components/ConfettiBurst';
 import { DeviceFrame } from '@/components/DeviceFrame';
-import { AnimatedStar, ArcadeButton, GameCard } from '@/components/GameUI';
+import { AnimatedStar, ArcadeButton, GameCard, MiniLabel } from '@/components/GameUI';
 import { interpolate, loc, renderScnText } from '@/data/scenarios.schema';
 import { useGame } from '@/engine/gameStore';
 import { SoundFX } from '@/engine/sound';
 import {
+  MONO_FONT,
   RADII,
-  SHADOWS,
   SPACING,
   TOKENS,
   getBodyFont,
@@ -37,6 +38,7 @@ export default function RevealScreen() {
     projectorMode,
     reducedMotion,
     currentLevel,
+    activeTrackId,
     activeScenario,
     lastOutcome,
     inspectedFlagIds,
@@ -106,7 +108,7 @@ export default function RevealScreen() {
     if (nextScreen === 'level_summary') {
       router.replace('/level-summary');
     } else {
-      router.replace(`/play/${currentLevel}`);
+      router.replace(`/play/${activeTrackId ?? currentLevel}`);
     }
   };
 
@@ -120,12 +122,20 @@ export default function RevealScreen() {
       >
         <View style={styles.topBar}>
           <View style={styles.metaRow}>
-            <Text style={[styles.headingTitle, { fontFamily: getDisplayFont(lang, '700') }]}>
+            <Text
+              style={[
+                styles.headingTitle,
+                {
+                  fontFamily: getDisplayFont(lang, '700'),
+                  ...(Platform.OS === 'web' && lang === 'en'
+                    ? { textTransform: 'lowercase' as const }
+                    : {}),
+                },
+              ]}
+            >
               {t.revealHeading}
             </Text>
-            <Text style={[styles.moduleLabel, { fontFamily: getBodyFont(lang, '600') }]}>
-              {interpolate(t.moduleLabel, { mod: activeScenario.courseModule })}
-            </Text>
+            <MiniLabel>{interpolate(t.moduleLabel, { mod: activeScenario.courseModule })}</MiniLabel>
           </View>
           <ArcadeButton
             label={t.pauseExitBtn}
@@ -235,7 +245,7 @@ export default function RevealScreen() {
               >
                 <View style={styles.flagCardInner}>
                   <View style={styles.flagTopRow}>
-                    <Text style={[styles.flagCounterLabel, { fontFamily: getBodyFont(lang, '600') }]}>
+                    <Text style={[styles.flagCounterLabel, { fontFamily: MONO_FONT }]}>
                       {interpolate(t.redFlagCounter, {
                         idx: flagIdx + 1,
                         total: flags.length,
@@ -435,9 +445,9 @@ const styles = StyleSheet.create({
     width: '100%',
     alignSelf: 'center',
     paddingHorizontal: SPACING.lg,
-    paddingTop: SPACING.md,
-    paddingBottom: 28,
-    gap: 16,
+    paddingTop: SPACING.xl,
+    paddingBottom: 36,
+    gap: 18,
   },
   emptyWrap: {
     flex: 1,
@@ -454,20 +464,22 @@ const styles = StyleSheet.create({
   },
   metaRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
+    alignItems: 'baseline',
+    gap: 12,
     flexWrap: 'wrap',
   },
   headingTitle: {
-    fontSize: 22,
+    fontSize: 28,
+    lineHeight: 34,
+    letterSpacing: -0.6,
     color: TOKENS.ink,
   },
   moduleLabel: {
     color: TOKENS.muted,
-    fontSize: 13.5,
+    fontSize: 12.5,
   },
   grid: {
-    gap: 20,
+    gap: 24,
     alignItems: 'flex-start',
   },
   deviceCol: {
@@ -481,63 +493,63 @@ const styles = StyleSheet.create({
   panelCol: {
     flex: 1,
     width: '100%',
-    gap: 14,
+    gap: 16,
   },
   debriefTabsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6,
+    gap: 2,
+    alignSelf: 'flex-start',
+    backgroundColor: TOKENS.surface,
+    borderWidth: 1,
+    borderColor: TOKENS.ink,
+    borderRadius: RADII.sm,
+    padding: 2,
   },
   debriefTabBtn: {
-    minHeight: 34,
-    paddingHorizontal: 11,
-    paddingVertical: 6,
-    borderRadius: RADII.sm,
-    borderWidth: 1,
-    borderColor: TOKENS.ruleStrong,
-    backgroundColor: TOKENS.surface,
+    minHeight: 32,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 4,
     justifyContent: 'center',
   },
   debriefTabActive: {
-    backgroundColor: TOKENS.heroBg,
-    borderColor: TOKENS.heroBg,
+    backgroundColor: TOKENS.ink,
+    borderColor: TOKENS.ink,
   },
   debriefTabText: {
-    fontSize: 13,
+    fontSize: 12.5,
     color: TOKENS.muted,
   },
   debriefTabTextActive: {
-    color: TOKENS.white,
+    color: TOKENS.heroInk,
   },
   outcomeBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 10,
+    gap: 12,
     borderRadius: RADII.md,
     borderWidth: 1,
+    borderColor: TOKENS.ink,
     paddingHorizontal: 16,
-    paddingVertical: 13,
-    ...(SHADOWS.sm as object),
+    paddingVertical: 14,
   },
   outcomePass: {
     backgroundColor: TOKENS.successBg,
-    borderColor: TOKENS.successBorder,
   },
   outcomeNear: {
     backgroundColor: TOKENS.warnBg,
-    borderColor: TOKENS.warnBorder,
   },
   outcomeTrap: {
     backgroundColor: TOKENS.dangerBg,
-    borderColor: TOKENS.dangerBorder,
   },
   outcomeTitle: {
     flex: 1,
   },
   flagCardInner: {
-    padding: 18,
-    gap: 10,
+    padding: 20,
+    gap: 12,
   },
   flagTopRow: {
     flexDirection: 'row',
@@ -547,35 +559,37 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   flagCounterLabel: {
-    fontSize: 13,
+    fontSize: 10.5,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
     color: TOKENS.muted,
   },
   pagerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 5,
     flexWrap: 'wrap',
   },
   dotBtn: {
-    minWidth: 32,
-    minHeight: 32,
-    borderRadius: RADII.sm,
+    minWidth: 30,
+    minHeight: 30,
+    borderRadius: 4,
     borderWidth: 1,
-    borderColor: TOKENS.ruleStrong,
-    backgroundColor: TOKENS.surfaceSubtle,
+    borderColor: TOKENS.ink,
+    backgroundColor: TOKENS.surface,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 8,
+    paddingHorizontal: 7,
   },
   showAllBtn: {
-    minHeight: 32,
-    borderRadius: RADII.sm,
+    minHeight: 30,
+    borderRadius: 4,
     borderWidth: 1,
-    borderColor: TOKENS.ruleStrong,
-    backgroundColor: TOKENS.surfaceSubtle,
+    borderColor: TOKENS.ink,
+    backgroundColor: TOKENS.surface,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 10,
+    paddingHorizontal: 9,
   },
   dotBtnActive: {
     backgroundColor: TOKENS.accent,
@@ -585,7 +599,7 @@ const styles = StyleSheet.create({
     opacity: 0.4,
   },
   dotBtnText: {
-    fontSize: 13,
+    fontSize: 12.5,
     color: TOKENS.ink,
     fontWeight: '600',
   },
@@ -596,46 +610,51 @@ const styles = StyleSheet.create({
   flagTitle: {
     color: TOKENS.ink,
     marginTop: 2,
+    letterSpacing: -0.2,
   },
   flagDesc: {
     color: TOKENS.muted,
-    lineHeight: 22,
+    lineHeight: 23,
   },
   detailsInner: {
-    padding: 18,
-    gap: 14,
+    padding: 20,
+    gap: 16,
   },
   sectionBlock: {
-    gap: 4,
+    gap: 5,
   },
   labelCap: {
-    fontSize: 12.5,
+    fontSize: 10.5,
+    letterSpacing: 1.3,
+    textTransform: 'uppercase',
     color: TOKENS.muted,
   },
   bodyCopy: {
     fontSize: 14.5,
     color: TOKENS.ink,
-    lineHeight: 22,
+    lineHeight: 23,
   },
   helplineBox: {
     backgroundColor: TOKENS.accentTint,
     borderWidth: 1,
-    borderColor: TOKENS.warnBorder,
+    borderColor: TOKENS.ink,
     borderRadius: RADII.sm,
     padding: 14,
-    gap: 4,
+    gap: 5,
   },
   helplineCap: {
-    fontSize: 12.5,
+    fontSize: 10.5,
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
     color: TOKENS.warn,
   },
   helplineCopy: {
     fontSize: 14.5,
     color: TOKENS.ink,
-    lineHeight: 21,
+    lineHeight: 22,
   },
   sourceText: {
-    fontSize: 12.5,
+    fontSize: 12,
     color: TOKENS.muted,
   },
   sourceStrong: {

@@ -57,6 +57,17 @@ export function buildLevelQueue(
   }));
 }
 
+export function buildTrackQueue(
+  trackScenarios: readonly Scenario[],
+  rng: () => number = Math.random
+): QueueItem[] {
+  return shuffleArray(trackScenarios, rng).map((s) => ({
+    scenarioId: s.id,
+    useVariant: false,
+    isRetry: false,
+  }));
+}
+
 export function computeTotalScore(
   scenarios: readonly Scenario[],
   results: Record<string, ScenarioResultRecord>
@@ -75,6 +86,16 @@ export function computeLevelScore(
   return scenarios
     .filter((s) => s.level === level)
     .reduce((sum, s) => sum + (results[s.id]?.finalScore ?? 0), 0);
+}
+
+export function computeTrackScore(
+  trackScenarios: readonly Scenario[],
+  results: Record<string, ScenarioResultRecord>
+): number {
+  return trackScenarios.reduce(
+    (sum, s) => sum + (results[s.id]?.finalScore ?? 0),
+    0
+  );
 }
 
 export function getBadgeKey(totalScore: number, maxScore: number = 18): BadgeKey {

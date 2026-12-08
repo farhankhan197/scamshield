@@ -13,11 +13,14 @@ import type {
   LevelNumber,
   Scenario,
   ScenarioOutcome,
+  TrackId,
 } from '@/data/scenarios.schema';
+import { getTrackScenarios } from '@/data/tracks';
 import { detectDeviceType } from '@/engine/deviceDetect';
 import {
   applyScenarioOutcome,
   buildLevelQueue,
+  buildTrackQueue,
   computeTotalScore,
   MAX_LEVEL,
   type MissedFlagEntry,
@@ -51,6 +54,15 @@ const INITIAL_COMPLETED_LEVELS: Record<LevelNumber, boolean> = {
   9: false,
 };
 
+const INITIAL_COMPLETED_TRACKS: Record<TrackId, boolean> = {
+  ai: false,
+  dating: false,
+  gaming: false,
+  social: false,
+  campus: false,
+  basics: false,
+};
+
 interface GameContextValue {
   prefsLoaded: boolean;
   scenarios: Scenario[];
@@ -60,9 +72,12 @@ interface GameContextValue {
   muted: boolean;
   projectorMode: boolean;
   reducedMotion: boolean;
+  selectedPersona: TrackId | null;
   unlockedLevel: LevelNumber;
   completedLevels: Record<LevelNumber, boolean>;
+  completedTracks: Record<TrackId, boolean>;
   currentLevel: LevelNumber;
+  activeTrackId: TrackId | null;
   levelQueue: QueueItem[];
   queueIndex: number;
   activeQueueItem: QueueItem | null;
@@ -77,12 +92,14 @@ interface GameContextValue {
   isPaused: boolean;
   setLang: (next: LanguageCode) => void;
   setDevice: (next: DeviceType) => void;
+  setSelectedPersona: (next: TrackId | null) => void;
   toggleMuted: () => void;
   toggleProjector: () => void;
   openModal: (kind: ModalKind) => void;
   closeModal: () => void;
   unlockAllLevels: () => void;
   prepareLevelQueue: (lvl: LevelNumber) => QueueItem[];
+  prepareTrackQueue: (trackId: TrackId) => QueueItem[];
   markFlagInspected: (flagId: string) => void;
   advanceToStep: (nextStepId: string) => void;
   recordOutcome: (params: {
@@ -107,6 +124,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<LanguageCode>(DEFAULT_PREFS.lang);
   const [muted, setMutedState] = useState<boolean>(DEFAULT_PREFS.muted);
   const [projectorMode, setProjectorState] = useState<boolean>(DEFAULT_PREFS.projectorMode);
+  const [selectedPersona, setSelectedPersonaState] = useState<TrackId | null>(
+    DEFAULT_PREFS.selectedPersona
+  );
 
   // Responsive automatic device sensing from OS + live viewport + browser UA
   const device: DeviceType = useMemo(() => {
@@ -130,12 +150,16 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   // Accessibility: reduced motion
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  // Anonymous in-memory session state
-  const [unlockedLevel, setUnlockedLevel] = useState<LevelNumber>(1);
+  // Anonymous in-memory session state (all tracks & levels unlocked from start)
+  const [unlockedLevel, setUnlockedLevel] = useState<LevelNumber>(MAX_LEVEL);
   const [completedLevels, setCompletedLevels] = useState<Record<LevelNumber, boolean>>(
     INITIAL_COMPLETED_LEVELS
   );
+  const [completedTracks, setCompletedTracks] = useState<Record<TrackId, boolean>>(
+    INITIAL_COMPLETED_TRACKS
+  );
   const [currentLevel, setCurrentLevel] = useState<LevelNumber>(1);
+  const [activeTrackId, setActiveTrackId] = useState<TrackId | null>(null);
   const [levelQueue, setLevelQueue] = useState<QueueItem[]>([]);
   const [queueIndex, setQueueIndex] = useState<number>(0);
   const [currentStepId, setCurrentStepId] = useState<string>('');
@@ -157,6 +181,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       setLangState(loadedPrefs.lang);
       setMutedState(loadedPrefs.muted);
       setProjectorState(loadedPrefs.projectorMode);
+      setSelectedPersonaState(loadedPrefs.selectedPersona);
       SoundFX.setMuted(loadedPrefs.muted);
       setScenarios(loadedScenarios);
       setPrefsLoaded(true);
@@ -176,15 +201,34 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const persistPrefs = useCallback(
-    (patch: Partial<{ lang: LanguageCode; device: DeviceType; muted: boolean; projectorMode: boolean }>) => {
+    (
+      patch: Partial<{
+        lang: LanguageCode;
+        device: DeviceType;
+        muted: boolean;
+        projectorMode: boolean;
+        selectedPersona: TrackId | null;
+      }>
+    ) => {
       void savePreferences({
         lang: patch.lang ?? lang,
         device: patch.device ?? device,
         muted: patch.muted ?? muted,
         projectorMode: patch.projectorMode ?? projectorMode,
+        selectedPersona:
+          patch.selectedPersona !== undefined ? patch.selectedPersona : selectedPersona,
       });
     },
-    [device, lang, muted, projectorMode]
+    [device, lang, muted, projectorMode, selectedPersona]
+  );
+
+  const setSelectedPersona = useCallback(
+    (next: TrackId | null) => {
+      SoundFX.play('click');
+      setSelectedPersonaState(next);
+      persistPrefs({ selectedPersona: next });
+    },
+    [persistPrefs]
   );
 
   const setLang = useCallback(
@@ -238,12 +282,29 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const prepareLevelQueue = useCallback(
     (lvl: LevelNumber): QueueItem[] => {
       const q = buildLevelQueue(scenarios, lvl);
+      setActiveTrackId(null);
       setCurrentLevel(lvl);
       setLevelQueue(q);
       setQueueIndex(0);
       setInspectedFlagIds([]);
       setLastOutcome(null);
       const firstScn = q[0] ? scenarios.find((s) => s.id === q[0].scenarioId) : null;
+      setCurrentStepId(firstScn ? firstScn.startStep : '');
+      return q;
+    },
+    [scenarios]
+  );
+
+  const prepareTrackQueue = useCallback(
+    (trackId: TrackId): QueueItem[] => {
+      const q = buildTrackQueue(getTrackScenarios(trackId, scenarios));
+      setActiveTrackId(trackId);
+      const firstScn = q[0] ? scenarios.find((s) => s.id === q[0].scenarioId) : null;
+      setCurrentLevel(firstScn?.level ?? 1);
+      setLevelQueue(q);
+      setQueueIndex(0);
+      setInspectedFlagIds([]);
+      setLastOutcome(null);
       setCurrentStepId(firstScn ? firstScn.startStep : '');
       return q;
     },
@@ -293,27 +354,32 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const advanceQueueAfterReveal = useCallback((): 'play' | 'level_summary' => {
     const nextIdx = queueIndex + 1;
     if (nextIdx >= levelQueue.length) {
-      setCompletedLevels((prev) => ({ ...prev, [currentLevel]: true }));
-      if (currentLevel < MAX_LEVEL) {
-        const nextLvl = (currentLevel + 1) as LevelNumber;
-        setUnlockedLevel((prev) => (prev < nextLvl ? nextLvl : prev));
+      if (activeTrackId) {
+        setCompletedTracks((prev) => ({ ...prev, [activeTrackId]: true }));
+      } else {
+        setCompletedLevels((prev) => ({ ...prev, [currentLevel]: true }));
       }
       setQueueIndex(nextIdx);
       return 'level_summary';
     }
     const nextItem = levelQueue[nextIdx];
     const nextScn = nextItem ? scenarios.find((s) => s.id === nextItem.scenarioId) : null;
+    if (nextScn?.level) {
+      setCurrentLevel(nextScn.level);
+    }
     setQueueIndex(nextIdx);
     setInspectedFlagIds([]);
     setLastOutcome(null);
     setCurrentStepId(nextScn ? nextScn.startStep : '');
     return 'play';
-  }, [currentLevel, levelQueue, queueIndex, scenarios]);
+  }, [activeTrackId, currentLevel, levelQueue, queueIndex, scenarios]);
 
   const resetSession = useCallback(() => {
-    setUnlockedLevel(1);
+    setUnlockedLevel(MAX_LEVEL);
     setCompletedLevels(INITIAL_COMPLETED_LEVELS);
+    setCompletedTracks(INITIAL_COMPLETED_TRACKS);
     setCurrentLevel(1);
+    setActiveTrackId(null);
     setLevelQueue([]);
     setQueueIndex(0);
     setCurrentStepId('');
@@ -352,9 +418,12 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       muted,
       projectorMode,
       reducedMotion,
+      selectedPersona,
       unlockedLevel,
       completedLevels,
+      completedTracks,
       currentLevel,
+      activeTrackId,
       levelQueue,
       queueIndex,
       activeQueueItem,
@@ -369,12 +438,14 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       isPaused,
       setLang,
       setDevice,
+      setSelectedPersona,
       toggleMuted,
       toggleProjector,
       openModal,
       closeModal,
       unlockAllLevels,
       prepareLevelQueue,
+      prepareTrackQueue,
       markFlagInspected,
       advanceToStep,
       recordOutcome,
@@ -390,9 +461,12 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       muted,
       projectorMode,
       reducedMotion,
+      selectedPersona,
       unlockedLevel,
       completedLevels,
+      completedTracks,
       currentLevel,
+      activeTrackId,
       levelQueue,
       queueIndex,
       activeQueueItem,
@@ -407,12 +481,14 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       isPaused,
       setLang,
       setDevice,
+      setSelectedPersona,
       toggleMuted,
       toggleProjector,
       openModal,
       closeModal,
       unlockAllLevels,
       prepareLevelQueue,
+      prepareTrackQueue,
       markFlagInspected,
       advanceToStep,
       recordOutcome,

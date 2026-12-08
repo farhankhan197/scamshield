@@ -1,64 +1,69 @@
 /* tokens.css
- * Humanized Civic-Handbook Design Tokens for Scam Shield (AcSIR).
- * Anchor: a colleague showing you real scam messages that landed on their phone this week.
+ * Casebook design system for Scam Shield (AcSIR).
+ * A warm evidence sheet under a dot grid: near-black ink rules, one burned-
+ * terracotta stamp accent, hard offset paper shadows, Space Grotesk display.
  */
 
 :root {
   /* === Ground & Surfaces === */
-  --hero-bg: #16233B;         /* deep indigo-ink stage for primary hero contrast */
-  --hero-ink: #FAF8F4;        /* warm off-white on hero */
-  --hero-muted: #CBD5E1;      /* secondary slate-white on hero */
+  --hero-bg: #121110;         /* simulated device chrome only */
+  --hero-ink: #FAF8F4;
+  --hero-muted: #C9C3B8;
 
-  --bg: #F7F3EB;              /* warm unbleached paper canvas */
-  --surface: #FFFFFF;         /* elevated card surface */
-  --surface-subtle: #EFEAE0;  /* locked / muted inset surface */
-  --surface-hover: #E6DFD2;   /* quiet pointer hover tint */
+  --bg: #FAF8F4;              /* warm near-white evidence sheet */
+  --bg-dot: rgba(18, 17, 16, 0.10);
+  --surface: #FFFFFF;         /* paper panel */
+  --surface-subtle: #F1EEE7;  /* inset / secondary fill */
+  --surface-hover: #E9E4DA;   /* pointer hover */
 
   /* === Ink & Hairlines === */
-  --ink: #18202C;             /* tinted dark ink (~14.5:1 on #FFFFFF) */
-  --muted: #525A66;           /* secondary slate ink (~6.4:1 on #FFFFFF) */
-  --rule: #DCD4C6;            /* 1px paper separator */
-  --rule-strong: #B8AFA0;     /* interactive control outline */
+  --ink: #121110;             /* near-black ink (~18:1 on #FFFFFF) */
+  --muted: #57534C;           /* secondary ink (~7:1 on #FFFFFF) */
+  --rule: #DCD7CD;            /* quiet hairline */
+  --rule-strong: #121110;     /* structural 1px ink rule */
 
-  /* === Single Brand Accent: Saffron-Marigold (primary CTAs & active focus only) === */
-  --accent: #F29F05;          /* warm marigold (~9.8:1 with #18202C ink) */
-  --accent-hover: #DF9004;
-  --accent-pressed: #C67F02;
-  --accent-lip: #9E6302;
-  --accent-tint: #FDF3DB;
-  --accent-fg: #18202C;
+  /* === Single Accent: burned terracotta (stamp / CTA / active only) === */
+  --accent: #D2602F;
+  --accent-hover: #BE5326;
+  --accent-pressed: #A9471F;
+  --accent-lip: #7E3113;
+  --accent-tint: #FBEDE4;
+  --accent-fg: #121110;
+  --accent-text: #A8431C;     /* darker cut for small accent text */
 
   /* === Signal Pair (outcome feedback & alerts ONLY) === */
-  --success: #1E7E45;
-  --success-bg: #EAF6EE;
-  --success-border: #A8D5B8;
+  --success: #1F7A4D;
+  --success-bg: #EAF4ED;
+  --success-border: #A9CDB7;
 
-  --warn: #8A5A00;
-  --warn-bg: #FFF6DF;
-  --warn-border: #DFC378;
+  --warn: #8A5300;
+  --warn-bg: #FBF0D8;
+  --warn-border: #DCC07A;
 
-  --danger: #C62828;
-  --danger-bg: #FDECEC;
-  --danger-border: #E8ACAC;
+  --danger: #B3261E;
+  --danger-bg: #FBEAE8;
+  --danger-border: #E3A9A4;
 
   /* === Disabled === */
-  --disabled-bg: #EAE4D8;
-  --disabled-border: #D1C9BA;
-  --disabled-ink: #646B75;
+  --disabled-bg: #EDE9E1;
+  --disabled-border: #D5D0C6;
+  --disabled-ink: #6B665E;
 
-  /* === Typography (Noto Serif Display + Noto Sans Body; EN/HI/TA script parity) === */
-  --font-display: "NotoSerif_700Bold", "NotoSerifDevanagari_700Bold", "NotoSerifTamil_700Bold", "Noto Serif", Georgia, serif;
-  --font-body: "NotoSans_400Regular", "NotoSansDevanagari_400Regular", "NotoSansTamil_400Regular", "Noto Sans", sans-serif;
-  --font-mono: ui-monospace, "Menlo", monospace;
+  /* === Typography (Space Grotesk Latin; Noto Sans for Devanagari / Tamil) === */
+  --font-display: "SpaceGrotesk_700Bold", "Space Grotesk", "NotoSansDevanagari_700Bold", "NotoSansTamil_700Bold", "Noto Sans", sans-serif;
+  --font-body: "SpaceGrotesk_400Regular", "Space Grotesk", "NotoSansDevanagari_400Regular", "NotoSansTamil_400Regular", "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* === Radii (varied by role) === */
+  /* === Radii === */
   --radius-sm: 6px;           /* chips, inputs, secondary controls */
-  --radius-md: 12px;          /* cards, panels */
-  --radius-pill: 999px;       /* primary CTA action only */
+  --radius-md: 10px;          /* paper panels */
+  --radius-pill: 999px;       /* status chips only */
 
-  /* === Depth (role-specific: soft tinted shadow on static cards; press lip on buttons) === */
-  --shadow-card: 0 4px 16px rgba(22, 35, 59, 0.07);
-  --focus-ring: rgba(242, 159, 5, 0.45);
+  /* === Depth: one approach — solid ink offset edge === */
+  --shadow-card: 4px 4px 0 var(--ink);
+  --shadow-sm: 2px 2px 0 var(--ink);
+  --shadow-md: 6px 6px 0 var(--ink);
+  --focus-ring: rgba(210, 96, 47, 0.38);
 }
 
 html,
@@ -67,6 +72,23 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+}
+
+/* 22px dotted evidence-paper grid (reference: retailradar's dot-grid). */
+.casebook-grid {
+  background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Wide-tracked uppercase micro-label */
+.mini-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
 }
 
 :focus-visible,

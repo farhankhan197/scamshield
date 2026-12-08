@@ -1,9 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { DeviceType } from '@/data/scenarios.schema';
+import type { DeviceType, TrackId } from '@/data/scenarios.schema';
+import { TRACK_IDS } from '@/data/tracks';
 import type { LanguageCode } from '@/theme/tokens';
 
 /**
- * Stores ONLY non-sensitive UI preferences (language, mute, device, projector mode).
+ * Stores ONLY non-sensitive UI preferences (language, mute, device, projector mode, track focus).
  * Per the training privacy guarantee, simulated form inputs and session scores
  * are never persisted.
  */
@@ -14,6 +15,7 @@ export interface UserPreferences {
   muted: boolean;
   device: DeviceType;
   projectorMode: boolean;
+  selectedPersona: TrackId | null;
 }
 
 export const DEFAULT_PREFS: UserPreferences = {
@@ -21,6 +23,7 @@ export const DEFAULT_PREFS: UserPreferences = {
   muted: false,
   device: 'android',
   projectorMode: false,
+  selectedPersona: null,
 };
 
 export async function loadPreferences(): Promise<UserPreferences> {
@@ -38,6 +41,10 @@ export async function loadPreferences(): Promise<UserPreferences> {
           ? parsed.device
           : 'android',
       projectorMode: Boolean(parsed.projectorMode),
+      selectedPersona:
+        parsed.selectedPersona && TRACK_IDS.includes(parsed.selectedPersona)
+          ? parsed.selectedPersona
+          : null,
     };
   } catch {
     return DEFAULT_PREFS;
