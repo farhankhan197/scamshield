@@ -43,10 +43,37 @@ test('validateScenarios passes for all 33 scenarios (27 basics L1-9 + 6 pilot tr
   assert.equal(computeMaxScore(SCENARIOS), SCENARIOS.length * 2);
 
   const ids = SCENARIOS.map((s) => s.id);
+  const idSet = new Set(ids);
   assert.equal(new Set(ids).size, ids.length, 'Every scenario ID must be unique');
   for (const s of SCENARIOS) {
     assert.ok(Object.keys(s.steps).length >= 2, `${s.id} should have at least 2 steps`);
     assert.ok(Boolean(s.variant?.brand), `${s.id} should define a replay variant`);
+  }
+
+  // Unbuilt Phase 2 IDs queued in TRACKS are filtered out by getTrackScenarios so Home never renders missing rows
+  const pendingPhase2Ids = new Set([
+    'whatsapp-ghost-pairing',
+    'overseas-job-offer',
+    'mule-account-rental',
+    'fake-customer-care-remote-access',
+    'fake-echallan-apk',
+  ]);
+  for (const tr of TRACKS) {
+    const resolved = getTrackScenarios(tr.id, SCENARIOS);
+    assert.ok(resolved.every((s) => s && idSet.has(s.id)), `Resolved scenarios for ${tr.id} must all exist in SCENARIOS`);
+    for (const configuredId of tr.scenarioIds ?? []) {
+      assert.ok(
+        idSet.has(configuredId) || pendingPhase2Ids.has(configuredId),
+        `Track ${tr.id} references unexpected unknown ID: ${configuredId}`
+      );
+    }
+  }
+
+  // All 6 existing pilot scenarios must have translationStatus marked as draft
+  const pilotScns = SCENARIOS.filter((s) => Boolean(s.trackId));
+  assert.equal(pilotScns.length, 6);
+  for (const p of pilotScns) {
+    assert.deepEqual(p.translationStatus, { hi: 'draft', ta: 'draft' }, `${p.id} must be marked draft`);
   }
 });
 
@@ -237,6 +264,13 @@ test('computeTotalScore, computeLevelScore, and getBadgeKey compute accurate tie
   assert.equal(getBadgeKey(9, 18), 'defender');
   assert.equal(getBadgeKey(13, 18), 'spotter');
   assert.equal(getBadgeKey(17, 18), 'pro');
+  // 2-scenario track (maxScore = 4)
+  assert.equal(getBadgeKey(0, 4), 'apprentice');
+  assert.equal(getBadgeKey(1, 4), 'apprentice');
+  assert.equal(getBadgeKey(2, 4), 'defender');
+  assert.equal(getBadgeKey(3, 4), 'spotter');
+  assert.equal(getBadgeKey(4, 4), 'pro');
+  // Everyday basics (27 scenarios, maxScore = 54)
   assert.equal(getBadgeKey(16, 18), 'pro');
   assert.equal(getBadgeKey(26, 30), 'pro');
   assert.equal(getBadgeKey(46, 54), 'pro');

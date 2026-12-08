@@ -11,6 +11,7 @@ export type PressureType =
   | 'authority'
   | 'shame';
 export type ScenarioIntensity = 'normal' | 'sensitive';
+export type TranslationState = 'draft' | 'reviewed';
 export type ChannelType =
   | 'browser'
   | 'sms'
@@ -177,6 +178,10 @@ export interface Scenario {
   channel: ChannelType;
   pressure?: PressureType;
   intensity?: ScenarioIntensity;
+  translationStatus?: {
+    hi: TranslationState;
+    ta: TranslationState;
+  };
   timedSeconds?: number;
   safeSteps?: LocalizedText[];
   reportTo?: LocalizedText[];

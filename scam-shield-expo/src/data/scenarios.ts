@@ -5960,6 +5960,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   {
     id: 'scn_p1_ai_liveness',
     trackId: 'careers',
+    translationStatus: { hi: 'draft', ta: 'draft' },
     courseModule: '10.1',
     channel: 'social',
     learningObjective: {
@@ -6281,6 +6282,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   {
     id: 'scn_p2_dating_cafe',
     trackId: 'chats',
+    translationStatus: { hi: 'draft', ta: 'draft' },
     courseModule: '11.1',
     channel: 'dating',
     learningObjective: {
@@ -6618,6 +6620,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   {
     id: 'scn_p3_discord_qr',
     trackId: 'chats',
+    translationStatus: { hi: 'draft', ta: 'draft' },
     courseModule: '12.1',
     channel: 'discord',
     learningObjective: {
@@ -6939,6 +6942,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   {
     id: 'scn_p4_bgmi_ncrp',
     trackId: 'chats',
+    translationStatus: { hi: 'draft', ta: 'draft' },
     courseModule: '12.2',
     channel: 'social',
     learningObjective: {
@@ -7260,6 +7264,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   {
     id: 'scn_p5_dev_repo',
     trackId: 'careers',
+    translationStatus: { hi: 'draft', ta: 'draft' },
     courseModule: '13.1',
     channel: 'repo',
     learningObjective: {
@@ -7581,6 +7586,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   {
     id: 'scn_p6_predatory_journal',
     trackId: 'campus',
+    translationStatus: { hi: 'draft', ta: 'draft' },
     courseModule: '14.1',
     channel: 'email',
     learningObjective: {
