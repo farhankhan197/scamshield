@@ -106,6 +106,7 @@ interface GameContextValue {
     elapsedMs: number;
   }) => void;
   advanceQueueAfterReveal: () => 'play' | 'level_summary';
+  skipActiveScenario: () => 'play' | 'level_summary';
   resetSession: () => void;
 }
 
@@ -377,6 +378,44 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     return 'play';
   }, [activeTrackId, currentLevel, levelQueue, queueIndex, scenarios]);
 
+  const skipActiveScenario = useCallback((): 'play' | 'level_summary' => {
+    const currentItem = levelQueue[queueIndex];
+    const currentScn = currentItem
+      ? scenarios.find((s) => s.id === currentItem.scenarioId)
+      : null;
+    if (currentScn) {
+      setResults((prev) => ({
+        ...prev,
+        [currentScn.id]: {
+          firstScore: 0,
+          finalScore: 0,
+          skipped: true,
+          retried: false,
+          masteredOnRetry: false,
+          timeMs: 0,
+          inspectedCount: 0,
+          totalFlags: currentScn.redFlags.length,
+        },
+      }));
+    }
+    const nextIdx = queueIndex + 1;
+    if (nextIdx >= levelQueue.length) {
+      if (activeTrackId) {
+        setCompletedTracks((prev) => ({ ...prev, [activeTrackId]: true }));
+      } else {
+        setCompletedLevels((prev) => ({ ...prev, [currentLevel]: true }));
+      }
+      return 'level_summary';
+    }
+    const nextItem = levelQueue[nextIdx];
+    const nextScn = nextItem ? scenarios.find((s) => s.id === nextItem.scenarioId) : null;
+    setQueueIndex(nextIdx);
+    setInspectedFlagIds([]);
+    setLastOutcome(null);
+    setCurrentStepId(nextScn ? nextScn.startStep : '');
+    return 'play';
+  }, [activeTrackId, currentLevel, levelQueue, queueIndex, scenarios]);
+
   const resetSession = useCallback(() => {
     setCompletedLevels(INITIAL_COMPLETED_LEVELS);
     setCompletedTracks(INITIAL_COMPLETED_TRACKS);
@@ -450,6 +489,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       advanceToStep,
       recordOutcome,
       advanceQueueAfterReveal,
+      skipActiveScenario,
       resetSession,
     }),
     [
@@ -491,6 +531,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       advanceToStep,
       recordOutcome,
       advanceQueueAfterReveal,
+      skipActiveScenario,
       resetSession,
     ]
   );

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
 import { SCENARIOS } from '../src/data/scenarios.ts';
 import { getTrackScenarios, TRACKS } from '../src/data/tracks.ts';
@@ -13,6 +15,7 @@ import {
   applyScenarioOutcome,
   buildLevelQueue,
   buildTrackQueue,
+  computeEffectiveMaxScore,
   computeLevelCount,
   computeLevelScore,
   computeMaxScore,
@@ -307,8 +310,41 @@ test('detectDeviceType senses OS, UA, and responsive viewport widths accurately'
     detectDeviceType({ platformOS: 'web', width: 760, height: 900, userAgent: 'Mozilla/5.0 (Windows NT 10.0)' }),
     'tablet'
   );
-  assert.equal(
-    detectDeviceType({ platformOS: 'web', width: 390, height: 844, userAgent: 'Mozilla/5.0 (iPhone)' }),
-    'iphone'
-  );
+  assert.equal(detectDeviceType({ platformOS: 'web', width: 390, height: 844, userAgent: 'Mozilla/5.0 (iPhone)' }), 'iphone');
+});
+
+test('skipped sensitive scenarios do not count as fail/zero and do not inflate max score denominator', () => {
+  const careersScns = getTrackScenarios('careers', SCENARIOS);
+  const results = {
+    scn_p1_ai_liveness: {
+      firstScore: 2 as const,
+      finalScore: 2 as const,
+      retried: false,
+      masteredOnRetry: false,
+      timeMs: 4000,
+      inspectedCount: 2,
+      totalFlags: 3,
+    },
+    'overseas-job-offer': {
+      firstScore: 0 as const,
+      finalScore: 0 as const,
+      skipped: true,
+      retried: false,
+      masteredOnRetry: false,
+      timeMs: 0,
+      inspectedCount: 0,
+      totalFlags: 4,
+    },
+  };
+  assert.equal(computeTrackScore(careersScns, results), 2);
+  assert.equal(computeEffectiveMaxScore(careersScns, results), 4);
+});
+
+test('SimUIPrimitives WrapRegion never passes style prop that overrides child surface/CTA backgrounds', () => {
+  const src = fs.readFileSync(path.join(process.cwd(), 'src/components/SimUIPrimitives.tsx'), 'utf8');
+  const wrapTags = src.match(/<WrapRegion[\s\S]*?>/g) ?? [];
+  assert.ok(wrapTags.length >= 10);
+  for (const tag of wrapTags) {
+    assert.ok(!tag.includes('style='), `WrapRegion must not pass style directly: ${tag}`);
+  }
 });

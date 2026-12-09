@@ -164,6 +164,7 @@ export const STRINGS = {
     facSourcePending: 'Needs verification',
     startHereTag: 'Start here',
     skipScenarioBtn: 'Skip / Exit',
+    skippedLabel: 'Skipped',
     sensitiveBannerText: 'Sensitive topic. Take your time or exit anytime. Real helpline: 1930 (cybercrime.gov.in)',
     tracks: {
       chats: {
@@ -354,6 +355,7 @@ export const STRINGS = {
     facSourcePending: 'सत्यापन शेष', /* [TRANSLATOR_CHECK] */
     startHereTag: 'यहाँ से शुरू करें', /* [TRANSLATOR_CHECK] */
     skipScenarioBtn: 'छोड़ें / बाहर निकलें', /* [TRANSLATOR_CHECK] */
+    skippedLabel: 'छोड़ा गया', /* [TRANSLATOR_CHECK] */
     sensitiveBannerText: 'संवेदनशील विषय। आप कभी भी बाहर निकल सकते हैं। वास्तविक हेल्पलाइन: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
     tracks: {
       chats: {
@@ -544,6 +546,7 @@ export const STRINGS = {
     facSourcePending: 'சரிபார்ப்பு தேவை', /* [TRANSLATOR_CHECK] */
     startHereTag: 'இங்கே தொடங்குக', /* [TRANSLATOR_CHECK] */
     skipScenarioBtn: 'தவிர்க்க / வெளியேறு', /* [TRANSLATOR_CHECK] */
+    skippedLabel: 'தவிர்க்கப்பட்டது', /* [TRANSLATOR_CHECK] */
     sensitiveBannerText: 'உணர்திறன் மிக்க தலைப்பு. எப்போது வேண்டுமானாலும் வெளியேறலாம். உதவி எண்: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
     tracks: {
       chats: {

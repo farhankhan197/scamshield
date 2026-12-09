@@ -15,7 +15,7 @@ import { StarIcon } from '@/components/Icons';
 import { loc } from '@/data/scenarios.schema';
 import { getTrackScenarios, TRACKS } from '@/data/tracks';
 import { useGame } from '@/engine/gameStore';
-import { computeLevelScore, computeTrackScore, getBadgeKey, LEVEL_NUMBERS } from '@/engine/scoring';
+import { computeEffectiveMaxScore, computeLevelScore, computeTrackScore, getBadgeKey, LEVEL_NUMBERS } from '@/engine/scoring';
 import { SoundFX } from '@/engine/sound';
 import {
   RADII,
@@ -63,11 +63,11 @@ export default function FinalSummaryScreen() {
     return init;
   });
 
-  const maxScore = scenarios.length * 2;
+  const maxScore = computeEffectiveMaxScore(scenarios, results);
   const badgeKey = getBadgeKey(totalScore, maxScore);
   const badgeTitle = t.badgeTitles[badgeKey];
 
-  const played = Object.values(results);
+  const played = Object.values(results).filter((r) => !r.skipped);
   const avgSec = played.length
     ? Math.round(played.reduce((a, r) => a + r.timeMs, 0) / played.length / 1000)
     : 0;
@@ -173,7 +173,7 @@ export default function FinalSummaryScreen() {
                 const trackScenarios = getTrackScenarios(tr.id, scenarios);
                 if (trackScenarios.length === 0) return null;
                 const trackScore = computeTrackScore(trackScenarios, results);
-                const trackMax = trackScenarios.length * 2;
+                const trackMax = computeEffectiveMaxScore(trackScenarios, results);
                 const keyStr = tr.id;
                 const isOpen = Boolean(expandedLevels[keyStr]);
 
@@ -205,9 +205,10 @@ export default function FinalSummaryScreen() {
                       <View style={styles.levelGroupRows}>
                         {trackScenarios.map((s) => {
                           const r = results[s.id];
+                          const isSkipped = Boolean(r?.skipped);
                           const sc = r ? r.finalScore : 0;
                           const starKind = sc === 2 ? 'full' : sc === 1 ? 'half' : 'empty';
-                          const timeTxt = r ? `${Math.round(r.timeMs / 1000)}s` : '—';
+                          const timeTxt = isSkipped ? t.skippedLabel : r ? `${Math.round(r.timeMs / 1000)}s` : '—';
                           return (
                             <View key={s.id} style={styles.rowItem}>
                               <View style={{ flex: 1 }}>
@@ -215,12 +216,18 @@ export default function FinalSummaryScreen() {
                                   {s.courseModule}: {loc(s.learningObjective, lang)}
                                 </Text>
                                 <Text style={[styles.rowMeta, { fontFamily: getBodyFont(lang, '400') }]}>
-                                  {timeTxt} • {r ? `${r.inspectedCount}/${r.totalFlags}` : '0'}{' '}
-                                  {t.cluesWord}
-                                  {r?.masteredOnRetry ? ` • ${t.masteredOnRetryTag}` : ''}
+                                  {isSkipped
+                                    ? t.skippedLabel
+                                    : `${timeTxt} • ${r ? `${r.inspectedCount}/${r.totalFlags}` : '0'} ${t.cluesWord}${r?.masteredOnRetry ? ` • ${t.masteredOnRetryTag}` : ''}`}
                                 </Text>
                               </View>
-                              <StarIcon kind={starKind} size={20} />
+                              {isSkipped ? (
+                                <Text style={[styles.rowMeta, { color: TOKENS.muted, fontFamily: getBodyFont(lang, '700') }]}>
+                                  {t.skippedLabel}
+                                </Text>
+                              ) : (
+                                <StarIcon kind={starKind} size={20} />
+                              )}
                             </View>
                           );
                         })}

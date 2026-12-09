@@ -129,40 +129,41 @@ export function SimChatThread({
             </View>
           );
 
-          if (b.regionKey) {
-            return (
-              <WrapRegion key={i} regionKey={b.regionKey} {...sharedProps} style={bubbleStyle}>
-                {content}
-              </WrapRegion>
-            );
-          }
-          return (
+          const renderedBubble = (
             <View key={i} style={bubbleStyle}>
               {content}
             </View>
           );
+
+          if (b.regionKey) {
+            return (
+              <WrapRegion key={i} regionKey={b.regionKey} {...sharedProps}>
+                {renderedBubble}
+              </WrapRegion>
+            );
+          }
+          return renderedBubble;
         })}
 
         {embedCard ? (
           embedCard.regionKey ? (
-            <WrapRegion
-              regionKey={embedCard.regionKey}
-              {...sharedProps}
-              style={[
-                styles.embedBox,
-                embedCard.danger && styles.embedBoxDanger,
-                isDark && !embedCard.danger && { backgroundColor: '#1E1F22', borderColor: '#3F4147' },
-              ]}
-            >
-              <Text
+            <WrapRegion regionKey={embedCard.regionKey} {...sharedProps}>
+              <View
                 style={[
-                  styles.embedTitle,
-                  fBody('700'),
-                  isDark && !embedCard.danger ? { color: '#FFFFFF' } : null,
+                  styles.embedBox,
+                  embedCard.danger && styles.embedBoxDanger,
+                  isDark && !embedCard.danger && { backgroundColor: '#1E1F22', borderColor: '#3F4147' },
                 ]}
               >
-                {embedCard.title}
-              </Text>
+                <Text
+                  style={[
+                    styles.embedTitle,
+                    fBody('700'),
+                    isDark && !embedCard.danger ? { color: '#FFFFFF' } : null,
+                  ]}
+                >
+                  {embedCard.title}
+                </Text>
               <Text
                 style={[
                   styles.embedSub,
@@ -173,6 +174,7 @@ export function SimChatThread({
                 {embedCard.subtitle}
               </Text>
               <Text style={[styles.embedLink, fBody('700')]}>{embedCard.linkText}</Text>
+              </View>
             </WrapRegion>
           ) : (
             <View style={[styles.embedBox, embedCard.danger && styles.embedBoxDanger]}>
@@ -225,11 +227,13 @@ export function SimPermissionPrompt({
     <View style={[styles.fill, { backgroundColor: bg, padding: 12, gap: 10 }]}>
       <View style={styles.urlRowBar}>
         {originRegionKey ? (
-          <WrapRegion regionKey={originRegionKey} {...sharedProps} style={styles.urlRowPill}>
-            <Text style={styles.urlBang}>!</Text>
-            <Text style={[styles.urlValue, fBody('600')]} numberOfLines={2}>
-              {originUrl}
-            </Text>
+          <WrapRegion regionKey={originRegionKey} {...sharedProps}>
+            <View style={styles.urlRowPill}>
+              <Text style={styles.urlBang}>!</Text>
+              <Text style={[styles.urlValue, fBody('600')]} numberOfLines={2}>
+                {originUrl}
+              </Text>
+            </View>
           </WrapRegion>
         ) : (
           <View style={styles.urlRowPill}>
@@ -249,15 +253,13 @@ export function SimPermissionPrompt({
         <Text style={[styles.permWarnLine, fBody('600'), { color: textMuted }]}>{warningText}</Text>
 
         {qrSection ? (
-          <WrapRegion
-            regionKey={qrSection.regionKey || ''}
-            {...sharedProps}
-            style={styles.qrAuthCard}
-          >
-            <View style={styles.qrFrame}>
-              <QrMockIcon size={58} />
+          <WrapRegion regionKey={qrSection.regionKey || ''} {...sharedProps}>
+            <View style={styles.qrAuthCard}>
+              <View style={styles.qrFrame}>
+                <QrMockIcon size={58} />
+              </View>
+              <Text style={[styles.qrCaptionText, fBody('700')]}>{qrSection.label}</Text>
             </View>
-            <Text style={[styles.qrCaptionText, fBody('700')]}>{qrSection.label}</Text>
           </WrapRegion>
         ) : null}
 
@@ -537,10 +539,12 @@ export function SimEmailInbox({
         <Text style={[styles.mailSubject, fBody('700')]}>{subject}</Text>
 
         {fromRegionKey ? (
-          <WrapRegion regionKey={fromRegionKey} {...sharedProps} style={styles.mailSenderRow}>
-            <Text style={[styles.mailSenderText, fBody('600')]}>
-              {fromName} &lt;{fromEmail}&gt;
-            </Text>
+          <WrapRegion regionKey={fromRegionKey} {...sharedProps}>
+            <View style={styles.mailSenderRow}>
+              <Text style={[styles.mailSenderText, fBody('600')]}>
+                {fromName} &lt;{fromEmail}&gt;
+              </Text>
+            </View>
           </WrapRegion>
         ) : (
           <View style={styles.mailSenderRow}>
@@ -554,12 +558,14 @@ export function SimEmailInbox({
       <View style={styles.mailBody}>
         {badges && badges.length > 0 ? (
           badgesRegionKey ? (
-            <WrapRegion regionKey={badgesRegionKey} {...sharedProps} style={styles.mailBadgesWrap}>
-              {badges.map((b) => (
-                <View key={b} style={styles.mailClaimBadge}>
-                  <Text style={[styles.mailClaimBadgeText, fBody('700')]}>{b}</Text>
-                </View>
-              ))}
+            <WrapRegion regionKey={badgesRegionKey} {...sharedProps}>
+              <View style={styles.mailBadgesWrap}>
+                {badges.map((b) => (
+                  <View key={b} style={styles.mailClaimBadge}>
+                    <Text style={[styles.mailClaimBadgeText, fBody('700')]}>{b}</Text>
+                  </View>
+                ))}
+              </View>
             </WrapRegion>
           ) : (
             <View style={styles.mailBadgesWrap}>
@@ -625,13 +631,15 @@ export function SimInstallPrompt({
         {sourceNote ? (
           <Text style={[styles.installSourceNote, fBody('400')]}>{sourceNote}</Text>
         ) : null}
-        <WrapRegion regionKey={regionKey} {...sharedProps} style={styles.installPermsBox}>
-          <Text style={[styles.installPermsHead, fBody('700')]}>{permissionsHeading}</Text>
-          {permissions.map((perm, idx) => (
-            <Text key={idx} style={[styles.installPermItem, fBody('400')]}>
-              • {perm}
-            </Text>
-          ))}
+        <WrapRegion regionKey={regionKey} {...sharedProps}>
+          <View style={styles.installPermsBox}>
+            <Text style={[styles.installPermsHead, fBody('700')]}>{permissionsHeading}</Text>
+            {permissions.map((perm, idx) => (
+              <Text key={idx} style={[styles.installPermItem, fBody('400')]}>
+                • {perm}
+              </Text>
+            ))}
+          </View>
         </WrapRegion>
         <View style={styles.installBtnRow}>
           <Text style={[styles.installCancelText, fBody('700')]}>{cancelLabel}</Text>
@@ -684,11 +692,13 @@ export function SimMockBrowserPage({
     <View style={[styles.fill, { backgroundColor: COLORS.white }]}>
       <View style={styles.browserAddressWrap}>
         {urlRegionKey ? (
-          <WrapRegion regionKey={urlRegionKey} {...sharedProps} style={styles.browserUrlPill}>
-            <LockIcon color="#64748B" size={12} />
-            <Text style={[styles.browserUrlText, fBody('600')]} numberOfLines={1}>
-              {url}
-            </Text>
+          <WrapRegion regionKey={urlRegionKey} {...sharedProps}>
+            <View style={styles.browserUrlPill}>
+              <LockIcon color="#64748B" size={12} />
+              <Text style={[styles.browserUrlText, fBody('600')]} numberOfLines={1}>
+                {url}
+              </Text>
+            </View>
           </WrapRegion>
         ) : (
           <View style={styles.browserUrlPill}>
@@ -708,8 +718,10 @@ export function SimMockBrowserPage({
 
         {noticeText ? (
           noticeRegionKey ? (
-            <WrapRegion regionKey={noticeRegionKey} {...sharedProps} style={styles.browserNoticeBox}>
-              <Text style={[styles.browserNoticeText, fBody('600')]}>{noticeText}</Text>
+            <WrapRegion regionKey={noticeRegionKey} {...sharedProps}>
+              <View style={styles.browserNoticeBox}>
+                <Text style={[styles.browserNoticeText, fBody('600')]}>{noticeText}</Text>
+              </View>
             </WrapRegion>
           ) : (
             <View style={styles.browserNoticeBox}>
@@ -720,9 +732,11 @@ export function SimMockBrowserPage({
 
         {cameraGuideText ? (
           cameraRegionKey ? (
-            <WrapRegion regionKey={cameraRegionKey} {...sharedProps} style={styles.staticCameraGuide}>
-              <View style={styles.staticCameraOval} />
-              <Text style={[styles.staticCameraText, fBody('600')]}>{cameraGuideText}</Text>
+            <WrapRegion regionKey={cameraRegionKey} {...sharedProps}>
+              <View style={styles.staticCameraGuide}>
+                <View style={styles.staticCameraOval} />
+                <Text style={[styles.staticCameraText, fBody('600')]}>{cameraGuideText}</Text>
+              </View>
             </WrapRegion>
           ) : (
             <View style={styles.staticCameraGuide}>
@@ -737,10 +751,12 @@ export function SimMockBrowserPage({
             <View key={idx} style={styles.browserFieldGroup}>
               <Text style={[styles.browserFieldLabel, fBody('600')]}>{fld.label}</Text>
               {fld.regionKey ? (
-                <WrapRegion regionKey={fld.regionKey} {...sharedProps} style={styles.browserFieldMock}>
-                  <Text style={[styles.browserFieldPlaceholder, fBody('400')]}>
-                    {fld.placeholder}
-                  </Text>
+                <WrapRegion regionKey={fld.regionKey} {...sharedProps}>
+                  <View style={styles.browserFieldMock}>
+                    <Text style={[styles.browserFieldPlaceholder, fBody('400')]}>
+                      {fld.placeholder}
+                    </Text>
+                  </View>
                 </WrapRegion>
               ) : (
                 <View style={styles.browserFieldMock}>

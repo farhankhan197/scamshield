@@ -8,7 +8,7 @@ import { StarIcon } from '@/components/Icons';
 import { interpolate, loc, type LevelNumber } from '@/data/scenarios.schema';
 import { getTrackScenarios, TRACKS } from '@/data/tracks';
 import { useGame } from '@/engine/gameStore';
-import { computeLevelScore, computeTrackScore, MAX_LEVEL } from '@/engine/scoring';
+import { computeEffectiveMaxScore, computeLevelScore, computeTrackScore, MAX_LEVEL } from '@/engine/scoring';
 import { SoundFX } from '@/engine/sound';
 import {
   RADII,
@@ -44,7 +44,8 @@ export default function LevelSummaryScreen() {
   const levelScore = activeTrackId
     ? computeTrackScore(levelScenarios, results)
     : computeLevelScore(scenarios, currentLevel, results);
-  const maxLevelScore = Math.max(1, levelScenarios.length * 2);
+  const maxLevelScore = Math.max(1, computeEffectiveMaxScore(levelScenarios, results));
+  const rawMaxLevelScore = computeEffectiveMaxScore(levelScenarios, results);
   const retriedCount = levelScenarios.filter((s) => results[s.id]?.retried).length;
 
   const trackIdx = activeTrackId ? TRACKS.findIndex((tr) => tr.id === activeTrackId) : -1;
@@ -126,7 +127,7 @@ export default function LevelSummaryScreen() {
 
             <View style={styles.scoreTile}>
               <Text style={[styles.scoreValue, { fontFamily: getDisplayFont(lang, '800') }]}>
-                {levelScore} / {levelScenarios.length * 2}
+                {levelScore} / {rawMaxLevelScore}
               </Text>
               <Text style={[styles.scoreLabel, { fontFamily: getBodyFont(lang, '700') }]}>
                 {t.statScore}
@@ -147,7 +148,9 @@ export default function LevelSummaryScreen() {
 
             <View style={styles.listWrap}>
               {levelScenarios.map((s) => {
-                const sc = results[s.id]?.finalScore ?? 0;
+                const r = results[s.id];
+                const isSkipped = Boolean(r?.skipped);
+                const sc = r?.finalScore ?? 0;
                 const kind = sc === 2 ? 'full' : sc === 1 ? 'half' : 'empty';
                 return (
                   <View key={s.id} style={styles.rowItem}>
@@ -159,7 +162,13 @@ export default function LevelSummaryScreen() {
                         {interpolate(t.moduleLabel, { mod: s.courseModule })}
                       </Text>
                     </View>
-                    <StarIcon kind={kind} size={24} />
+                    {isSkipped ? (
+                      <Text style={[styles.rowMeta, { color: TOKENS.muted, fontFamily: getBodyFont(lang, '700') }]}>
+                        {t.skippedLabel}
+                      </Text>
+                    ) : (
+                      <StarIcon kind={kind} size={24} />
+                    )}
                   </View>
                 );
               })}

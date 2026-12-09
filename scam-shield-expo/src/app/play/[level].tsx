@@ -87,6 +87,7 @@ export default function ScenarioStageScreen() {
     markFlagInspected,
     advanceToStep,
     recordOutcome,
+    skipActiveScenario,
   } = useGame();
 
   const width = useSafeWidth();
@@ -353,7 +354,10 @@ export default function ScenarioStageScreen() {
                 reducedMotion={reducedMotion}
                 onPress={() => {
                   SoundFX.play('click');
-                  router.replace('/');
+                  const next = skipActiveScenario();
+                  if (next === 'level_summary') {
+                    router.replace('/level-summary');
+                  }
                 }}
               />
             ) : null}
