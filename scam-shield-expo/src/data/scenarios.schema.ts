@@ -100,7 +100,9 @@ export type ScreenUIType =
   | 'care_cutoff_sms'
   | 'care_remote_app'
   | 'ghost_pair_dm'
-  | 'ghost_pair_prompt';
+  | 'ghost_pair_prompt'
+  | 'overseas_job_post'
+  | 'overseas_job_upi';
 
 export interface LocalizedText {
   en: string;
@@ -262,7 +264,7 @@ export function validateScenarios(list: Scenario[]): true {
     '6.1', '6.2', '6.3', '6.4',
     '7.1', '7.2', '7.3',
     '8.1', '8.2', '8.3', '8.4', '8.5',
-    '10.1', '11.1', '12.1', '12.2', '13.1', '14.1', '14.2',
+    '10.1', '10.2', '11.1', '12.1', '12.2', '13.1', '14.1', '14.2',
   ]);
   const seenIds = new Set<string>();
   const errors: string[] = [];

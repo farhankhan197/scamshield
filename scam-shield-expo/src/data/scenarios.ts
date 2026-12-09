@@ -8651,6 +8651,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
     ],
     verify: [
       'Confirm sample electricity disconnection SMS wording and remote-support app examples against DISCOM / CyberDost advisories.',
+      'Confirm no real electricity company name or phone number appears anywhere.',
     ],
     deviceVariants: {
       android: { contextLabel: 'Android SMS', headerTitle: 'Messages' },
@@ -8923,19 +8924,24 @@ export const PILOT_SCENARIOS: Scenario[] = [
     intensity: 'normal',
     safeSteps: [
       {
-        en: 'Never enter or approve a WhatsApp pairing code that someone else gives you.',
-        hi: 'किसी और के द्वारा दिया गया पेयरिंग कोड कभी दर्ज या मंज़ूर न करें।', /* [TRANSLATOR_CHECK] */
-        ta: 'மற்றவர்கள் தரும் சாதன இணைப்பு குறியீட்டை ஒருபோதும் உள்ளிடவோ அனுமதிக்கவோ வேண்டாம்.', /* [TRANSLATOR_CHECK] */
+        en: 'Never enter a pairing code because a website says so.',
+        hi: 'किसी वेबसाइट के कहने पर कभी पेयरिंग कोड दर्ज न करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'ஒரு இணையதளம் சொல்வதால் இணைப்பு குறியீட்டை ஒருபோதும் உள்ளிடாதீர்கள்.', /* [TRANSLATOR_CHECK] */
       },
       {
-        en: 'Open Linked Devices in your app settings and log out any unfamiliar sessions.',
-        hi: 'अपने ऐप की Linked Devices सेटिंग खोलें और किसी भी अनजान डिवाइस को लॉग-आउट करें।', /* [TRANSLATOR_CHECK] */
-        ta: 'Linked Devices அமைப்பைத் திறந்து தெரியாத சாதனங்களை உடனே Log Out செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
+        en: 'Only link devices you start yourself in WhatsApp.',
+        hi: 'WhatsApp में केवल वही डिवाइस लिंक करें जिसे आपने खुद शुरू किया हो।', /* [TRANSLATOR_CHECK] */
+        ta: 'WhatsApp-ல் நீங்களே தொடங்கும் சாதனங்களை மட்டுமே இணையுங்கள்.', /* [TRANSLATOR_CHECK] */
       },
       {
-        en: 'Call the friend on their saved phone number to alert them their account was hijacked.',
-        hi: 'अपने दोस्त को उनके सहेजे गए नंबर पर कॉल करके बताएं कि उनका खाता हैक हो सकता है।', /* [TRANSLATOR_CHECK] */
-        ta: 'நண்பரின் சேமித்த எண்ணுக்கு அழைத்து அவரது கணக்கு திருடப்பட்டிருக்கலாம் என எச்சரியுங்கள்.', /* [TRANSLATOR_CHECK] */
+        en: 'Open Linked Devices and log out any unknown sessions.',
+        hi: 'Linked Devices खोलें और किसी भी अनजान सेशन को लॉग-आउट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'Linked Devices-ஐத் திறந்து தெரியாத அமர்வுகளை Log Out செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Warn your contact on a phone call that their account may be compromised.',
+        hi: 'अपने संपर्क को फ़ोन कॉल पर बताएं कि उनका खाता हैक हो सकता है।', /* [TRANSLATOR_CHECK] */
+        ta: 'உங்கள் நண்பருக்கு அழைத்து அவரது கணக்கு திருடப்பட்டிருக்கலாம் என எச்சரியுங்கள்.', /* [TRANSLATOR_CHECK] */
       },
     ],
     reportTo: [
@@ -8952,9 +8958,13 @@ export const PILOT_SCENARIOS: Scenario[] = [
     ],
     sources: [
       'https://www.freepressjournal.in/mumbai/maharashtra-cyber-police-warn-citizens-on-fake-rto-apps-online-job-scams-and-whatsapp-ghost-pairing',
+      'https://us.norton.com/blog/research/ghost-pairing',
+      'https://www.malwarebytes.com/blog/news/2025/12/the-ghosts-of-whatsapp-how-ghostpairing-hijacks-accounts',
+      'https://www.gendigital.com/blog/insights/research/ghostpairing-whatsapp-attack',
     ],
     verify: [
       'Confirm exact Maharashtra Cyber Police advisory wording for WhatsApp Ghost Pairing and photo-link lure examples.',
+      'Confirm exact 8-character code format shown during WhatsApp phone-number Ghost Pairing.',
     ],
     deviceVariants: {
       android: { contextLabel: 'Android WhatsApp', headerTitle: 'WhatsApp' },
@@ -8963,13 +8973,13 @@ export const PILOT_SCENARIOS: Scenario[] = [
       laptop: { contextLabel: 'Desktop Web Chat', headerTitle: 'WhatsApp Web' },
     },
     base: {
-      brand: 'CloudPhoto View',
+      brand: 'FaceBook Photo View',
       offer: {
         en: 'Is this you in this photo? Check here fast before it spreads!',
         hi: 'क्या इस फ़ोटो में तुम हो? जल्दी यहाँ क्लिक करके देखो!', /* [TRANSLATOR_CHECK] */
         ta: 'இந்தப் படத்தில் இருப்பது நீங்களா? உடனே இங்கே பாருங்கள்!', /* [TRANSLATOR_CHECK] */
       },
-      url: 'photo-view.example/check',
+      url: 'faceb00k-photo.example/login',
       amount: 'K7M2-P9Q4',
       sender: 'Priya Menon',
       person: {
@@ -8979,13 +8989,13 @@ export const PILOT_SCENARIOS: Scenario[] = [
       },
     },
     variant: {
-      brand: 'EventSnap Share',
+      brand: 'FB Album Check',
       offer: {
         en: 'Someone tagged your photo here, check if this is really you!',
         hi: 'किसी ने तुम्हारी फ़ोटो टैग की है, तुरंत यहाँ जाँचो!', /* [TRANSLATOR_CHECK] */
         ta: 'யாரோ உங்கள் படத்தைக் குறியிட்டுள்ளார்கள், உடனே இங்கே சரிபார்க்கவும்!', /* [TRANSLATOR_CHECK] */
       },
-      url: 'album-share.example/view',
+      url: 'fb-album-check.example/view',
       amount: 'R4X8-W3N2',
       sender: 'Ankit Joshi',
       person: {
@@ -9078,23 +9088,23 @@ export const PILOT_SCENARIOS: Scenario[] = [
       s_p9_code: {
         uiType: 'ghost_pair_prompt',
         prompt: {
-          en: 'Your phone shows a “Link a device” prompt and {{person}} tells you to enter code {{amount}} to verify. What do you do?',
-          hi: 'आपके फ़ोन पर “Link a device” दिखता है और {{person}} आपसे {{amount}} कोड दर्ज करने को कहते हैं। अब आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
-          ta: 'உங்கள் போனில் “Link a device” தோன்றுகிறது; {{person}} {{amount}} குறியீட்டை உள்ளிடச் சொல்கிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+          en: 'The lookalike page ({{url}}) asks for your mobile number, then shows code {{amount}}: “Enter this in WhatsApp to confirm the login and see the photo.” What do you do?',
+          hi: 'नकली जैसा दिखने वाला पेज ({{url}}) मोबाइल नंबर लेकर कोड {{amount}} दिखाता है: “लॉगिन कन्फ़र्म करने और फ़ोटो देखने के लिए इसे WhatsApp में डालें।” आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'போலிப் பக்கம் ({{url}}) உங்கள் எண்ணைக் கேட்டு {{amount}} குறியீட்டைக் காட்டுகிறது: “படத்தைப் பார்க்க இதை WhatsApp-ல் உள்ளிடவும்.” என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
         },
         inspectables: [
           {
             id: 'insp_p9_code',
             flagId: 'rf_p9_pair_code',
             label: {
-              en: 'Approving a Link a Device code you did not start',
-              hi: 'ऐसा डिवाइस-लिंक कोड मंज़ूर करना जो आपने शुरू नहीं किया', /* [TRANSLATOR_CHECK] */
-              ta: 'நீங்கள் தொடங்காத சாதன இணைப்பு குறியீட்டை அனுமதிப்பது', /* [TRANSLATOR_CHECK] */
+              en: 'Website telling you to type a pairing code into WhatsApp',
+              hi: 'वेबसाइट का आपसे WhatsApp में पेयरिंग कोड डालने को कहना', /* [TRANSLATOR_CHECK] */
+              ta: 'இணையதளம் உங்கள் WhatsApp-ல் குறியீட்டை உள்ளிடச் சொல்வது', /* [TRANSLATOR_CHECK] */
             },
             detail: {
-              en: 'Entering a pairing code given by someone else secretly links their browser to your live WhatsApp chats.',
-              hi: 'किसी और का दिया पेयरिंग कोड डालने से उनके ब्राउज़र में आपका पूरा WhatsApp जुड़ जाता है।', /* [TRANSLATOR_CHECK] */
-              ta: 'மற்றவர்கள் தரும் இணைப்பு குறியீட்டை உள்ளிட்டால் அவர்களின் உலாவியில் உங்கள் WhatsApp இணைக்கப்படும்.', /* [TRANSLATOR_CHECK] */
+              en: 'Entering a pairing code shown on a website links their browser to your WhatsApp chats. Only link devices you start yourself.',
+              hi: 'वेबसाइट पर दिखाया गया कोड WhatsApp में डालने से उनका ब्राउज़र आपके चैट से जुड़ जाता है। केवल वही डिवाइस जोड़ें जिसे आपने खुद शुरू किया हो।', /* [TRANSLATOR_CHECK] */
+              ta: 'இணையதளம் காட்டும் குறியீட்டை WhatsApp-ல் உள்ளிட்டால் அவர்களின் உலாவி உங்கள் அரட்டைகளுடன் இணையும்.', /* [TRANSLATOR_CHECK] */
             },
           },
         ],
@@ -9102,9 +9112,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
           {
             id: 'c_p9_cancel_devices',
             label: {
-              en: 'Dismiss the prompt, open Linked Devices to check/log out unknown sessions, and warn your friend',
-              hi: 'प्रॉम्प्ट रद्द करें, Linked Devices में अज्ञात सेशन लॉग-आउट करें और दोस्त को सचेत करें', /* [TRANSLATOR_CHECK] */
-              ta: 'அனுமதியை ரத்து செய்து Linked Devices-ல் தெரியாத சாதனங்களை Log Out செய்து நண்பரை எச்சரிக்கவும்', /* [TRANSLATOR_CHECK] */
+              en: 'Stop, close the page without typing the code into WhatsApp, check Linked Devices, and warn your contact',
+              hi: 'रुकें, WhatsApp में कोड डाले बिना पेज बंद करें, Linked Devices जाँचें और संपर्क को सचेत करें', /* [TRANSLATOR_CHECK] */
+              ta: 'நிறுத்தி, WhatsApp-ல் குறியீட்டை உள்ளிடாமல் பக்கத்தை மூடி Linked Devices-ஐச் சரிபார்த்து நண்பரை எச்சரிக்கவும்', /* [TRANSLATOR_CHECK] */
             },
             actionType: 'safe',
             nextStep: null,
@@ -9112,18 +9122,18 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 2,
               freezeStep: 's_p9_code',
               summary: {
-                en: 'Never approve a device link you did not start yourself. Dismissing the code and checking Linked Devices keeps your WhatsApp chats under your control.',
-                hi: 'जो डिवाइस लिंक आपने खुद शुरू न किया हो उसे कभी मंज़ूर न करें। कोड रद्द करके और Linked Devices जाँचकर आपने अपना खाता बचाया।', /* [TRANSLATOR_CHECK] */
-                ta: 'நீங்கள் தொடங்காத சாதன இணைப்பை ஒருபோதும் அனுமதிக்காதீர்கள். Linked Devices-ஐச் சரிபார்த்தது உங்கள் கணக்கைக் காத்தது.', /* [TRANSLATOR_CHECK] */
+                en: 'Never enter a pairing code because a website says so. Stopping in time and checking Linked Devices keeps your WhatsApp account yours.',
+                hi: 'किसी वेबसाइट के कहने पर कभी पेयरिंग कोड न डालें। समय पर रुकने और Linked Devices जाँचने से आपका खाता सुरक्षित रहा।', /* [TRANSLATOR_CHECK] */
+                ta: 'ஒரு இணையதளம் சொல்வதால் இணைப்பு குறியீட்டை உள்ளிடாதீர்கள். Linked Devices-ஐச் சரிபார்த்தது உங்கள் கணக்கைக் காத்தது.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
           {
             id: 'c_p9_enter_code',
             label: {
-              en: 'Enter {{amount}} so you can finally view the photo',
-              hi: 'फ़ोटो देखने के लिए {{amount}} कोड दर्ज कर दें', /* [TRANSLATOR_CHECK] */
-              ta: 'படத்தைப் பார்க்க {{amount}} குறியீட்டை உள்ளிடவும்', /* [TRANSLATOR_CHECK] */
+              en: 'Type {{amount}} into WhatsApp’s “Link a device” prompt to see the photo',
+              hi: 'फ़ोटो देखने के लिए WhatsApp के “Link a device” में {{amount}} दर्ज कर दें', /* [TRANSLATOR_CHECK] */
+              ta: 'படத்தைப் பார்க்க WhatsApp “Link a device”-ல் {{amount}} குறியீட்டை உள்ளிடவும்', /* [TRANSLATOR_CHECK] */
             },
             actionType: 'trap',
             nextStep: null,
@@ -9131,18 +9141,18 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 0,
               freezeStep: 's_p9_code',
               summary: {
-                en: 'The attacker counted on photo curiosity to make you pair their browser via ghost pairing. Open Linked Devices right away, log out unknown browsers, and report on 1930 if misused.',
-                hi: 'हमलावर ने फ़ोटो की जिज्ञासा का फायदा उठाकर घोस्ट पेयरिंग से आपका WhatsApp जोड़ा। तुरंत Linked Devices खोलकर अज्ञात ब्राउज़र लॉग-आउट करें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
-                ta: 'புகைப்பட ஆர்வத்தைப் பயன்படுத்தி உங்கள் WhatsApp-ஐ இணைத்துவிட்டார்கள். உடனே Linked Devices-ல் தெரியாத உலாவிகளை Log Out செய்து 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+                en: 'The lookalike Facebook page tricked your WhatsApp into pairing an attacker’s browser. Open Linked Devices now, log out unknown devices, and warn your contacts.',
+                hi: 'नकली Facebook पेज ने आपके WhatsApp को हमलावर के ब्राउज़र से जोड़ दिया। तुरंत Linked Devices में जाकर अज्ञात डिवाइस लॉग-आउट करें और संपर्कों को चेतावनी दें।', /* [TRANSLATOR_CHECK] */
+                ta: 'போலி Facebook பக்கம் உங்கள் WhatsApp-ஐ வேறொரு உலாவியுடன் இணைத்துவிட்டது. உடனே Linked Devices-ல் தெரியாத சாதனங்களை Log Out செய்து நண்பர்களை எச்சரியுங்கள்.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
           {
             id: 'c_p9_ignore_only',
             label: {
-              en: 'Ignore the prompt without checking Linked Devices',
-              hi: 'प्रॉम्प्ट अनदेखा कर दें और Linked Devices न जाँचें', /* [TRANSLATOR_CHECK] */
-              ta: 'Linked Devices-ஐச் சரிபார்க்காமல் சாதாரணமாக விட்டுவிடவும்', /* [TRANSLATOR_CHECK] */
+              en: 'Close the website without checking Linked Devices or warning your contact',
+              hi: 'Linked Devices जाँचे बिना या दोस्त को बताए बिना वेबसाइट बंद कर दें', /* [TRANSLATOR_CHECK] */
+              ta: 'Linked Devices-ஐச் சரிபார்க்காமலும் நண்பரை எச்சரிக்காமலும் பக்கத்தை மூடவும்', /* [TRANSLATOR_CHECK] */
             },
             actionType: 'cautious',
             nextStep: null,
@@ -9150,7 +9160,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 1,
               freezeStep: 's_p9_code',
               summary: {
-                en: 'Not entering the code kept you safe, and checking Linked Devices plus warning your friend closes the loop.',
+                en: 'Not typing the code kept you safe, and checking Linked Devices plus warning your contact closes the loop.',
                 hi: 'कोड न डालना सुरक्षित था, लेकिन Linked Devices जाँचकर दोस्त को बताना पूरी सुरक्षा देता है।', /* [TRANSLATOR_CHECK] */
                 ta: 'குறியீட்டை உள்ளிடாதது நல்லது; Linked Devices-ஐச் சரிபார்த்து நண்பருக்கும் தகவல் சொல்வது முழுப் பாதுகாப்பைத் தரும்.', /* [TRANSLATOR_CHECK] */
               },
@@ -9178,18 +9188,18 @@ export const PILOT_SCENARIOS: Scenario[] = [
       },
       {
         id: 'rf_p9_lure_link',
-        stepId: 's_p9_msg',
+        stepId: 's_p9_code',
         regionKey: 'rf_p9_lure_link',
-        fallbackRegion: { top: 48, left: 6, width: 88, height: 22 },
+        fallbackRegion: { top: 6, left: 6, width: 88, height: 14 },
         title: {
-          en: 'External link asking to confirm your WhatsApp number',
-          hi: 'फ़ोटो के लिए फ़ोन नंबर माँगने वाला बाहरी लिंक', /* [TRANSLATOR_CHECK] */
-          ta: 'எண்ணை உறுதிப்படுத்தக் கேட்கும் வெளிப்புற லிங்க்', /* [TRANSLATOR_CHECK] */
+          en: 'Facebook-looking login page that is not Facebook ({{url}})',
+          hi: 'Facebook जैसा दिखने वाला नकली पेज ({{url}})', /* [TRANSLATOR_CHECK] */
+          ta: 'Facebook போலத் தோற்றமளிக்கும் போலிப் பக்கம் ({{url}})', /* [TRANSLATOR_CHECK] */
         },
         explanation: {
-          en: 'Real photos do not ask for your phone number to initiate device linking.',
-          hi: 'असली फ़ोटो देखने के लिए डिवाइस-लिंक हेतु फ़ोन नंबर नहीं माँगा जाता।', /* [TRANSLATOR_CHECK] */
-          ta: 'புகைப்படத்தைப் பார்க்க உங்கள் எண்ணைக் கொடுத்து சாதனத்தை இணைக்கத் தேவையில்லை.', /* [TRANSLATOR_CHECK] */
+          en: 'Lookalike domains steal your WhatsApp session without needing your password.',
+          hi: 'नकली डोमेन बिना पासवर्ड जाने आपका WhatsApp सेशन ले लेते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'போலி முகவரிகள் கடவுச்சொல் இல்லாமலேயே உங்கள் WhatsApp அமர்வைத் திருடும்.', /* [TRANSLATOR_CHECK] */
         },
       },
       {
@@ -9198,14 +9208,14 @@ export const PILOT_SCENARIOS: Scenario[] = [
         regionKey: 'rf_p9_pair_code',
         fallbackRegion: { top: 34, left: 6, width: 88, height: 34 },
         title: {
-          en: 'Link a Device pairing code sent by someone else',
-          hi: 'किसी दूसरे द्वारा भेजा गया डिवाइस-लिंक पेयरिंग कोड', /* [TRANSLATOR_CHECK] */
-          ta: 'மற்றவர்கள் அனுப்பும் சாதன இணைப்பு குறியீடு', /* [TRANSLATOR_CHECK] */
+          en: 'Being told to type a website code into WhatsApp',
+          hi: 'वेबसाइट के कोड को WhatsApp में टाइप करने का निर्देश', /* [TRANSLATOR_CHECK] */
+          ta: 'இணையதளக் குறியீட்டை WhatsApp-ல் உள்ளிடச் சொல்வது', /* [TRANSLATOR_CHECK] */
         },
         explanation: {
-          en: 'Approving a pairing code you did not start hands over live chat access.',
-          hi: 'ऐसा कोड मंज़ूर करने से सामने वाले को आपके चैट का पूरा एक्सेस मिल जाता है।', /* [TRANSLATOR_CHECK] */
-          ta: 'நீங்கள் தொடங்காத இணைப்பு குறியீட்டை அனுமதித்தால் உங்கள் அரட்டைகள் பிறருக்குத் திறக்கும்.', /* [TRANSLATOR_CHECK] */
+          en: 'Only link devices you start yourself in WhatsApp; never type a code from a website.',
+          hi: 'WhatsApp में केवल वही डिवाइस जोड़ें जिसे आपने खुद शुरू किया हो।', /* [TRANSLATOR_CHECK] */
+          ta: 'நீங்கள் தொடங்கும் சாதனத்தை மட்டுமே WhatsApp-ல் இணையுங்கள்.', /* [TRANSLATOR_CHECK] */
         },
       },
     ],
@@ -9233,6 +9243,383 @@ export const PILOT_SCENARIOS: Scenario[] = [
           en: 'WhatsApp Ghost Pairing & Photo-Link Hijack Warning (Maharashtra Cyber Police)',
           hi: 'WhatsApp घोस्ट पेयरिंग व फ़ोटो लिंक चेतावनी (महाराष्ट्र साइबर पुलिस)', /* [TRANSLATOR_CHECK] */
           ta: 'WhatsApp கோஸ்ட் பேரிங் எச்சரிக்கை (மகாராஷ்டிரா சைபர் போலீஸ்)', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+  {
+    id: 'overseas-job-offer',
+    trackId: 'careers',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Ad offers high-pay data entry abroad with free ticket',
+      hi: 'विदेश में डेटा एंट्री नौकरी और मुफ़्त टिकट का विज्ञापन',
+      ta: 'வெளிநாட்டில் அதிக சம்பள டேட்டா என்ட்ரி வேலை & இலவச டிக்கெட்',
+    },
+    learningObjective: {
+      en: 'Verify overseas recruiters on emigrate.gov.in and refuse tourist-visa offers, upfront fees, or personal UPI transfers.',
+      hi: 'विदेश नौकरी प्रस्तावों की जाँच emigrate.gov.in पर करें और टूरिस्ट वीज़ा या निजी UPI शुल्क से बचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'வெளிநாட்டு வேலைகளை emigrate.gov.in-ல் சரிபார்த்து, சுற்றுலா விசா மற்றும் தனிப்பட்ட UPI கட்டணத்தைத் தவிர்க்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+    },
+    courseModule: '10.2',
+    channel: 'whatsapp',
+    pressure: 'greed',
+    intensity: 'sensitive',
+    safeSteps: [
+      {
+        en: 'Check the recruiter on emigrate.gov.in under “List of active RA”.',
+        hi: 'रिक्रूटर की जाँच emigrate.gov.in पर “List of active RA” में करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'emigrate.gov.in-ல் “List of active RA” கீழ் ஆட்சேர்ப்பு முகவரைச் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Confirm a signed contract and genuine work visa (not a tourist visa).',
+        hi: 'सुनिश्चित करें कि आपके पास हस्ताक्षरित अनुबंध और वैध वर्क वीज़ा हो, टूरिस्ट वीज़ा नहीं।', /* [TRANSLATOR_CHECK] */
+        ta: 'கையொப்பமிடப்பட்ட ஒப்பந்தம் மற்றும் வேலை விசா உள்ளதா என உறுதிப்படுத்தவும், சுற்றுலா விசா அல்ல.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Never pay or send a passport scan to a personal UPI or WhatsApp number.',
+        hi: 'कभी भी निजी UPI या WhatsApp नंबर पर पैसे या पासपोर्ट स्कैन न भेजें।', /* [TRANSLATOR_CHECK] */
+        ta: 'தனிப்பட்ட UPI அல்லது WhatsApp எண்ணுக்குப் பணமோ பாஸ்போர்ட் நகலோ அனுப்பாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Verify the employer through the Indian mission in that country or the nearest Protector of Emigrants office, and tell family before travelling.',
+        hi: 'उस देश में भारतीय मिशन या नज़दीकी Protector of Emigrants कार्यालय से नियोक्ता की पुष्टि करें और यात्रा से पहले परिवार को बताएं।', /* [TRANSLATOR_CHECK] */
+        ta: 'அந்நாட்டில் உள்ள இந்தியத் தூதரகம் அல்லது Protector of Emigrants அலுவலகம் மூலம் நிறுவனத்தைச் சரிபார்த்து குடும்பத்தாரிடம் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Report the post and profile on 1930 and cybercrime.gov.in.',
+        hi: 'पोस्ट और प्रोफ़ाइल की रिपोर्ट 1930 और cybercrime.gov.in पर करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'பதிவு மற்றும் சுயவிவரத்தை 1930 மற்றும் cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    reportTo: [
+      {
+        en: '1930 and cybercrime.gov.in',
+        hi: '1930 और cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'emigrate.gov.in / nearest Protector of Emigrants office',
+        hi: 'emigrate.gov.in / नज़दीकी Protector of Emigrants कार्यालय', /* [TRANSLATOR_CHECK] */
+        ta: 'emigrate.gov.in / Protector of Emigrants அலுவலகம்', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    sources: [
+      'https://www.mea.gov.in/overseas-employment',
+      'https://news.careers360.com/dont-fall-prey-fake-employment-offers-ministry-of-external-affairs-job-seekers-abroad/amp',
+      'https://www.deccanchronicle.com/amp/world/i4c-warns-of-social-media-job-scams-luring-indians-into-myanmar-cyber-slavery-2008239',
+      'https://thenewsmill.com/2026/11/social-media-job-scams-trap-indians-in-myanmar-cybercrime-warns-i4c/',
+    ],
+    verify: [
+      'Confirm the 2023 MEA recruiting agent service charge cap (Rs 30,000 + GST) before referencing any fee cap figure.',
+    ],
+    deviceVariants: {
+      android: { contextLabel: 'Android WhatsApp', headerTitle: 'WhatsApp' },
+      iphone: { contextLabel: 'iPhone WhatsApp', headerTitle: 'WhatsApp' },
+      tablet: { contextLabel: 'Tablet Chat', headerTitle: 'WhatsApp' },
+      laptop: { contextLabel: 'Desktop Web Chat', headerTitle: 'WhatsApp Web' },
+    },
+    base: {
+      brand: 'GlobalData Solutions',
+      offer: {
+        en: 'Data Entry Abroad (Thailand / Cambodia): ₹95,000/month + free flight ticket',
+        hi: 'विदेश डेटा एंट्री (थाईलैंड / कंबोडिया): ₹95,000/माह + मुफ़्त फ़्लाइट टिकट', /* [TRANSLATOR_CHECK] */
+        ta: 'வெளிநாட்டு டேட்டா என்ட்ரி (தாய்லாந்து / கம்போடியா): ₹95,000/மாதம் + இலவச டிக்கெட்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'overseas-jobs-desk.example',
+      amount: '₹25,000',
+      sender: 'recruiter99@okaxis',
+      person: {
+        en: 'Sameer Khanna (HR Desk)',
+        hi: 'समीर खन्ना (HR डेस्क)', /* [TRANSLATOR_CHECK] */
+        ta: 'சமீர் கன்னா (HR பிரிவு)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'PacificDesk Outsourcing',
+      offer: {
+        en: 'International Chat Support (Thailand border): ₹1,10,000/month + free stay',
+        hi: 'इंटरनेशनल चैट सपोर्ट (थाईलैंड बॉर्डर): ₹1,10,000/माह + मुफ़्त रहना', /* [TRANSLATOR_CHECK] */
+        ta: 'சர்வதேச சாட் சப்போர்ட் (தாய்லாந்து எல்லை): ₹1,10,000/மாதம் + இலவச தங்குமிடம்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'global-careers-hub.example',
+      amount: '₹30,000',
+      sender: 'visaagent7@ybl',
+      person: {
+        en: 'Tarun Mehta (Overseas Desk)',
+        hi: 'तरुण मेहता (विदेश डेस्क)', /* [TRANSLATOR_CHECK] */
+        ta: 'தருண் மேத்தா (வெளிநாட்டுப் பிரிவு)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p7_post',
+    steps: {
+      s_p7_post: {
+        uiType: 'overseas_job_post',
+        prompt: {
+          en: 'A social-media post from {{brand}} promises a high-salary data entry job abroad with a free flight. The recruiter hurries you and keeps everything on WhatsApp. What do you do?',
+          hi: '{{brand}} का विज्ञापन विदेश में ऊँचे वेतन वाली डेटा एंट्री नौकरी और मुफ़्त टिकट का वादा करता है। रिक्रूटर सिर्फ़ WhatsApp पर बात करके जल्दबाज़ी कर रहा है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: '{{brand}} விளம்பரம் வெளிநாட்டில் அதிக சம்பள வேலை மற்றும் இலவச டிக்கெட் தருவதாகச் சொல்கிறது. ஆட்சேர்ப்பாளர் WhatsApp-ல் மட்டும் அவசரப்படுத்துகிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p7_lure',
+            flagId: 'rf_p7_job_lure',
+            label: {
+              en: 'High pay abroad + free ticket with no formal interview',
+              hi: 'बिना औपचारिक इंटरव्यू विदेश में ऊँचा वेतन और मुफ़्त टिकट', /* [TRANSLATOR_CHECK] */
+              ta: 'நேர்முகத் தேர்வின்றி வெளிநாட்டில் அதிக சம்பளம் + இலவச டிக்கெட்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Unrealistic abroad offers skipping formal contracts and verification are a major red flag.',
+              hi: 'बिना औपचारिक अनुबंध और सत्यापन के ऐसे प्रस्ताव बड़े खतरे का संकेत हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'அதிகாரப்பூர்வ ஒப்பந்தமின்றி வரும் இத்தகைய சலுகைகள் ஆபத்தான அறிகுறி.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p7_wa',
+            flagId: 'rf_p7_whatsapp_only',
+            label: {
+              en: 'Rushing everything on WhatsApp only',
+              hi: 'पूरी प्रक्रिया सिर्फ़ WhatsApp पर जल्दबाज़ी में करना', /* [TRANSLATOR_CHECK] */
+              ta: 'முழு செயல்முறையையும் WhatsApp-ல் மட்டுமே அவசரப்படுத்துவது', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Registered recruiting agents follow documented emigrate.gov.in procedures rather than rushing via WhatsApp.',
+              hi: 'पंजीकृत भर्ती एजेंट WhatsApp पर जल्दबाज़ी नहीं करते बल्कि emigrate.gov.in प्रक्रिया का पालन करते हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'பதிவுபெற்ற முகவர்கள் WhatsApp-ல் அவசரப்படுத்தாமல் emigrate.gov.in விதிகளைப் பின்பற்றுவார்கள்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p7_check_emigrate',
+            label: {
+              en: 'Stop the chat, check the recruiter on emigrate.gov.in under “List of active RA”, and tell family',
+              hi: 'चैट रोकें, emigrate.gov.in पर “List of active RA” में रिक्रूटर की जाँच करें और परिवार को बताएं', /* [TRANSLATOR_CHECK] */
+              ta: 'அரட்டையை நிறுத்தி, emigrate.gov.in-ல் “List of active RA” சரிபார்த்து குடும்பத்தாரிடம் தெரிவிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p7_post',
+              summary: {
+                en: 'Checking emigrate.gov.in under “List of active RA” and talking to family before taking any step protects you. People have been trafficked after offers like this to Thailand, Myanmar, and Cambodia.',
+                hi: 'emigrate.gov.in पर जाँच करना और परिवार को बताना आपको सुरक्षित रखता है। थाईलैंड, म्यांमार और कंबोडिया से जुड़े ऐसे प्रस्तावों में लोगों को तस्करी का शिकार बनाया गया है।', /* [TRANSLATOR_CHECK] */
+                ta: 'emigrate.gov.in-ல் சரிபார்த்து குடும்பத்தாரிடம் தெரிவிப்பது உங்களைக் காக்கும். தாய்லாந்து, மியான்மர் மற்றும் கம்போடியா தொடர்பான இத்தகைய சலுகைகளால் பலர் கடத்தப்பட்டுள்ளனர்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p7_ask_details',
+            label: {
+              en: 'Continue on WhatsApp to ask what visa and fee they want next',
+              hi: 'आगे वीज़ा और शुल्क की जानकारी पूछने के लिए WhatsApp चैट जारी रखें', /* [TRANSLATOR_CHECK] */
+              ta: 'அடுத்தகட்ட விசா மற்றும் கட்டணம் பற்றி WhatsApp-ல் தொடரவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p7_fee',
+          },
+          {
+            id: 'c_p7_send_cv',
+            label: {
+              en: 'Send your personal ID and readiness to fly this week',
+              hi: 'इसी हफ्ते जाने की सहमति और अपना पहचान पत्र भेज दें', /* [TRANSLATOR_CHECK] */
+              ta: 'இந்த வாரமே பயணிக்கத் தயார் என உங்கள் அடையாள அட்டையை அனுப்பவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: 's_p7_fee',
+          },
+        ],
+      },
+      s_p7_fee: {
+        uiType: 'overseas_job_upi',
+        prompt: {
+          en: 'The recruiter asks for a passport scan and {{amount}} to a personal UPI ({{sender}}), adding you will be “transferred to the main office” in another country after arrival on a tourist visa. What do you do?',
+          hi: 'रिक्रूटर पासपोर्ट स्कैन और निजी UPI ({{sender}}) पर {{amount}} माँगता है, और कहता है कि टूरिस्ट वीज़ा पर पहुँचने के बाद दूसरे देश के मुख्य कार्यालय भेजा जाएगा। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'ஆட்சேர்ப்பாளர் பாஸ்போர்ட் நகல் மற்றும் தனிப்பட்ட UPI ({{sender}})-க்கு {{amount}} அனுப்பச் சொல்லி, சுற்றுலா விசாவில் வந்தபின் வேறு நாட்டிற்கு மாற்றப்படுவீர்கள் என்கிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p7_upi',
+            flagId: 'rf_p7_pay_upi',
+            label: {
+              en: 'Personal UPI payment + passport scan on WhatsApp',
+              hi: 'निजी UPI पर शुल्क और WhatsApp पर पासपोर्ट स्कैन', /* [TRANSLATOR_CHECK] */
+              ta: 'தனிப்பட்ட UPI கட்டணம் + WhatsApp-ல் பாஸ்போர்ட் நகல்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Never pay or send a passport scan to a personal UPI or WhatsApp number.',
+              hi: 'कभी भी किसी निजी UPI या WhatsApp नंबर पर पैसे या पासपोर्ट स्कैन न भेजें।', /* [TRANSLATOR_CHECK] */
+              ta: 'தனிப்பட்ட UPI அல்லது WhatsApp எண்ணுக்குப் பணமோ பாஸ்போர்ட் நகலோ அனுப்பக் கூடாது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p7_onward',
+            flagId: 'rf_p7_onward_transfer',
+            label: {
+              en: 'Tourist visa + “transferred to main office” in another country',
+              hi: 'टूरिस्ट वीज़ा और पहुँचने के बाद दूसरे देश भेजने की बात', /* [TRANSLATOR_CHECK] */
+              ta: 'சுற்றுலா விசா + வந்தபின் வேறு நாட்டிற்கு மாற்றம்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'A real overseas job comes with a signed contract and a genuine work visa, never a tourist visa with vague onward transfer.',
+              hi: 'असली विदेश नौकरी में हस्ताक्षरित अनुबंध और वर्क वीज़ा होता है, टूरिस्ट वीज़ा नहीं।', /* [TRANSLATOR_CHECK] */
+              ta: 'உண்மையான வெளிநாட்டு வேலைக்கு ஒப்பந்தமும் வேலை விசாவும் இருக்கும், சுற்றுலா விசா அல்ல.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p7_stop_verify_report',
+            label: {
+              en: 'Do not pay or send your passport; verify on emigrate.gov.in / Indian mission or PoE office, tell family, and report on 1930',
+              hi: 'पैसे व पासपोर्ट न भेजें; emigrate.gov.in / भारतीय मिशन या PoE कार्यालय से जाँचें, परिवार को बताएं और 1930 पर रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'பணமோ பாஸ்போர்ட்டோ அனுப்பாதீர்கள்; emigrate.gov.in / இந்தியத் தூதரகத்தில் சரிபார்த்து, குடும்பத்திற்குத் தெரிவித்து 1930-ல் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p7_fee',
+              summary: {
+                en: 'Refusing personal UPI fees, tourist visas, and WhatsApp passport requests kept you safe. People have been trafficked after offers like this to Thailand, Myanmar, and Cambodia.',
+                hi: 'निजी UPI शुल्क, टूरिस्ट वीज़ा और WhatsApp पर पासपोर्ट देने से मना करके आप सुरक्षित रहे। थाईलैंड, म्यांमार और कंबोडिया से जुड़े ऐसे प्रस्तावों में लोगों की तस्करी हुई है।', /* [TRANSLATOR_CHECK] */
+                ta: 'தனிப்பட்ட UPI கட்டணம், சுற்றுலா விசா மற்றும் பாஸ்போர்ட் பகிர்வைத் தவிர்த்தது உங்களைக் காத்தது. தாய்லாந்து, மியான்மர், கம்போடியா தொடர்பான இத்தகைய சலுகைகளால் பலர் கடத்தப்பட்டுள்ளனர்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p7_pay_and_send',
+            label: {
+              en: 'Pay {{amount}} to {{sender}} and send your passport scan so they book the ticket',
+              hi: 'टिकट बुक करवाने के लिए {{sender}} को {{amount}} और पासपोर्ट स्कैन भेज दें', /* [TRANSLATOR_CHECK] */
+              ta: 'டிக்கெட் பதிவு செய்ய {{sender}}-க்கு {{amount}} மற்றும் பாஸ்போர்ட் நகலை அனுப்பவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p7_fee',
+              summary: {
+                en: 'Stop here before any travel or transfer. People have been trafficked after offers like this to Thailand, Myanmar, and Cambodia; verify recruiters on emigrate.gov.in, tell family, and report on 1930 and cybercrime.gov.in.',
+                hi: 'यहीं रुकें और कोई यात्रा न करें। थाईलैंड, म्यांमार और कंबोडिया से जुड़े ऐसे प्रस्तावों में लोगों की तस्करी हुई है; emigrate.gov.in पर जाँचें, परिवार को बताएं और 1930 / cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'பயணத்திற்கு முன் இங்கேயே நிறுத்துங்கள். தாய்லாந்து, மியான்மர், கம்போடியா தொடர்பான இத்தகைய சலுகைகளால் பலர் கடத்தப்பட்டுள்ளனர்; குடும்பத்திற்குத் தெரிவித்து 1930 மற்றும் cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p7_passport_only',
+            label: {
+              en: 'Send only your passport scan first and ask to pay the fee at the airport',
+              hi: 'पहले सिर्फ़ पासपोर्ट स्कैन भेजें और शुल्क एयरपोर्ट पर देने की बात कहें', /* [TRANSLATOR_CHECK] */
+              ta: 'முதலில் பாஸ்போர்ட் நகலை மட்டும் அனுப்பி கட்டணத்தை விமான நிலையத்தில் தருவதாகக் கூறவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p7_fee',
+              summary: {
+                en: 'Holding back money helped, though sending a passport scan to a stranger on WhatsApp is still unsafe. Check active recruiters on emigrate.gov.in and insist on a signed contract and work visa.',
+                hi: 'पैसे रोकना अच्छा रहा, लेकिन WhatsApp पर अज्ञात व्यक्ति को पासपोर्ट स्कैन भेजना भी सुरक्षित नहीं है। emigrate.gov.in पर जाँच करें और वर्क वीज़ा की माँग करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'பணம் அனுப்பாதது நல்லது, ஆனால் WhatsApp-ல் பாஸ்போர்ட் நகலை அனுப்புவதும் பாதுகாப்பற்றது. emigrate.gov.in-ல் சரிபார்த்து வேலை விசாவை உறுதிப்படுத்தவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p7_job_lure',
+        stepId: 's_p7_post',
+        regionKey: 'rf_p7_job_lure',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Unsolicited high-pay abroad job with free ticket and no interview',
+          hi: 'बिना इंटरव्यू विदेश में ऊँचे वेतन और मुफ़्त टिकट का वादा', /* [TRANSLATOR_CHECK] */
+          ta: 'நேர்முகத் தேர்வின்றி வெளிநாட்டில் அதிக சம்பளம் + இலவச டிக்கெட்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Genuine overseas employers provide a signed contract and work visa through verified channels.',
+          hi: 'असली विदेशी नियोक्ता सत्यापित माध्यमों से हस्ताक्षरित अनुबंध और वर्क वीज़ा देते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'உண்மையான நிறுவனங்கள் ஒப்பந்தம் மற்றும் வேலை விசாவுடன் அதிகாரப்பூர்வமாக நியமிக்கும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p7_whatsapp_only',
+        stepId: 's_p7_post',
+        regionKey: 'rf_p7_whatsapp_only',
+        fallbackRegion: { top: 48, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Recruiter rushing everything exclusively on WhatsApp',
+          hi: 'पूरी भर्ती सिर्फ़ WhatsApp पर जल्दबाज़ी में करना', /* [TRANSLATOR_CHECK] */
+          ta: 'WhatsApp-ல் மட்டுமே அவசரமாக ஆட்சேர்ப்பு செய்வது', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Registered recruiting agents can be verified on emigrate.gov.in under “List of active RA”.',
+          hi: 'पंजीकृत एजेंटों को emigrate.gov.in पर “List of active RA” में सत्यापित किया जा सकता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'பதிவுபெற்ற முகவர்களை emigrate.gov.in-ல் “List of active RA” கீழ் சரிபார்க்கலாம்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p7_pay_upi',
+        stepId: 's_p7_fee',
+        regionKey: 'rf_p7_pay_upi',
+        fallbackRegion: { top: 52, left: 6, width: 88, height: 18 },
+        title: {
+          en: 'Asking for a fee to a personal UPI and passport scan on WhatsApp',
+          hi: 'निजी UPI पर पैसे और WhatsApp पर पासपोर्ट स्कैन की माँग', /* [TRANSLATOR_CHECK] */
+          ta: 'தனிப்பட்ட UPI கட்டணம் & WhatsApp-ல் பாஸ்போர்ட் நகல் கோரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Never pay or send a passport scan to a personal UPI or WhatsApp number.',
+          hi: 'निजी UPI या WhatsApp पर कभी शुल्क या पासपोर्ट स्कैन न भेजें।', /* [TRANSLATOR_CHECK] */
+          ta: 'தனிப்பட்ட UPI அல்லது WhatsApp-க்குப் பணமோ பாஸ்போர்ட் நகலோ அனுப்பாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p7_onward_transfer',
+        stepId: 's_p7_fee',
+        regionKey: 'rf_p7_onward_transfer',
+        fallbackRegion: { top: 34, left: 6, width: 88, height: 18 },
+        title: {
+          en: 'Tourist visa with promise to transfer to another country after arrival',
+          hi: 'टूरिस्ट वीज़ा पर बुलाकर दूसरे देश भेजने की बात', /* [TRANSLATOR_CHECK] */
+          ta: 'சுற்றுலா விசாவில் அழைத்து மற்றொரு நாட்டிற்கு மாற்றும் வாக்குறுதி', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Real overseas employment requires a work visa, not a tourist visa or vague onward transfer.',
+          hi: 'असली विदेशी नौकरी के लिए वर्क वीज़ा आवश्यक है, टूरिस्ट वीज़ा नहीं।', /* [TRANSLATOR_CHECK] */
+          ta: 'வெளிநாட்டு வேலைக்கு வேலை விசா அவசியம், சுற்றுலா விசா அல்ல.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Social-media job post hurrying everything on WhatsApp with a personal UPI fee.',
+          hi: 'सोशल मीडिया विज्ञापन जो WhatsApp पर जल्दबाज़ी करके निजी UPI पर पैसे माँगता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'WhatsApp-ல் அவசரப்படுத்தி தனிப்பட்ட UPI-க்குப் பணம் கேட்கும் வேலை விளம்பரம்.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Tourist visa offer promising onward transfer to a “main office” in another country.',
+          hi: 'टूरिस्ट वीज़ा देकर दूसरे देश के मुख्य कार्यालय भेजने का वादा।', /* [TRANSLATOR_CHECK] */
+          ta: 'சுற்றுலா விசாவில் அழைத்து மற்றொரு நாட்டு அலுவலகத்திற்கு மாற்றும் வாக்குறுதி.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'People have been trafficked after offers like this to Thailand, Myanmar, and Cambodia. Check recruiters on emigrate.gov.in under “List of active RA”, verify via the Indian mission or Protector of Emigrants office, insist on a signed contract and work visa, tell family, and report on 1930 and cybercrime.gov.in.',
+        hi: 'थाईलैंड, म्यांमार और कंबोडिया से जुड़े ऐसे प्रस्तावों में लोगों को तस्करी का शिकार बनाया गया है। emigrate.gov.in पर “List of active RA” जाँचें, भारतीय मिशन या PoE कार्यालय से पुष्टि करें, परिवार को बताएं और 1930 व cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'தாய்லாந்து, மியான்மர் மற்றும் கம்போடியா தொடர்பான இத்தகைய சலுகைகளால் பலர் கடத்தப்பட்டுள்ளனர். emigrate.gov.in-ல் “List of active RA” சரிபார்த்து, இந்தியத் தூதரகம் அல்லது PoE அலுவலகத்தில் உறுதிப்படுத்தி, குடும்பத்திற்குத் தெரிவித்து 1930 மற்றும் cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'MEA & I4C Advisory Pattern',
+        label: {
+          en: 'Fake Overseas Employment & Cyber-Scam Compound Advisories (MEA / I4C)',
+          hi: 'नकली विदेशी नौकरी और तस्करी चेतावनी (विदेश मंत्रालय / I4C)', /* [TRANSLATOR_CHECK] */
+          ta: 'போலி வெளிநாட்டு வேலை & ஆள்கடத்தல் எச்சரிக்கை (MEA / I4C)', /* [TRANSLATOR_CHECK] */
         },
       },
     },

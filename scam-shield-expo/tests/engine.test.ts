@@ -24,8 +24,8 @@ import {
 } from '../src/engine/scoring.ts';
 import { STRINGS } from '../src/i18n/strings.ts';
 
-test('validateScenarios passes for all 37 scenarios (27 basics L1-9 + 10 track scenarios)', () => {
-  assert.equal(SCENARIOS.length, 37);
+test('validateScenarios passes for all 38 scenarios (27 basics L1-9 + 11 track scenarios)', () => {
+  assert.equal(SCENARIOS.length, 38);
   assert.equal(validateScenarios(SCENARIOS), true);
   for (const lvl of [1, 2, 3, 4, 5, 6, 7, 8, 9] as const) {
     assert.equal(
@@ -50,33 +50,34 @@ test('validateScenarios passes for all 37 scenarios (27 basics L1-9 + 10 track s
     assert.ok(Boolean(s.variant?.brand), `${s.id} should define a replay variant`);
   }
 
-  // Unbuilt Phase 2c ID queued in TRACKS is filtered out by getTrackScenarios so Home never renders missing rows
-  const pendingPhase2Ids = new Set([
-    'overseas-job-offer',
-  ]);
   for (const tr of TRACKS) {
     const resolved = getTrackScenarios(tr.id, SCENARIOS);
     assert.ok(resolved.every((s) => s && idSet.has(s.id)), `Resolved scenarios for ${tr.id} must all exist in SCENARIOS`);
     for (const configuredId of tr.scenarioIds ?? []) {
       assert.ok(
-        idSet.has(configuredId) || pendingPhase2Ids.has(configuredId),
-        `Track ${tr.id} references unexpected unknown ID: ${configuredId}`
+        idSet.has(configuredId),
+        `Track ${tr.id} references missing ID: ${configuredId}`
       );
     }
   }
 
-  // All 10 track scenarios must have translationStatus marked as draft and zero em dashes
+  // All 11 track scenarios must have translationStatus marked as draft and zero em dashes
   const pilotScns = SCENARIOS.filter((s) => Boolean(s.trackId));
-  assert.equal(pilotScns.length, 10);
+  assert.equal(pilotScns.length, 11);
   for (const p of pilotScns) {
     assert.deepEqual(p.translationStatus, { hi: 'draft', ta: 'draft' }, `${p.id} must be marked draft`);
     assert.ok(!JSON.stringify(p).includes('—'), `${p.id} must not contain em dashes`);
   }
+  const overseas = SCENARIOS.find((x) => x.id === 'overseas-job-offer');
+  assert.ok(overseas, 'Missing overseas-job-offer');
+  assert.equal(overseas.intensity, 'sensitive');
+  assert.equal(overseas.timedSeconds, undefined);
   for (const newId of [
     'mule-account-rental',
     'fake-echallan-apk',
     'fake-customer-care-remote-access',
     'whatsapp-ghost-pairing',
+    'overseas-job-offer',
   ]) {
     const s = SCENARIOS.find((x) => x.id === newId);
     assert.ok(s, `Missing ${newId}`);
@@ -165,9 +166,10 @@ test('buildLevelQueue builds 3 non-retry items for a level', () => {
 test('buildTrackQueue & computeTrackScore group scenarios by config track IDs cleanly', () => {
   const careersScns = getTrackScenarios('careers', SCENARIOS);
   const careersQ = buildTrackQueue(careersScns);
-  assert.equal(careersQ.length, 2);
+  assert.equal(careersQ.length, 3);
   assert.ok(careersQ.some((item) => item.scenarioId === 'scn_p1_ai_liveness'));
   assert.ok(careersQ.some((item) => item.scenarioId === 'scn_p5_dev_repo'));
+  assert.ok(careersQ.some((item) => item.scenarioId === 'overseas-job-offer'));
   assert.equal(
     computeTrackScore(careersScns, {
       scn_p5_dev_repo: {

@@ -18,6 +18,7 @@ import {
   SimEmailInbox,
   SimFileViewer,
   SimInstallPrompt,
+  SimMockBrowserPage,
   SimNoticeAlert,
   SimPaymentSheet,
   SimPermissionPrompt,
@@ -2542,38 +2543,118 @@ export function FakeScreenRenderer(props: FakeScreenProps) {
 
     case 'ghost_pair_prompt':
       return (
-        <SimPermissionPrompt
+        <View style={styles.sceneFillLight}>
+          <SimMockBrowserPage
+            WrapRegion={InspectableRegion}
+            sharedProps={sharedInspect}
+            lang={lang}
+            url={tUrl}
+            urlRegionKey="rf_p9_lure_link"
+            title={tr(
+              lang,
+              'FaceBook Photo Check',
+              'FaceBook फ़ोटो जाँच',
+              'FaceBook புகைப்பட சரிபார்ப்பு'
+            )}
+            subtitle={tr(
+              lang,
+              'Enter your mobile number, then enter the pairing code below in WhatsApp to confirm your login and see the photo.',
+              'अपना मोबाइल नंबर डालें, फिर लॉगिन की पुष्टि करने और फ़ोटो देखने के लिए नीचे दिया कोड WhatsApp में दर्ज करें।',
+              'உங்கள் எண்ணை உள்ளிட்டு, உள்நுழைவை உறுதிப்படுத்தி படத்தைப் பார்க்க கீழே உள்ள குறியீட்டை WhatsApp-ல் உள்ளிடவும்.'
+            )}
+            noticeText={`${tr(
+              lang,
+              'Code to enter in WhatsApp:',
+              'WhatsApp में डालने का कोड:',
+              'WhatsApp-ல் உள்ளிட வேண்டிய குறியீடு:'
+            )} ${tAmount}\n\n${tr(
+              lang,
+              'WhatsApp “Link a device” warning: Only link a device you started yourself. Entering this code lets another browser view your chats.',
+              'WhatsApp “Link a device” चेतावनी: केवल वही डिवाइस जोड़ें जिसे आपने खुद शुरू किया हो। यह कोड डालने से दूसरा ब्राउज़र आपके चैट पढ़ सकता है।',
+              'WhatsApp “Link a device” எச்சரிக்கை: நீங்கள் தொடங்கிய சாதனத்தை மட்டுமே இணையுங்கள். இந்தக் குறியீட்டை உள்ளிட்டால் பிறர் உங்கள் அரட்டைகளைப் பார்க்கலாம்.'
+            )}`}
+            noticeRegionKey="rf_p9_pair_code"
+            fields={[
+              {
+                label: tr(lang, 'Mobile Number', 'मोबाइल नंबर', 'மொபைல் எண்'),
+                placeholder: '+91 98••• ••210',
+              },
+            ]}
+            ctaLabel={tr(
+              lang,
+              'Open WhatsApp & Enter Code',
+              'WhatsApp खोलें और कोड डालें',
+              'WhatsApp திறந்து குறியீட்டை உள்ளிடு'
+            )}
+          />
+        </View>
+      );
+
+    case 'overseas_job_post':
+      return (
+        <SimChatThread
           WrapRegion={InspectableRegion}
           sharedProps={sharedInspect}
           lang={lang}
-          appTitle="WhatsApp"
-          originUrl={tUrl}
-          heading={tr(
-            lang,
-            'Link a Device: Enter Pairing Code?',
-            'डिवाइस लिंक करें: पेयरिंग कोड दर्ज करें?',
-            'சாதனத்தை இணைக்கவும்: இணைப்பு குறியீடு?'
-          )}
-          warningText={tr(
-            lang,
-            `${tPerson} sent code ${tAmount} and asked you to type or approve it here to view the photo.`,
-            `${tPerson} ने कोड ${tAmount} भेजा और फ़ोटो देखने के लिए इसे यहाँ दर्ज करने को कहा।`,
-            `புகைப்படத்தைப் பார்க்க ${tPerson} அனுப்பிய குறியீடு ${tAmount}-ஐ உள்ளிடச் சொல்கிறார்.`
-          )}
-          rows={[
+          themeTone="linkedin"
+          platformName="WhatsApp"
+          contactName={tPerson}
+          contactSub={`${tBrand} · ${tSender}`}
+          statusPill={tr(lang, 'Urgent Hiring', 'तुरंत भर्ती', 'அவசர வேலை')}
+          bubbles={[
             {
-              regionKey: 'rf_p9_pair_code',
-              danger: true,
-              label: tr(
+              regionKey: 'rf_p7_job_lure',
+              text: `${tOffer}. ${tr(
                 lang,
-                `Enter 8-character pairing code (${tAmount}) to link "Web Browser Session"`,
-                `वेब ब्राउज़र सेशन जोड़ने के लिए 8-अक्षर कोड (${tAmount}) दर्ज करें`,
-                `இணைய உலாவியை இணைக்க 8-எழுத்து குறியீடு (${tAmount}) உள்ளிடவும்`
-              ),
+                'Free flight ticket and stay included. Reply fast on WhatsApp only before seats close today!',
+                'मुफ़्त फ़्लाइट टिकट और रहना शामिल है। आज सीट भरने से पहले सिर्फ़ WhatsApp पर तुरंत जवाब दें!',
+                'இலவச விமான டிக்கெட் மற்றும் தங்குமிடம் உண்டு. இன்று இடம் நிரம்பும் முன் WhatsApp-ல் உடனே பதிலளிக்கவும்!'
+              )}`,
+              time: '10:05 AM',
             },
           ]}
-          actionLabel={tr(lang, 'Approve Link Code', 'लिंक कोड मंज़ूर करें', 'இணைப்பை அனுமதி')}
+          embedCard={{
+            regionKey: 'rf_p7_whatsapp_only',
+            danger: true,
+            title: tBrand,
+            subtitle: tr(
+              lang,
+              'Overseas Data Entry Desk · No formal interview needed',
+              'विदेश डेटा एंट्री कार्य · बिना औपचारिक इंटरव्यू',
+              'வெளிநாட்டு டேட்டா என்ட்ரி பணி · நேரடித் தேர்வு'
+            ),
+            linkText: tUrl,
+          }}
         />
+      );
+
+    case 'overseas_job_upi':
+      return (
+        <View style={[styles.sceneFillLight, { padding: 12, gap: 10 }]}>
+          <SimPaymentSheet
+            WrapRegion={InspectableRegion}
+            sharedProps={sharedInspect}
+            lang={lang}
+            headerLabel={tr(lang, 'Personal UPI Processing Request', 'व्यक्तिगत UPI शुल्क अनुरोध', 'தனிப்பட்ட UPI கட்டணக் கோரிக்கை')}
+            partyLine={`${tPerson} (${tSender})`}
+            lineItems={[
+              {
+                label: tr(lang, 'Passport Scan + Tourist Visa Ticket Fee', 'पासपोर्ट स्कैन + टूरिस्ट वीज़ा शुल्क', 'பாஸ்போர்ட் நகல் + சுற்றுலா விசா கட்டணம்'),
+                value: tAmount,
+              },
+              {
+                label: tr(lang, 'Onward Transfer Note', 'आगे भेजने की शर्त', 'பயண விவரம்'),
+                value: tr(lang, 'Transferred to main office abroad after arrival', 'पहुँचने के बाद दूसरे देश के मुख्य कार्यालय भेजा जाएगा', 'வந்த பிறகு மற்றொரு நாட்டு தலைமை அலுவலகத்திற்கு மாற்றப்படும்'),
+              },
+            ]}
+            totalLabel={tr(lang, 'Pay via Personal UPI Now', 'व्यक्तिगत UPI पर अभी भरें', 'தனிப்பட்ட UPI-ல் இப்போது செலுத்து')}
+            totalAmount={tAmount}
+            totalRegionKey="rf_p7_pay_upi"
+            footnote={`${tr(lang, 'Send passport scan on WhatsApp before flight.', 'फ़्लाइट से पहले WhatsApp पर पासपोर्ट स्कैन भेजें।', 'பயணத்திற்கு முன் WhatsApp-ல் பாஸ்போர்ட் நகலை அனுப்பவும்.')}`}
+            actionLabel={tr(lang, 'Send Passport & Pay', 'पासपोर्ट और पैसे भेजें', 'பாஸ்போர்ட் & பணம் அனுப்பு')}
+            actionRegionKey="rf_p7_onward_transfer"
+          />
+        </View>
       );
   }
 }

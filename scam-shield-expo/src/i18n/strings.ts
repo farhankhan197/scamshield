@@ -173,7 +173,7 @@ export const STRINGS = {
       },
       careers: {
         title: 'Jobs & careers',
-        desc: 'AI video screening links & take-home repo coding tests.',
+        desc: 'AI video screening links, take-home repo coding tests & overseas job offers.',
         persona: 'Jobs & careers',
       },
       campus: {
@@ -363,7 +363,7 @@ export const STRINGS = {
       },
       careers: {
         title: 'नौकरी और करियर', /* [TRANSLATOR_CHECK] */
-        desc: 'AI वीडियो स्क्रीनिंग लिंक और टेक-होम कोडिंग टेस्ट रिपो।', /* [TRANSLATOR_CHECK] */
+        desc: 'AI वीडियो स्क्रीनिंग लिंक, कोडिंग टेस्ट रिपो और विदेश नौकरी प्रस्ताव।', /* [TRANSLATOR_CHECK] */
         persona: 'नौकरी और करियर', /* [TRANSLATOR_CHECK] */
       },
       campus: {
@@ -553,7 +553,7 @@ export const STRINGS = {
       },
       careers: {
         title: 'வேலை & தொழில்', /* [TRANSLATOR_CHECK] */
-        desc: 'AI வீடியோ தேர்வு இணைப்புகள் & வீட்டுக் குறியீட்டுத் தேர்வுகள்.', /* [TRANSLATOR_CHECK] */
+        desc: 'AI வீடியோ தேர்வு இணைப்புகள், குறியீட்டுத் தேர்வுகள் & வெளிநாட்டு வேலை வாய்ப்புகள்.', /* [TRANSLATOR_CHECK] */
         persona: 'வேலை & தொழில்', /* [TRANSLATOR_CHECK] */
       },
       campus: {

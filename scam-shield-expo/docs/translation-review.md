@@ -16,10 +16,11 @@ All Hindi (`hi`) and Tamil (`ta`) strings for new track UI copy (`src/i18n/strin
 | `fake-echallan-apk` | `bills` | `draft` | `draft` |
 | `fake-customer-care-remote-access` | `bills` | `draft` | `draft` |
 | `whatsapp-ghost-pairing` | `chats` | `draft` | `draft` |
+| `overseas-job-offer` | `careers` (`sensitive`) | `draft` | `draft` |
 
-## Pending Phase 2 Scenarios (Will Enter as `draft`)
+## Pending Phase 2 Scenarios
 
-- `overseas-job-offer` (`careers`, `sensitive`)
+All 11 scripted scenarios are now built and tracked above as `draft` pending native speaker review.
 
 ## UI Strings (`src/i18n/strings.ts`)
 
