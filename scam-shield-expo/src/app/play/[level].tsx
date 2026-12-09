@@ -291,7 +291,6 @@ export default function ScenarioStageScreen() {
       <View style={styles.topBarWrap}>
         <View style={styles.topBar}>
           <View style={styles.metaRow}>
-            <MiniLabel color={TOKENS.accentText}>{t.pilotTag}</MiniLabel>
             <Text
               style={[
                 styles.progressTitle,
@@ -323,9 +322,6 @@ export default function ScenarioStageScreen() {
                 </Text>
               </View>
             ) : null}
-            <Text style={[styles.moduleText, { fontFamily: getBodyFont(lang, '400') }]}>
-              {interpolate(t.moduleLabel, { mod: activeScenario.courseModule })}
-            </Text>
           </View>
 
           <View style={styles.actionsRow}>

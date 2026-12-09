@@ -169,18 +169,18 @@ export const RADII = {
   pill: 999,
 } as const;
 
-/** One depth language: a solid ink offset edge, never a soft blurred drop shadow. */
+/** Soft surface shadows for static cards and modals; hard offset edge reserved for buttons (`sm`). */
 export const SHADOWS = {
   card: Platform.select({
     web: {
-      boxShadow: '4px 4px 0 #121110',
+      boxShadow: '0 2px 10px rgba(18, 17, 16, 0.08)',
     },
     default: {
       shadowColor: '#121110',
-      shadowOffset: { width: 4, height: 4 },
-      shadowOpacity: 1,
-      shadowRadius: 0,
-      elevation: 4,
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.08,
+      shadowRadius: 8,
+      elevation: 2,
     },
   }),
   sm: Platform.select({
@@ -197,14 +197,14 @@ export const SHADOWS = {
   }),
   md: Platform.select({
     web: {
-      boxShadow: '6px 6px 0 #121110',
+      boxShadow: '0 4px 16px rgba(18, 17, 16, 0.10)',
     },
     default: {
       shadowColor: '#121110',
-      shadowOffset: { width: 6, height: 6 },
-      shadowOpacity: 1,
-      shadowRadius: 0,
-      elevation: 6,
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.1,
+      shadowRadius: 12,
+      elevation: 3,
     },
   }),
   glowOrange: {},

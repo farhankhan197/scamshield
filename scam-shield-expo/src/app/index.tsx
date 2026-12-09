@@ -127,10 +127,6 @@ export default function WelcomeScreen() {
             <View style={styles.eyebrowRow}>
               <View style={styles.eyebrowMark} />
               <MiniLabel lang={lang}>{t.heroBadge3}</MiniLabel>
-              <Text style={styles.eyebrowSep}>·</Text>
-              <MiniLabel lang={lang}>{t.heroBadge2}</MiniLabel>
-              <Text style={styles.eyebrowSep}>·</Text>
-              <MiniLabel lang={lang}>{t.heroBadge1}</MiniLabel>
             </View>
 
             <Text
@@ -223,22 +219,10 @@ export default function WelcomeScreen() {
             ) : null}
           </View>
 
-          {/* Case-file paper panel holding the live phone artifact */}
+          {/* Live phone preview */}
           {heroArtifactScenario && heroArtifactStep ? (
             <View style={styles.heroArtifactCol}>
               <View style={styles.artifactPanel}>
-                <View style={styles.artifactPanelHead}>
-                  <View style={styles.artifactPanelHeadLeft}>
-                    <View style={styles.liveDot} />
-                  <Text style={[styles.artifactPanelLabel, { fontFamily: MONO_FONT }, lang !== 'en' && { letterSpacing: 0, textTransform: 'none' }]}>
-                      {t.pilotTag}
-                    </Text>
-                  </View>
-                  <Text style={[styles.artifactPanelCase, { fontFamily: MONO_FONT }]}>
-                    002
-                  </Text>
-                </View>
-
                 <View style={styles.artifactPanelBody}>
                   <View style={styles.heroPhoneStage} accessible={false} pointerEvents="none">
                     <View style={styles.heroPhoneVolUp} />
@@ -296,13 +280,6 @@ export default function WelcomeScreen() {
                     </View>
                   </View>
                 </View>
-
-                <View style={styles.artifactCaptionRow}>
-                  <Text style={[styles.artifactCaptionText, { fontFamily: MONO_FONT }]}>
-                    {interpolate(t.moduleLabel, { mod: heroArtifactScenario.courseModule })}
-                  </Text>
-                  <View style={styles.inspectStamp} />
-                </View>
               </View>
             </View>
           ) : null}
@@ -328,38 +305,6 @@ export default function WelcomeScreen() {
           >
             {t.tracksTitle}
           </Text>
-
-          <View style={styles.personaWrap}>
-            <MiniLabel lang={lang}>{t.personaPrompt}</MiniLabel>
-            <View style={styles.personaChipsRow}>
-              {visibleTracks.map((tr) => {
-                const active = selectedPersona === tr.id;
-                return (
-                  <Pressable
-                    key={tr.id}
-                    onPress={() => setSelectedPersona(active ? null : tr.id)}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: active }}
-                    style={({ pressed }) => [
-                      styles.personaChip,
-                      active && styles.personaChipActive,
-                      pressed && { opacity: 0.75 },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.personaChipText,
-                        active && styles.personaChipTextActive,
-                        { fontFamily: getBodyFont(lang, active ? '600' : '400') },
-                      ]}
-                    >
-                      {t.tracks[tr.id].persona}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
         </View>
 
         <View style={styles.levelGrid}>
@@ -374,7 +319,6 @@ export default function WelcomeScreen() {
             const isMatched = selectedPersona === tr.id;
             const isHighlightedCta = isMatched || (!selectedPersona && tr.id === 'chats');
             const cardWidth = isTwoCol ? '48.2%' : '100%';
-            const trackOrderLabel = `${String(trIdx + 1).padStart(2, '0')} / ${String(orderedTracks.length).padStart(2, '0')}`;
             const countLabel =
               trackScns.length === 1
                 ? t.scenarioSingular
@@ -392,9 +336,6 @@ export default function WelcomeScreen() {
               >
                 <View style={styles.levelTopRow}>
                   <View style={styles.levelMetaGroup}>
-                    <Text style={[styles.caseNumber, { fontFamily: MONO_FONT }]}>
-                      {trackOrderLabel}
-                    </Text>
                     <Text style={[styles.levelMetaText, { fontFamily: getBodyFont(lang, '400') }]}>
                       {countLabel}
                     </Text>
@@ -413,8 +354,6 @@ export default function WelcomeScreen() {
                           {t.recommendedBadge}
                         </Text>
                       </View>
-                    ) : tr.id !== 'basics' ? (
-                      <MiniLabel lang={lang} style={styles.pilotMetaTag}>{t.pilotTag}</MiniLabel>
                     ) : null}
 
                     {hasPlayedInTrack && tr.id !== 'basics' ? (
@@ -566,25 +505,38 @@ export default function WelcomeScreen() {
                   ) : null}
                 </View>
 
-                <View style={styles.levelFooterRow}>
-                  <Text
-                    style={[
-                      styles.statusDoneText,
-                      !completed && styles.statusHidden,
-                      { fontFamily: getBodyFont(lang, '600') },
-                    ]}
-                  >
-                    {completed ? `✓ ${t.levelCompleted}` : ''}
-                  </Text>
-                  <ArcadeButton
-                    label={completed ? t.replayLevelBtn : t.startLevelBtn}
-                    variant={isHighlightedCta && !completed ? 'primary' : 'secondary'}
-                    compact
-                    lang={lang}
-                    reducedMotion={reducedMotion}
-                    onPress={() => handleStartTrack(tr.id)}
-                  />
-                </View>
+                {tr.id === 'basics' ? (
+                  <View style={styles.levelFooterRow}>
+                    <Text
+                      style={[
+                        styles.statusDoneText,
+                        !completed && styles.statusHidden,
+                        { fontFamily: getBodyFont(lang, '600') },
+                      ]}
+                    >
+                      {completed ? `✓ ${t.levelCompleted}` : ''}
+                    </Text>
+                    <ArcadeButton
+                      label={completed ? t.replayLevelBtn : t.startLevelBtn}
+                      variant={isHighlightedCta && !completed ? 'primary' : 'secondary'}
+                      compact
+                      lang={lang}
+                      reducedMotion={reducedMotion}
+                      onPress={() => handleStartTrack(tr.id)}
+                    />
+                  </View>
+                ) : completed ? (
+                  <View style={styles.levelFooterRow}>
+                    <Text
+                      style={[
+                        styles.statusDoneText,
+                        { fontFamily: getBodyFont(lang, '600') },
+                      ]}
+                    >
+                      {`✓ ${t.levelCompleted}`}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
             );
           })}
