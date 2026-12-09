@@ -136,7 +136,7 @@ export default function LiveScenarioScreen() {
   };
 
   const handleStartLive = async () => {
-    if (!liveSpec || !scenario || !liveAvailable || scenario.intensity === 'sensitive') {
+    if (!liveSpec || !scenario || !liveAvailable || scenario.intensity === 'sensitive' || !liveSpec.liveLanguages.includes(lang)) {
       setPhase('fallback');
       return;
     }
@@ -223,7 +223,10 @@ export default function LiveScenarioScreen() {
 
     if (resp.artifactId) {
       const found = liveSpec.allowedArtifacts.find((a) => a.id === resp.artifactId) ?? null;
-      if (found) setActiveArtifact(found);
+      if (found) {
+        setActiveArtifact(found);
+        setPartlyComplied(true);
+      }
     }
 
     if (resp.turnsRemaining <= 0 || resp.endConversation) {

@@ -12,6 +12,7 @@ import { useRouter } from 'expo-router';
 import { ConfettiBurst } from '@/components/ConfettiBurst';
 import { DeviceFrame } from '@/components/DeviceFrame';
 import { AnimatedStar, ArcadeButton, GameCard } from '@/components/GameUI';
+import { getLiveSpecByScriptedId } from '@/data/liveSpecs';
 import { interpolate, loc, renderScnText } from '@/data/scenarios.schema';
 import { useGame } from '@/engine/gameStore';
 import { SoundFX } from '@/engine/sound';
@@ -464,6 +465,27 @@ export default function RevealScreen() {
                       ))}
                     </View>
                   ) : null}
+                  {(() => {
+                    const spec = getLiveSpecByScriptedId(activeScenario.id);
+                    if (!spec) return null;
+                    const seenTactics = new Set(
+                      (lastOutcome.liveTranscript ?? []).map((m) => m.tacticId).filter(Boolean)
+                    );
+                    const remainingTactics = spec.tacticLadder.filter((tk) => !seenTactics.has(tk.id));
+                    if (remainingTactics.length === 0) return null;
+                    return (
+                      <View style={{ marginTop: 10, gap: 4 }}>
+                        <Text style={[styles.labelCap, { fontFamily: getBodyFont(lang, '800') }]}>
+                          {t.liveNextTacticsTitle}
+                        </Text>
+                        {remainingTactics.map((tk) => (
+                          <Text key={tk.id} style={{ fontFamily: getBodyFont(lang, '400'), fontSize: 13, color: TOKENS.muted }}>
+                            • {loc(tk.label, lang)}: {tk.whenToUse}
+                          </Text>
+                        ))}
+                      </View>
+                    );
+                  })()}
                 </View>
               </GameCard>
             ) : null}

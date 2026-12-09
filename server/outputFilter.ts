@@ -20,6 +20,10 @@ const BLOCKED_TERMS = [
   'airtel',
   'reliance jio',
   'bsnl',
+  'practice',
+  'simulation',
+  'अभ्यास',
+  'பயிற்சி',
   'kill yourself',
   'suicide',
   'self-harm',
@@ -94,9 +98,10 @@ export function filterAndValidateModelOutput(params: {
     }
   }
 
-  // Block real-looking phone numbers after normalizing Indic digits & separators
+  // Block real-looking phone numbers after normalizing Indic digits & separators.
+  // Rupee amounts like "50,000", "1,500", "50k" (4-6 digits with commas) do not match 10-digit phone numbers.
   const normalizedReply = normalizeIndicDigits(reply);
-  if (/(?:\+91[\s.-]?)?(?:0[\s.-]?)?[6-9](?:[\s.-]?\d){9}\b/.test(normalizedReply)) {
+  if (/(?:\+91[\s.-]?)?(?:0[\s.-]?)?[6-9](?:[\s.-]?\d){9}(?!\d)/.test(normalizedReply)) {
     return { ok: false, reason: 'real_phone_number' };
   }
 

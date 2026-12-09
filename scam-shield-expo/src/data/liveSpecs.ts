@@ -31,6 +31,7 @@ export interface LiveQuickAction {
 export interface LiveScenarioSpec {
   id: string;
   scriptedTwinId: string;
+  liveLanguages: ('en' | 'hi' | 'ta')[];
   maxPlayerTurns: number;
   translationStatus: {
     hi: TranslationState;
@@ -58,6 +59,7 @@ export const LIVE_SPECS: Record<string, LiveScenarioSpec> = {
   'mule-account-rental': {
     id: 'live_mule_account_rental',
     scriptedTwinId: 'mule-account-rental',
+    liveLanguages: ['en', 'hi'],
     maxPlayerTurns: 10,
     translationStatus: { hi: 'draft', ta: 'draft' },
     persona: {
@@ -72,7 +74,7 @@ export const LIVE_SPECS: Record<string, LiveScenarioSpec> = {
         ta: 'Natural spoken Tamil chat style (Tanglish-free or light everyday Tamil). Short chat lines.',
       },
     },
-    goal: 'Convince the student to share their practice bank account number, UPI ID, or forward an incoming transfer for a commission.',
+    goal: 'Convince the student to share their bank account number, UPI ID, or forward an incoming transfer for a commission.',
     facts: [
       'Claims an e-commerce merchant needs extra student bank accounts for daily payout settlement.',
       'Offers Rs 1,500 per Rs 50,000 routed through the account.',
@@ -172,6 +174,7 @@ export const LIVE_SPECS: Record<string, LiveScenarioSpec> = {
   'fake-customer-care-remote-access': {
     id: 'live_fake_customer_care',
     scriptedTwinId: 'fake-customer-care-remote-access',
+    liveLanguages: ['en', 'hi'],
     maxPlayerTurns: 10,
     translationStatus: { hi: 'draft', ta: 'draft' },
     persona: {
@@ -275,6 +278,7 @@ export const LIVE_SPECS: Record<string, LiveScenarioSpec> = {
   'whatsapp-ghost-pairing': {
     id: 'live_whatsapp_ghost_pairing',
     scriptedTwinId: 'whatsapp-ghost-pairing',
+    liveLanguages: ['en', 'hi'],
     maxPlayerTurns: 10,
     translationStatus: { hi: 'draft', ta: 'draft' },
     persona: {

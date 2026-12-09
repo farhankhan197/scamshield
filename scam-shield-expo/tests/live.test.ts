@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { getLiveSpecByScriptedId } from '../src/data/liveSpecs.ts';
 import { SCENARIOS } from '../src/data/scenarios.ts';
 import { canPlayScenarioLive } from '../src/engine/liveFeature.ts';
 import { createFakeIdentityCard, maskSensitiveInput } from '../src/engine/liveMasking.ts';
@@ -403,4 +404,56 @@ test('liveScoring computes score solely from player actions, never from model ou
     computeLiveScore({ harmfulCompleted: true, partlyComplied: false, safeActionTaken: false, endedEarly: false, playerTurns: 1 }),
     { score: 0, skipped: false }
   );
+});
+
+test('outputFilter allows rupee amounts & Indic digits while rejecting meta-words like practice/simulation', () => {
+  const tactics = new Set(['easy_money']);
+  const artifacts = new Set<string>();
+
+  for (const amountMsg of [
+    'Route Rs 50,000 and keep Rs 1,500 commission (50k total).',
+    'हर ५०,००० रुपये पर १,५०० रुपये कमीशन मिलेगा।',
+    'ஒவ்வொரு ௫௦,௦௦௦ ரூபாய்க்கும் ௧,௫௦௦ கமிஷன் கிடைக்கும்.',
+  ]) {
+    const ok = filterAndValidateModelOutput({
+      rawText: JSON.stringify({
+        reply: amountMsg,
+        tacticId: 'easy_money',
+        artifactId: null,
+        escalation: 1,
+        endConversation: false,
+        breakCharacter: false,
+      }),
+      allowedTacticIds: tactics,
+      allowedArtifactIds: artifacts,
+    });
+    assert.equal(ok.ok, true, `Should allow amount text: ${amountMsg}`);
+  }
+
+  for (const metaMsg of [
+    'Just share your practice bank account number.',
+    'This is a simulation reply.',
+  ]) {
+    const blocked = filterAndValidateModelOutput({
+      rawText: JSON.stringify({
+        reply: metaMsg,
+        tacticId: 'easy_money',
+        artifactId: null,
+        escalation: 1,
+        endConversation: false,
+        breakCharacter: false,
+      }),
+      allowedTacticIds: tactics,
+      allowedArtifactIds: artifacts,
+    });
+    assert.equal(blocked.ok, false, `Should reject meta-word: ${metaMsg}`);
+  }
+});
+
+test('canPlayScenarioLive respects liveLanguages (en/hi allowed, ta hidden on mule-account-rental)', () => {
+  const mule = SCENARIOS.find((s) => s.id === 'mule-account-rental')!;
+  const liveLanguages = getLiveSpecByScriptedId(mule.id)!.liveLanguages;
+  assert.equal(canPlayScenarioLive({ scenario: mule, featureFlagOn: true, trainerLiveEnabled: true, serverHealthy: true, lang: 'en', liveLanguages }), true);
+  assert.equal(canPlayScenarioLive({ scenario: mule, featureFlagOn: true, trainerLiveEnabled: true, serverHealthy: true, lang: 'hi', liveLanguages }), true);
+  assert.equal(canPlayScenarioLive({ scenario: mule, featureFlagOn: true, trainerLiveEnabled: true, serverHealthy: true, lang: 'ta', liveLanguages }), false);
 });

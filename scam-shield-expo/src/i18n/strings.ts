@@ -186,6 +186,7 @@ export const STRINGS = {
     liveSendBtn: 'Send',
     liveTranscriptTab: 'Chat transcript',
     liveSafeChecklistTitle: 'Safe steps you took',
+    liveNextTacticsTitle: 'What they would have tried next',
     facLiveToggle: 'Live AI Chat Mode (Session)',
     sensitiveBannerText: 'Sensitive topic. Take your time or exit anytime. Real helpline: 1930 (cybercrime.gov.in)',
     tracks: {
@@ -399,6 +400,7 @@ export const STRINGS = {
     liveSendBtn: 'भेजें', /* [TRANSLATOR_CHECK] */
     liveTranscriptTab: 'चैट रिकॉर्ड', /* [TRANSLATOR_CHECK] */
     liveSafeChecklistTitle: 'आपके सुरक्षित कदम', /* [TRANSLATOR_CHECK] */
+    liveNextTacticsTitle: 'वे आगे क्या चाल चलते', /* [TRANSLATOR_CHECK] */
     facLiveToggle: 'लाइव AI चैट मोड (सत्र)', /* [TRANSLATOR_CHECK] */
     sensitiveBannerText: 'संवेदनशील विषय। आप कभी भी बाहर निकल सकते हैं। वास्तविक हेल्पलाइन: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
     tracks: {
@@ -612,6 +614,7 @@ export const STRINGS = {
     liveSendBtn: 'அனுப்பு', /* [TRANSLATOR_CHECK] */
     liveTranscriptTab: 'அரட்டைப் பதிவு', /* [TRANSLATOR_CHECK] */
     liveSafeChecklistTitle: 'நீங்கள் எடுத்த பாதுகாப்பான படிகள்', /* [TRANSLATOR_CHECK] */
+    liveNextTacticsTitle: 'அவர்கள் அடுத்து முயற்சித்திருக்கக் கூடியவை', /* [TRANSLATOR_CHECK] */
     facLiveToggle: 'நேரலை AI அரட்டை முறை (அமர்வு)', /* [TRANSLATOR_CHECK] */
     sensitiveBannerText: 'உணர்திறன் மிக்க தலைப்பு. எப்போது வேண்டுமானாலும் வெளியேறலாம். உதவி எண்: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
     tracks: {

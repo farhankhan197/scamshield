@@ -14,6 +14,7 @@ import { AnimatedXPBar, ArcadeButton, MiniLabel } from '@/components/GameUI';
 import { StarIcon } from '@/components/Icons';
 import { SCENARIOS } from '@/data/scenarios';
 import { interpolate, loc, type LevelNumber, type TrackId } from '@/data/scenarios.schema';
+import { getLiveSpecByScriptedId } from '@/data/liveSpecs';
 import { getTrackScenarios, TRACKS } from '@/data/tracks';
 import { canPlayScenarioLive, isLiveFeatureFlagOn } from '@/engine/liveFeature';
 import { useGame } from '@/engine/gameStore';
@@ -484,6 +485,8 @@ export default function WelcomeScreen() {
                               featureFlagOn: isLiveFeatureFlagOn(),
                               trainerLiveEnabled,
                               serverHealthy: liveAvailable,
+                              lang,
+                              liveLanguages: getLiveSpecByScriptedId(scn.id)?.liveLanguages,
                             }) ? (
                               <Pressable
                                 onPress={(e) => {
