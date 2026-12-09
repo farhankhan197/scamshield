@@ -1,0 +1,58 @@
+# Scam Shield Release Checklist
+
+## 1. Open `verify[]` & Source Verification Items by Scenario
+
+### Live Mode (Distress Support)
+- **Live chat acute-distress screen:** Verify Tele-MANAS national mental-health helpline `14416` and emergency number `112` wording, plus HI/TA distress keywords before public release.
+
+### Original 6 Pilot Scenarios (`reveal.source.verificationNote`)
+- **`scn_p1_ai_liveness`** (`careers`): Cite exact I4C / CyberDost bulletin date/number prior to public release.
+- **`scn_p2_dating_cafe`** (`chats`): Reference specific Delhi/Mumbai/Bengaluru police press note & bill range figures before shipping.
+- **`scn_p3_discord_qr`** (`chats`): Link local Indian Cyber Cell gaming/Discord bulletin if cited in workshops.
+- **`scn_p4_bgmi_ncrp`** (`chats`): Confirm specific CFCFRMS Layer 1→2→3 lien circulars & high-court unfreeze guidelines prior to public release.
+- **`scn_p5_dev_repo`** (`careers`): Reference CERT-In / NVD advisories for malicious VS Code tasks / npm postinstall lures if citing technical bulletins.
+- **`scn_p6_predatory_journal`** (`campus`): Attach current UGC/AICTE circular links if shown in institutional workshops.
+
+### 5 New Scenarios (`verify[]`)
+- **`mule-account-rental`** (`campus`):
+  1. Confirm exact threshold and local applicability of Pimpri-Chinchwad auto-FIR rule before citing numbers in workshops.
+  2. Confirm typical commission amounts (e.g. ₹1,500–₹2,000 per transfer) against primary cybercrime advisories.
+  3. Confirm phrasing and legal nuance of `"the account holder is usually the first person traced"` with legal/cyber-cell review.
+- **`fake-echallan-apk`** (`bills`):
+  - **Cleared (0 open items)**: Portal address `echallan.parivahan.gov.in` verified on 9 Dec 2026 against PIB Fact Check July 2026 advisory.
+- **`fake-customer-care-remote-access`** (`bills`):
+  1. Confirm sample electricity disconnection SMS wording and remote-support app examples against DISCOM / CyberDost advisories.
+  2. Confirm no real electricity company name or phone number appears anywhere.
+- **`whatsapp-ghost-pairing`** (`chats`):
+  1. Confirm exact Maharashtra Cyber Police advisory wording for WhatsApp Ghost Pairing and photo-link lure examples.
+  2. Confirm exact 8-character code format shown during WhatsApp phone-number Ghost Pairing.
+- **`overseas-job-offer`** (`careers`, `sensitive`):
+  1. Confirm the 2023 MEA recruiting agent service charge cap (Rs 30,000 + GST) before referencing any fee cap figure.
+
+---
+
+## 2. Draft Translations (`translationStatus: { hi: 'draft', ta: 'draft' }`)
+
+All 11 track scenarios below remain marked `draft` for Hindi (`hi`) and Tamil (`ta`) pending native speaker review (see [translation-review.md](./translation-review.md)):
+- `scn_p1_ai_liveness` (`careers`)
+- `scn_p2_dating_cafe` (`chats`)
+- `scn_p3_discord_qr` (`chats`)
+- `scn_p4_bgmi_ncrp` (`chats`)
+- `scn_p5_dev_repo` (`careers`)
+- `scn_p6_predatory_journal` (`campus`)
+- `mule-account-rental` (`campus`)
+- `fake-echallan-apk` (`bills`)
+- `fake-customer-care-remote-access` (`bills`)
+- `whatsapp-ghost-pairing` (`chats`)
+- `overseas-job-offer` (`careers`, `sensitive`)
+
+---
+
+## 3. Manual QA Steps (Web & Android, EN / हिन्दी / தமிழ்)
+1. **Home**: Verify 5 tracks (`Chats, games & dating`, `Jobs & careers`, `Study & campus`, `Bills & fines`, `Everyday basics`) at desktop (`1280x800`) and narrow mobile (`360px`) in EN, HI, and TA — zero truncation, zero horizontal overflow, single Hero eyebrow, soft card shadows, `"Start here"` on first row only.
+2. **Play & Replay**: Complete at least one scenario in each track and confirm 2 steps + replay variant randomization on retry (`score === 0`).
+3. **Sensitive Guards (`overseas-job-offer`)**: Confirm no timer renders, `1930 (cybercrime.gov.in)` banner is visible on every step, and tapping `Skip / Exit` marks the scenario `"Skipped"` on `level-summary` and `summary` without counting as a fail or `0` against score.
+4. **Trainer View (`ModalsHost`)**: Confirm every scenario's `sources[]` and `verify[]` render accurately inside Trainer view.
+5. **Android Physical Device (Expo Go & Development Build)**:
+   - Run `npx expo start` inside `scam-shield-expo/` and scan the QR code on a physical Android phone using **Expo Go** to verify Noto Sans Devanagari/Tamil font rendering, native shadow elevation, `ScrollView` ergonomics, and sensitive `Skip / Exit` flow on device.
+   - Note: A **development build** (`npx expo run:android` or EAS dev client) is needed if Expo Go is not sufficient (for example, when custom native modules outside the Expo Go runtime are added).

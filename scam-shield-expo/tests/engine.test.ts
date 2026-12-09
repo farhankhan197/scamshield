@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
 import { SCENARIOS } from '../src/data/scenarios.ts';
+import { getTrackScenarios, TRACKS } from '../src/data/tracks.ts';
 import {
   renderScnText,
   validateScenarios,
@@ -11,16 +14,21 @@ import { detectDeviceType } from '../src/engine/deviceDetect.ts';
 import {
   applyScenarioOutcome,
   buildLevelQueue,
+  buildTrackQueue,
+  computeEffectiveMaxScore,
+  computeLevelCount,
   computeLevelScore,
+  computeMaxScore,
   computeTotalScore,
+  computeTrackScore,
   getBadgeKey,
   getMissedFlagsRanked,
   shuffleArray,
 } from '../src/engine/scoring.ts';
 import { STRINGS } from '../src/i18n/strings.ts';
 
-test('validateScenarios passes for all 27 bundled scenarios across 9 levels', () => {
-  assert.equal(SCENARIOS.length, 27);
+test('validateScenarios passes for all 38 scenarios (27 basics L1-9 + 11 track scenarios)', () => {
+  assert.equal(SCENARIOS.length, 38);
   assert.equal(validateScenarios(SCENARIOS), true);
   for (const lvl of [1, 2, 3, 4, 5, 6, 7, 8, 9] as const) {
     assert.equal(
@@ -28,6 +36,58 @@ test('validateScenarios passes for all 27 bundled scenarios across 9 levels', ()
       3,
       `Level ${lvl} should have 3 scenarios`
     );
+  }
+  assert.equal(TRACKS.length, 5);
+  assert.ok(getTrackScenarios('chats', SCENARIOS).length >= 1, 'Track chats should have scenarios');
+  assert.ok(getTrackScenarios('careers', SCENARIOS).length >= 1, 'Track careers should have scenarios');
+  assert.ok(getTrackScenarios('campus', SCENARIOS).length >= 1, 'Track campus should have scenarios');
+  assert.ok(getTrackScenarios('basics', SCENARIOS).length >= 27, 'Track basics should have all 27 L1-L9 scenarios');
+  assert.equal(computeLevelCount(SCENARIOS), 9);
+  assert.equal(computeMaxScore(SCENARIOS), SCENARIOS.length * 2);
+
+  const ids = SCENARIOS.map((s) => s.id);
+  const idSet = new Set(ids);
+  assert.equal(new Set(ids).size, ids.length, 'Every scenario ID must be unique');
+  for (const s of SCENARIOS) {
+    assert.ok(Object.keys(s.steps).length >= 2, `${s.id} should have at least 2 steps`);
+    assert.ok(Boolean(s.variant?.brand), `${s.id} should define a replay variant`);
+  }
+
+  for (const tr of TRACKS) {
+    const resolved = getTrackScenarios(tr.id, SCENARIOS);
+    assert.ok(resolved.every((s) => s && idSet.has(s.id)), `Resolved scenarios for ${tr.id} must all exist in SCENARIOS`);
+    for (const configuredId of tr.scenarioIds ?? []) {
+      assert.ok(
+        idSet.has(configuredId),
+        `Track ${tr.id} references missing ID: ${configuredId}`
+      );
+    }
+  }
+
+  // All 11 track scenarios must have translationStatus marked as draft and zero em dashes
+  const pilotScns = SCENARIOS.filter((s) => Boolean(s.trackId));
+  assert.equal(pilotScns.length, 11);
+  for (const p of pilotScns) {
+    assert.deepEqual(p.translationStatus, { hi: 'draft', ta: 'draft' }, `${p.id} must be marked draft`);
+    assert.ok(!JSON.stringify(p).includes('—'), `${p.id} must not contain em dashes`);
+  }
+  const overseas = SCENARIOS.find((x) => x.id === 'overseas-job-offer');
+  assert.ok(overseas, 'Missing overseas-job-offer');
+  assert.equal(overseas.intensity, 'sensitive');
+  assert.equal(overseas.timedSeconds, undefined);
+  for (const newId of [
+    'mule-account-rental',
+    'fake-echallan-apk',
+    'fake-customer-care-remote-access',
+    'whatsapp-ghost-pairing',
+    'overseas-job-offer',
+  ]) {
+    const s = SCENARIOS.find((x) => x.id === newId);
+    assert.ok(s, `Missing ${newId}`);
+    assert.ok(Array.isArray(s.safeSteps) && s.safeSteps.length >= 2, `${newId} needs safeSteps`);
+    assert.ok(Array.isArray(s.reportTo) && s.reportTo.length >= 1, `${newId} needs reportTo`);
+    assert.ok(Array.isArray(s.sources) && s.sources.length >= 1, `${newId} needs sources`);
+    assert.ok(Array.isArray(s.verify), `${newId} needs verify[]`);
   }
 });
 
@@ -106,6 +166,45 @@ test('buildLevelQueue builds 3 non-retry items for a level', () => {
   assert.ok(q.every((item) => !item.useVariant && !item.isRetry));
 });
 
+test('buildTrackQueue & computeTrackScore group scenarios by config track IDs cleanly', () => {
+  const careersScns = getTrackScenarios('careers', SCENARIOS);
+  const careersQ = buildTrackQueue(careersScns);
+  assert.equal(careersQ.length, 3);
+  assert.ok(careersQ.some((item) => item.scenarioId === 'scn_p1_ai_liveness'));
+  assert.ok(careersQ.some((item) => item.scenarioId === 'scn_p5_dev_repo'));
+  assert.ok(careersQ.some((item) => item.scenarioId === 'overseas-job-offer'));
+  assert.equal(
+    computeTrackScore(careersScns, {
+      scn_p5_dev_repo: {
+        firstScore: 2,
+        finalScore: 2,
+        retried: false,
+        masteredOnRetry: false,
+        timeMs: 4000,
+        inspectedCount: 2,
+        totalFlags: 3,
+      },
+    }),
+    2
+  );
+});
+
+test('legacy saved results & preferences remain backward-compatible', () => {
+  const legacyResults = {
+    scn_1_voucher_phish: {
+      firstScore: 2 as const,
+      finalScore: 2 as const,
+      retried: false,
+      masteredOnRetry: false,
+      timeMs: 5000,
+      inspectedCount: 2,
+      totalFlags: 3,
+    },
+  };
+  assert.equal(computeTotalScore(SCENARIOS, legacyResults), 2);
+  assert.equal(computeLevelScore(SCENARIOS, 1, legacyResults), 2);
+});
+
 test('applyScenarioOutcome queues variant retry on score 0 and masters on retry', () => {
   const scn = SCENARIOS[0];
   const initialQueue = buildLevelQueue(SCENARIOS, 1);
@@ -176,10 +275,17 @@ test('computeTotalScore, computeLevelScore, and getBadgeKey compute accurate tie
   };
   assert.equal(computeLevelScore(SCENARIOS, 1, results), 3);
   assert.equal(computeTotalScore(SCENARIOS, results), 3);
-  assert.equal(getBadgeKey(5), 'apprentice');
-  assert.equal(getBadgeKey(9), 'defender');
-  assert.equal(getBadgeKey(13), 'spotter');
-  assert.equal(getBadgeKey(17), 'pro');
+  assert.equal(getBadgeKey(5, 18), 'apprentice');
+  assert.equal(getBadgeKey(9, 18), 'defender');
+  assert.equal(getBadgeKey(13, 18), 'spotter');
+  assert.equal(getBadgeKey(17, 18), 'pro');
+  // 2-scenario track (maxScore = 4)
+  assert.equal(getBadgeKey(0, 4), 'apprentice');
+  assert.equal(getBadgeKey(1, 4), 'apprentice');
+  assert.equal(getBadgeKey(2, 4), 'defender');
+  assert.equal(getBadgeKey(3, 4), 'spotter');
+  assert.equal(getBadgeKey(4, 4), 'pro');
+  // Everyday basics (27 scenarios, maxScore = 54)
   assert.equal(getBadgeKey(16, 18), 'pro');
   assert.equal(getBadgeKey(26, 30), 'pro');
   assert.equal(getBadgeKey(46, 54), 'pro');
@@ -204,8 +310,109 @@ test('detectDeviceType senses OS, UA, and responsive viewport widths accurately'
     detectDeviceType({ platformOS: 'web', width: 760, height: 900, userAgent: 'Mozilla/5.0 (Windows NT 10.0)' }),
     'tablet'
   );
-  assert.equal(
-    detectDeviceType({ platformOS: 'web', width: 390, height: 844, userAgent: 'Mozilla/5.0 (iPhone)' }),
-    'iphone'
+  assert.equal(detectDeviceType({ platformOS: 'web', width: 390, height: 844, userAgent: 'Mozilla/5.0 (iPhone)' }), 'iphone');
+});
+
+test('skipped sensitive scenarios do not count as fail/zero and do not inflate max score denominator', () => {
+  const careersScns = getTrackScenarios('careers', SCENARIOS);
+  const results = {
+    scn_p1_ai_liveness: {
+      firstScore: 2 as const,
+      finalScore: 2 as const,
+      retried: false,
+      masteredOnRetry: false,
+      timeMs: 4000,
+      inspectedCount: 2,
+      totalFlags: 3,
+    },
+    'overseas-job-offer': {
+      firstScore: 0 as const,
+      finalScore: 0 as const,
+      skipped: true,
+      retried: false,
+      masteredOnRetry: false,
+      timeMs: 0,
+      inspectedCount: 0,
+      totalFlags: 4,
+    },
+  };
+  assert.equal(computeTrackScore(careersScns, results), 2);
+  assert.equal(computeEffectiveMaxScore(careersScns, results), 4);
+});
+
+test('all-skipped track yields 0/0 without NaN/Infinity and never awards top badge', () => {
+  const careersScns = getTrackScenarios('careers', SCENARIOS);
+  const allSkippedResults = Object.fromEntries(
+    careersScns.map((s) => [
+      s.id,
+      {
+        firstScore: 0 as const,
+        finalScore: 0 as const,
+        skipped: true,
+        retried: false,
+        masteredOnRetry: false,
+        timeMs: 0,
+        inspectedCount: 0,
+        totalFlags: s.redFlags.length,
+      },
+    ])
   );
+  const score = computeTrackScore(careersScns, allSkippedResults);
+  const max = computeEffectiveMaxScore(careersScns, allSkippedResults);
+  const ratio = max > 0 ? score / max : 0;
+  assert.equal(score, 0);
+  assert.equal(max, 0);
+  assert.equal(Number.isFinite(ratio), true);
+  assert.equal(Number.isNaN(ratio), false);
+  assert.equal(ratio, 0);
+  assert.equal(getBadgeKey(score, max), 'apprentice');
+  assert.notEqual(getBadgeKey(score, max), 'pro');
+});
+
+test('track with one played-and-wrong scenario plus skips scores 0/2 with apprentice badge', () => {
+  const careersScns = getTrackScenarios('careers', SCENARIOS);
+  const results = Object.fromEntries(
+    careersScns.map((s, idx) => [
+      s.id,
+      idx === 0
+        ? {
+            firstScore: 0 as const,
+            finalScore: 0 as const,
+            retried: false,
+            masteredOnRetry: false,
+            timeMs: 5000,
+            inspectedCount: 0,
+            totalFlags: s.redFlags.length,
+          }
+        : {
+            firstScore: 0 as const,
+            finalScore: 0 as const,
+            skipped: true,
+            retried: false,
+            masteredOnRetry: false,
+            timeMs: 0,
+            inspectedCount: 0,
+            totalFlags: s.redFlags.length,
+          },
+    ])
+  );
+  const score = computeTrackScore(careersScns, results);
+  const max = computeEffectiveMaxScore(careersScns, results);
+  const ratio = max > 0 ? score / max : 0;
+  assert.equal(score, 0);
+  assert.equal(max, 2);
+  assert.equal(Number.isFinite(ratio), true);
+  assert.equal(Number.isNaN(ratio), false);
+  assert.equal(ratio, 0);
+  assert.equal(getBadgeKey(score, max), 'apprentice');
+  assert.notEqual(getBadgeKey(score, max), 'pro');
+});
+
+test('SimUIPrimitives WrapRegion never passes style prop that overrides child surface/CTA backgrounds', () => {
+  const src = fs.readFileSync(path.join(process.cwd(), 'src/components/SimUIPrimitives.tsx'), 'utf8');
+  const wrapTags = src.match(/<WrapRegion[\s\S]*?>/g) ?? [];
+  assert.ok(wrapTags.length >= 10);
+  for (const tag of wrapTags) {
+    assert.ok(!tag.includes('style='), `WrapRegion must not pass style directly: ${tag}`);
+  }
 });

@@ -13,14 +13,14 @@ import type { DeviceType } from '@/data/scenarios.schema';
 import { TOKENS } from '@/theme/tokens';
 
 /**
- * Single clean civic shield emblem in deep ink + saffron-marigold check.
+ * Single line-forward casebook shield: ink rule, terracotta check.
  */
 export function ShieldLogoIcon({ size = 24 }: { size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
         d="M12 2.5L4.5 5.6V11.6C4.5 16.7 7.7 21.1 12 22.5C16.3 21.1 19.5 16.7 19.5 11.6V5.6L12 2.5Z"
-        fill={TOKENS.heroBg}
+        fill={TOKENS.ink}
       />
       <Path
         d="M8.8 12.2L11 14.4L15.6 9.6"
@@ -110,7 +110,7 @@ export function StarIcon({ kind, size = 20 }: { kind: 'full' | 'half' | 'empty';
         <Path
           d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"
           fill={TOKENS.accent}
-          stroke={TOKENS.accentLip}
+          stroke={TOKENS.ink}
           strokeWidth={1.4}
           strokeLinejoin="round"
         />
@@ -129,7 +129,7 @@ export function StarIcon({ kind, size = 20 }: { kind: 'full' | 'half' | 'empty';
         <Path
           d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"
           fill="url(#halfStarGrad)"
-          stroke={TOKENS.ruleStrong}
+          stroke={TOKENS.ink}
           strokeWidth={1.4}
           strokeLinejoin="round"
         />
@@ -141,7 +141,7 @@ export function StarIcon({ kind, size = 20 }: { kind: 'full' | 'half' | 'empty';
       <Path
         d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"
         fill={TOKENS.surfaceSubtle}
-        stroke={TOKENS.ruleStrong}
+        stroke={TOKENS.ink}
         strokeWidth={1.4}
         strokeLinejoin="round"
       />
@@ -149,7 +149,7 @@ export function StarIcon({ kind, size = 20 }: { kind: 'full' | 'half' | 'empty';
   );
 }
 
-export function MagnifierIcon({ color = TOKENS.heroBg, size = 16 }: { color?: string; size?: number }) {
+export function MagnifierIcon({ color = TOKENS.ink, size = 16 }: { color?: string; size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Circle cx={11} cy={11} r={7} stroke={color} strokeWidth={2} />

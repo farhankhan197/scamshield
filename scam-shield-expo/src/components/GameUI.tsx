@@ -8,6 +8,7 @@ import {
   Text,
   View,
   type StyleProp,
+  type TextStyle,
   type ViewStyle,
 } from 'react-native';
 
@@ -15,28 +16,79 @@ import { ShieldLogoIcon, StarIcon } from '@/components/Icons';
 import {
   COLORS,
   MOTION,
+  MONO_FONT,
   RADII,
   SHADOWS,
   SPACING,
   TOKENS,
+  TRACKING,
   getBodyFont,
   type LanguageCode,
 } from '@/theme/tokens';
 
 /**
- * Calm warm-paper canvas ground (#F7F3EB).
+ * Warm evidence sheet under a 22px dot grid (web); solid paper on native.
  */
 export function GameBackdrop() {
-  return <View pointerEvents="none" style={styles.backdrop} />;
+  return (
+    <View
+      pointerEvents="none"
+      style={[
+        styles.backdrop,
+        Platform.OS === 'web' &&
+          ({
+            backgroundImage: `radial-gradient(${TOKENS.bgDot} 1px, transparent 1px)`,
+            backgroundSize: '22px 22px',
+          } as unknown as ViewStyle),
+      ]}
+    />
+  );
+}
+
+/**
+ * Wide-tracked uppercase micro-label — the reference sites' signature eyebrow.
+ */
+export function MiniLabel({
+  children,
+  color = TOKENS.muted,
+  mono = false,
+  lang,
+  style,
+  numberOfLines,
+}: {
+  children: React.ReactNode;
+  color?: string;
+  mono?: boolean;
+  lang?: LanguageCode;
+  style?: StyleProp<TextStyle>;
+  numberOfLines?: number;
+}) {
+  const nonLatin = lang === 'hi' || lang === 'ta';
+  return (
+    <Text
+      numberOfLines={numberOfLines}
+      style={[
+        styles.miniLabel,
+        {
+          color,
+          fontFamily: mono ? MONO_FONT : getBodyFont(lang ?? 'en', '600'),
+        },
+        nonLatin && { letterSpacing: 0, textTransform: 'none' },
+        style,
+      ]}
+    >
+      {children}
+    </Text>
+  );
 }
 
 export type ArcadeVariant = 'primary' | 'cyan' | 'emerald' | 'purple' | 'secondary' | 'danger';
 
 /**
- * Role-based action button:
- * - Primary (marigold pill): crisp dark outline + 3px offset press lip ("pressable" feels physical)
- * - Secondary (white rounded rect): clean 1px border, subtle paper hover, zero competing color
- * - Danger (crimson): destructive session reset only
+ * Ranked actions, not colored meanings:
+ * - Primary: terracotta stamp with an ink rule and a solid 3px offset edge.
+ * - Secondary: flat paper with a 1px ink rule, no shadow — visibly below primary.
+ * - Danger: destructive session reset only.
  */
 export function ArcadeButton({
   label,
@@ -59,34 +111,13 @@ export function ArcadeButton({
   style?: StyleProp<ViewStyle>;
   compact?: boolean;
 }) {
-  const isPrimary = variant === 'primary' || variant === 'emerald' || variant === 'cyan';
+  const isPrimary = variant === 'primary' || variant === 'emerald' || variant === 'cyan' || variant === 'purple';
   const isDanger = variant === 'danger';
 
-  const bgRest = isDanger
-    ? TOKENS.danger
-    : isPrimary
-    ? TOKENS.accent
-    : TOKENS.surface;
-  const bgHover = isDanger
-    ? '#B21E1E'
-    : isPrimary
-    ? TOKENS.accentHover
-    : TOKENS.surfaceSubtle;
-  const bgPressed = isDanger
-    ? '#981818'
-    : isPrimary
-    ? TOKENS.accentPressed
-    : TOKENS.surfaceHover;
-  const borderRest = isDanger
-    ? TOKENS.ink
-    : isPrimary
-    ? TOKENS.ink
-    : TOKENS.ruleStrong;
-  const lipColor = isDanger
-    ? '#7F1212'
-    : isPrimary
-    ? TOKENS.accentLip
-    : TOKENS.ruleStrong;
+  const bgRest = isDanger ? TOKENS.danger : isPrimary ? TOKENS.accent : TOKENS.surface;
+  const bgHover = isDanger ? '#9C1F19' : isPrimary ? TOKENS.accentHover : TOKENS.surfaceSubtle;
+  const bgPressed = isDanger ? '#821712' : isPrimary ? TOKENS.accentPressed : TOKENS.surfaceHover;
+  const borderColor = isDanger ? TOKENS.ink : TOKENS.ink;
   const textColor = isDanger ? TOKENS.white : TOKENS.ink;
 
   return (
@@ -111,38 +142,37 @@ export function ArcadeButton({
           ? bgHover
           : bgRest;
 
-        const borderColor = disabled ? TOKENS.disabledBorder : borderRest;
+        const raise = !disabled && !pressed && !reducedMotion;
+        const offset = isPrimary || isDanger ? 3 : 0;
 
-        const useLip = isPrimary && !disabled;
-        const webShadow = useLip
-          ? pressed
-            ? `0 1px 0 ${lipColor}`
-            : `0 3px 0 ${lipColor}`
-          : 'none';
+        const webShadow =
+          disabled || !offset
+            ? 'none'
+            : pressed
+            ? `0 0 0 ${TOKENS.ink}`
+            : hovered && raise
+            ? `${offset + 1}px ${offset + 1}px 0 ${TOKENS.ink}`
+            : `${offset}px ${offset}px 0 ${TOKENS.ink}`;
 
         return [
           styles.btnBase,
-          isPrimary ? styles.btnPill : styles.btnRect,
           compact && styles.btnCompact,
           {
             backgroundColor,
-            borderColor,
-            borderWidth: isPrimary ? 2 : 1,
-            borderBottomWidth:
-              Platform.OS === 'web'
-                ? isPrimary
-                  ? 2
-                  : 1
-                : useLip
-                ? pressed
-                  ? 2
-                  : 4
-                : 1,
-            borderBottomColor: useLip ? lipColor : borderColor,
+            borderColor: disabled ? TOKENS.disabledBorder : borderColor,
+            borderWidth: 1,
             transform:
-              useLip && pressed && !reducedMotion ? [{ translateY: 2 }] : undefined,
+              offset && pressed && !reducedMotion
+                ? [{ translateX: 2 }, { translateY: 2 }]
+                : hovered && raise && Platform.OS === 'web'
+                ? [{ translateX: -1 }, { translateY: -1 }]
+                : undefined,
           },
-          Platform.OS === 'web' && ({ boxShadow: webShadow } as ViewStyle),
+          Platform.OS === 'web'
+            ? ({ boxShadow: webShadow } as ViewStyle)
+            : offset && !disabled
+            ? (SHADOWS.sm as object)
+            : undefined,
           Platform.OS === 'web' && focused && !disabled && styles.btnFocusWeb,
           style,
         ];
@@ -153,7 +183,7 @@ export function ArcadeButton({
           styles.btnText,
           compact && styles.btnTextCompact,
           {
-            fontFamily: getBodyFont(lang, isPrimary ? '700' : '600'),
+            fontFamily: getBodyFont(lang, '600'),
             color: disabled ? TOKENS.disabledInk : textColor,
           },
         ]}
@@ -165,7 +195,7 @@ export function ArcadeButton({
 }
 
 /**
- * Clean static container card: soft tinted shadow + 1px hairline border, NO thick outline or top stripe.
+ * Paper panel: 1px ink rule + solid offset edge. No blurred elevation.
  */
 export function GameCard({
   children,
@@ -183,24 +213,18 @@ export function GameCard({
   style?: StyleProp<ViewStyle>;
 }) {
   return (
-    <View
-      style={[
-        styles.gameCard,
-        { backgroundColor: bgColor },
-        style,
-      ]}
-    >
+    <View style={[styles.gameCard, { backgroundColor: bgColor }, style]}>
       {children}
     </View>
   );
 }
 
 /**
- * Quiet progress meter (rendered only once learner has recorded progress).
+ * Quiet progress meter: ink-ruled track, accent fill.
  */
 export function AnimatedXPBar({
   progress,
-  color = TOKENS.accent,
+  color = TOKENS.ink,
   height = 6,
   reducedMotion = false,
 }: {
@@ -238,7 +262,7 @@ export function AnimatedXPBar({
 }
 
 /**
- * Static civic crest (only used where appropriate — never duplicated on Home).
+ * Editorial crest used on the summary sheet.
  */
 export function PulseShieldEmblem({
   size = 44,
@@ -277,18 +301,19 @@ const styles = StyleSheet.create({
     bottom: 0,
     backgroundColor: TOKENS.bg,
   },
+  miniLabel: {
+    fontSize: 11,
+    lineHeight: 15,
+    letterSpacing: TRACKING.micro,
+    textTransform: 'uppercase',
+  },
   btnBase: {
-    minHeight: 44,
+    minHeight: 46,
     paddingHorizontal: SPACING.xl,
     paddingVertical: SPACING.sm,
+    borderRadius: RADII.sm,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  btnPill: {
-    borderRadius: RADII.pill,
-  },
-  btnRect: {
-    borderRadius: RADII.sm,
   },
   btnCompact: {
     minHeight: 38,
@@ -297,29 +322,36 @@ const styles = StyleSheet.create({
   },
   btnFocusWeb: Platform.select({
     web: {
+      outlineStyle: 'solid',
+      outlineWidth: 2,
+      outlineColor: TOKENS.ink,
+      outlineOffset: 2,
       boxShadow: `0 0 0 4px ${TOKENS.focusHalo}`,
     },
     default: {},
   }) as ViewStyle,
   btnText: {
-    fontSize: 15.5,
-    lineHeight: 21,
+    fontSize: 14.5,
+    lineHeight: 19,
+    letterSpacing: 0.1,
     textAlign: 'center',
   },
   btnTextCompact: {
-    fontSize: 14,
-    lineHeight: 19,
+    fontSize: 13.5,
+    lineHeight: 18,
   },
   gameCard: {
     borderRadius: RADII.md,
     borderWidth: 1,
-    borderColor: TOKENS.rule,
+    borderColor: TOKENS.ink,
     overflow: 'hidden',
     ...(SHADOWS.card as object),
   },
   xpTrack: {
     width: '100%',
-    backgroundColor: TOKENS.surfaceSubtle,
+    backgroundColor: TOKENS.surface,
+    borderWidth: 1,
+    borderColor: TOKENS.ink,
     borderRadius: RADII.pill,
     overflow: 'hidden',
   },
@@ -329,10 +361,11 @@ const styles = StyleSheet.create({
   },
   crestCore: {
     borderRadius: RADII.sm,
-    backgroundColor: TOKENS.surfaceSubtle,
+    backgroundColor: TOKENS.accentTint,
     borderWidth: 1,
-    borderColor: TOKENS.rule,
+    borderColor: TOKENS.ink,
     justifyContent: 'center',
     alignItems: 'center',
+    transform: [{ rotate: '-2deg' }],
   },
 });

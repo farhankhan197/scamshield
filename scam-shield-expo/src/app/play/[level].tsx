@@ -20,12 +20,16 @@ import {
   type LevelNumber,
   type ScenarioChoice,
   type ScenarioOutcome,
+  type TrackId,
 } from '@/data/scenarios.schema';
+import { TRACK_IDS } from '@/data/tracks';
 import { useGame } from '@/engine/gameStore';
 import { LEVEL_NUMBERS, shuffleArray } from '@/engine/scoring';
 import { SoundFX } from '@/engine/sound';
 import {
+  MONO_FONT,
   RADII,
+  SHADOWS,
   SPACING,
   TOKENS,
   getBodyFont,
@@ -34,7 +38,10 @@ import {
 } from '@/theme/tokens';
 
 export function generateStaticParams(): { level: string }[] {
-  return LEVEL_NUMBERS.map((lvl) => ({ level: String(lvl) }));
+  return [
+    ...LEVEL_NUMBERS.map((lvl) => ({ level: String(lvl) })),
+    ...TRACK_IDS.map((id) => ({ level: id })),
+  ];
 }
 
 const CHOICE_KEYS = ['A', 'B', 'C', 'D'];
@@ -55,7 +62,10 @@ function makeSeededRng(seedText: string): () => number {
 
 export default function ScenarioStageScreen() {
   const router = useRouter();
-  const { level: rawLevel } = useLocalSearchParams<{ level?: string }>();
+  const { level: rawLevel, scenario: rawScenario } = useLocalSearchParams<{
+    level?: string;
+    scenario?: string;
+  }>();
   const {
     lang,
     t,
@@ -63,6 +73,7 @@ export default function ScenarioStageScreen() {
     projectorMode,
     reducedMotion,
     scenarios,
+    activeTrackId,
     levelQueue,
     queueIndex,
     activeQueueItem,
@@ -72,9 +83,11 @@ export default function ScenarioStageScreen() {
     isPaused,
     openModal,
     prepareLevelQueue,
+    prepareTrackQueue,
     markFlagInspected,
     advanceToStep,
     recordOutcome,
+    skipActiveScenario,
   } = useGame();
 
   const width = useSafeWidth();
@@ -103,11 +116,15 @@ export default function ScenarioStageScreen() {
 
   useEffect(() => {
     if (scenarios.length === 0 || activeScenario) return;
+    if (rawLevel && TRACK_IDS.includes(rawLevel as TrackId)) {
+      prepareTrackQueue(rawLevel as TrackId, rawScenario);
+      return;
+    }
     const parsed = Number(rawLevel) as LevelNumber;
     if (LEVEL_NUMBERS.includes(parsed)) {
       prepareLevelQueue(parsed);
     }
-  }, [activeScenario, prepareLevelQueue, rawLevel, scenarios.length]);
+  }, [activeScenario, prepareLevelQueue, prepareTrackQueue, rawLevel, rawScenario, scenarios.length]);
 
   const activeStep = useMemo(() => {
     if (!activeScenario) return null;
@@ -119,6 +136,9 @@ export default function ScenarioStageScreen() {
     return activeScenario.steps[currentStepId] ? currentStepId : activeScenario.startStep;
   }, [activeScenario, currentStepId]);
 
+  const isSensitive = activeScenario?.intensity === 'sensitive';
+  const effectiveTimedSeconds = isSensitive ? 0 : activeScenario?.timedSeconds ?? 0;
+
   useEffect(() => {
     if (!activeScenario || !scenarioKey) return;
     if (lastScenarioKeyRef.current === scenarioKey) return;
@@ -129,14 +149,14 @@ export default function ScenarioStageScreen() {
     setActiveClue(null);
     setTimerState({
       key: scenarioKey,
-      left: activeScenario.timedSeconds ?? 0,
+      left: effectiveTimedSeconds,
     });
-  }, [activeScenario, scenarioKey]);
+  }, [activeScenario, effectiveTimedSeconds, scenarioKey]);
 
   const timerLeft =
     timerState.key === scenarioKey
       ? timerState.left
-      : activeScenario?.timedSeconds ?? 0;
+      : effectiveTimedSeconds;
 
   useEffect(() => {
     if (!activeScenario || !activeStep || !scenarioKey) return;
@@ -183,7 +203,7 @@ export default function ScenarioStageScreen() {
     const id = setInterval(() => {
       setTimerState((prev) => {
         const current =
-          prev.key === scenarioKey ? prev.left : activeScenario.timedSeconds ?? 0;
+          prev.key === scenarioKey ? prev.left : effectiveTimedSeconds;
         if (current <= 1) {
           clearInterval(id);
           return { key: scenarioKey, left: 0 };
@@ -197,10 +217,10 @@ export default function ScenarioStageScreen() {
     }, 1000);
 
     return () => clearInterval(id);
-  }, [activeScenario?.timedSeconds, isPaused, scenarioKey, timerLeft]);
+  }, [activeScenario?.timedSeconds, effectiveTimedSeconds, isPaused, scenarioKey, timerLeft]);
 
   useEffect(() => {
-    if (!activeScenario?.timedSeconds || completedRef.current || !scenarioKey) return;
+    if (!activeScenario || !effectiveTimedSeconds || completedRef.current || !scenarioKey) return;
     if (timerState.key === scenarioKey && timerState.left === 0) {
       finishWithOutcome({
         score: 1,
@@ -209,7 +229,7 @@ export default function ScenarioStageScreen() {
         summary: t.timeoutSummary,
       });
     }
-  }, [activeScenario, effectiveStepId, finishWithOutcome, scenarioKey, t.timeoutSummary, timerState.key, timerState.left]);
+  }, [activeScenario, effectiveStepId, effectiveTimedSeconds, finishWithOutcome, scenarioKey, t.timeoutSummary, timerState.key, timerState.left]);
 
   const handleChoose = React.useCallback(
     (choice: ScenarioChoice) => {
@@ -275,29 +295,38 @@ export default function ScenarioStageScreen() {
             <Text
               style={[
                 styles.progressTitle,
-                { fontFamily: getBodyFont(lang, '700') },
+                { fontFamily: getBodyFont(lang, '600') },
               ]}
             >
-              {interpolate(t.scenarioProgress, {
-                level: activeScenario.level,
-                num: queueIndex + 1,
-                total: levelQueue.length,
-              })}
+              {activeTrackId
+                ? interpolate(t.trackProgress, {
+                    track: t.tracks[activeTrackId].title,
+                    num: queueIndex + 1,
+                    total: levelQueue.length,
+                  })
+                : interpolate(t.scenarioProgress, {
+                    level: activeScenario.level ?? 1,
+                    num: queueIndex + 1,
+                    total: levelQueue.length,
+                  })}
             </Text>
             {activeQueueItem.isRetry ? (
               <View style={styles.retryBadge}>
-                <Text style={[styles.retryBadgeText, { fontFamily: getBodyFont(lang, '600') }]}>
+                <Text
+                  style={[
+                    styles.retryBadgeText,
+                    { fontFamily: getBodyFont(lang, '600') },
+                  ]}
+                  numberOfLines={1}
+                >
                   {t.retryBadge}
                 </Text>
               </View>
             ) : null}
-            <Text style={[styles.moduleText, { fontFamily: getBodyFont(lang, '400') }]}>
-              {interpolate(t.moduleLabel, { mod: activeScenario.courseModule })}
-            </Text>
           </View>
 
           <View style={styles.actionsRow}>
-            {activeScenario.timedSeconds ? (
+            {effectiveTimedSeconds > 0 ? (
               <View
                 style={[styles.timerPill, timerLeft <= 10 && styles.timerPillUrgent]}
               >
@@ -309,12 +338,28 @@ export default function ScenarioStageScreen() {
                   style={[
                     styles.timerText,
                     timerLeft <= 10 && styles.timerTextUrgent,
-                    { fontFamily: getBodyFont(lang, '800') },
+                    { fontFamily: MONO_FONT },
                   ]}
                 >
                   {interpolate(t.timeRemaining, { sec: timerLeft })}
                 </Text>
               </View>
+            ) : null}
+            {isSensitive ? (
+              <ArcadeButton
+                label={t.skipScenarioBtn}
+                variant="secondary"
+                compact
+                lang={lang}
+                reducedMotion={reducedMotion}
+                onPress={() => {
+                  SoundFX.play('click');
+                  const next = skipActiveScenario();
+                  if (next === 'level_summary') {
+                    router.replace('/level-summary');
+                  }
+                }}
+              />
             ) : null}
             <ArcadeButton
               label={t.pauseExitBtn}
@@ -329,6 +374,23 @@ export default function ScenarioStageScreen() {
             />
           </View>
         </View>
+
+        {isSensitive ? (
+          <View
+            style={{
+              backgroundColor: TOKENS.warnBg,
+              borderRadius: RADII.sm,
+              paddingHorizontal: 12,
+              paddingVertical: 8,
+              borderWidth: 1,
+              borderColor: TOKENS.warn,
+            }}
+          >
+            <Text style={[{ fontSize: 13, color: TOKENS.ink }, { fontFamily: getBodyFont(lang, '600') }]}>
+              {t.sensitiveBannerText}
+            </Text>
+          </View>
+        ) : null}
 
         <AnimatedXPBar
           progress={progressRatio}
@@ -398,7 +460,14 @@ export default function ScenarioStageScreen() {
               <Text
                 style={[
                   styles.promptHeading,
-                  { fontFamily: getDisplayFont(lang, '700'), fontSize: 18.5 * scale },
+                  {
+                    fontFamily: getDisplayFont(lang, '700'),
+                    fontSize: 21 * scale,
+                    letterSpacing: -0.3,
+                    ...(Platform.OS === 'web' && lang === 'en'
+                      ? { textTransform: 'lowercase' as const }
+                      : {}),
+                  },
                 ]}
               >
                 {renderScnText(
@@ -411,7 +480,7 @@ export default function ScenarioStageScreen() {
 
               {hintExpanded ? (
                 <View style={styles.inspectTipBar}>
-                  <MagnifierIcon color={TOKENS.heroBg} size={15} />
+                  <MagnifierIcon color={TOKENS.accentText} size={15} />
                   <Text style={[styles.inspectTipText, { fontFamily: getBodyFont(lang, '600') }]}>
                     {t.inspectHint}
                   </Text>
@@ -429,15 +498,24 @@ export default function ScenarioStageScreen() {
                 style={(state) => {
                   const hovered =
                     'hovered' in state ? Boolean((state as { hovered?: boolean }).hovered) : false;
+                  const lifted = Platform.OS === 'web' && hovered;
                   return [
                     styles.choiceBtn,
                     hovered && styles.choiceBtnHover,
                     state.pressed && styles.choiceBtnPressed,
+                    !state.pressed &&
+                      (Platform.OS === 'web'
+                        ? ({
+                            boxShadow: lifted
+                              ? '4px 4px 0 #121110'
+                              : '2px 2px 0 #121110',
+                          } as object)
+                        : (SHADOWS.sm as object)),
                   ];
                 }}
               >
                 <View style={styles.choiceKeyBadge}>
-                  <Text style={[styles.choiceKeyText, { fontFamily: getBodyFont(lang, '800') }]}>
+                  <Text style={[styles.choiceKeyText, { fontFamily: MONO_FONT }]}>
                     {CHOICE_KEYS[idx]}
                   </Text>
                 </View>
@@ -467,9 +545,9 @@ const styles = StyleSheet.create({
     width: '100%',
     alignSelf: 'center',
     paddingHorizontal: SPACING.lg,
-    paddingTop: SPACING.md,
-    paddingBottom: 28,
-    gap: 16,
+    paddingTop: SPACING.xl,
+    paddingBottom: 36,
+    gap: 18,
   },
   emptyWrap: {
     flex: 1,
@@ -478,7 +556,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   topBarWrap: {
-    gap: 10,
+    gap: 12,
   },
   topBar: {
     flexDirection: 'row',
@@ -494,23 +572,26 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   progressTitle: {
-    fontSize: 14,
+    fontSize: 13.5,
     color: TOKENS.ink,
   },
   retryBadge: {
     backgroundColor: TOKENS.accentTint,
-    borderColor: TOKENS.ruleStrong,
+    borderColor: TOKENS.ink,
     borderWidth: 1,
-    borderRadius: RADII.sm,
-    paddingHorizontal: 9,
-    paddingVertical: 3,
+    borderRadius: 4,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    transform: [{ rotate: '-1.5deg' }],
   },
   retryBadgeText: {
     color: TOKENS.ink,
-    fontSize: 12.5,
+    fontSize: 9.5,
+    letterSpacing: 0.5,
+    textTransform: 'uppercase',
   },
   moduleText: {
-    fontSize: 13,
+    fontSize: 12.5,
     color: TOKENS.muted,
   },
   actionsRow: {
@@ -522,26 +603,27 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: TOKENS.warnBg,
-    borderColor: TOKENS.warnBorder,
+    backgroundColor: TOKENS.surface,
+    borderColor: TOKENS.ink,
     borderWidth: 1,
     borderRadius: RADII.sm,
-    paddingHorizontal: 11,
+    paddingHorizontal: 10,
     paddingVertical: 5,
   },
   timerPillUrgent: {
     backgroundColor: TOKENS.danger,
-    borderColor: TOKENS.danger,
+    borderColor: TOKENS.ink,
   },
   timerText: {
-    fontSize: 13.5,
-    color: TOKENS.warn,
+    fontSize: 12,
+    color: TOKENS.ink,
+    letterSpacing: 0.3,
   },
   timerTextUrgent: {
     color: TOKENS.white,
   },
   playGrid: {
-    gap: 20,
+    gap: 24,
     alignItems: 'flex-start',
   },
   deviceCol: {
@@ -555,11 +637,11 @@ const styles = StyleSheet.create({
   decisionCol: {
     flex: 1,
     width: '100%',
-    gap: 14,
+    gap: 16,
   },
   promptInner: {
-    padding: 18,
-    gap: 12,
+    padding: 20,
+    gap: 13,
   },
   promptTopBar: {
     flexDirection: 'row',
@@ -571,14 +653,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     backgroundColor: TOKENS.surfaceSubtle,
+    borderWidth: 1,
+    borderColor: TOKENS.ink,
     borderRadius: RADII.sm,
     paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingVertical: 7,
   },
   tipChipLabel: {
     flex: 1,
     color: TOKENS.muted,
-    fontSize: 13,
+    fontSize: 12.5,
   },
   tipChevron: {
     fontSize: 15,
@@ -586,7 +670,7 @@ const styles = StyleSheet.create({
   },
   promptHeading: {
     color: TOKENS.ink,
-    lineHeight: 26,
+    lineHeight: 29,
   },
   inspectTipBar: {
     flexDirection: 'row',
@@ -594,16 +678,16 @@ const styles = StyleSheet.create({
     gap: 8,
     backgroundColor: TOKENS.accentTint,
     borderWidth: 1,
-    borderColor: TOKENS.rule,
+    borderColor: TOKENS.ink,
     borderRadius: RADII.sm,
     paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingVertical: 9,
   },
   inspectTipText: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 12.5,
     color: TOKENS.ink,
-    lineHeight: 19,
+    lineHeight: 18,
   },
   choiceList: {
     gap: 10,
@@ -613,14 +697,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     backgroundColor: TOKENS.surface,
-    borderWidth: 1.5,
-    borderBottomWidth: 3.5,
-    borderColor: TOKENS.ruleStrong,
-    borderBottomColor: TOKENS.ruleStrong,
+    borderWidth: 1,
+    borderColor: TOKENS.ink,
     borderRadius: RADII.md,
     paddingHorizontal: 15,
-    paddingVertical: 14,
-    minHeight: 58,
+    paddingVertical: 15,
+    minHeight: 60,
   },
   choiceBtnHover: {
     borderColor: TOKENS.ink,
@@ -629,8 +711,7 @@ const styles = StyleSheet.create({
   choiceBtnPressed: {
     backgroundColor: TOKENS.accentTint,
     borderColor: TOKENS.ink,
-    borderBottomWidth: 1.5,
-    transform: [{ translateY: 2 }],
+    transform: [{ translateX: 2 }, { translateY: 2 }],
   },
   choiceKeyBadge: {
     width: 30,
@@ -638,12 +719,12 @@ const styles = StyleSheet.create({
     borderRadius: RADII.sm,
     backgroundColor: TOKENS.surfaceSubtle,
     borderWidth: 1,
-    borderColor: TOKENS.ruleStrong,
+    borderColor: TOKENS.ink,
     alignItems: 'center',
     justifyContent: 'center',
   },
   choiceKeyText: {
-    fontSize: 13.5,
+    fontSize: 12.5,
     color: TOKENS.ink,
   },
   choiceLabel: {

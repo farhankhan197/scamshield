@@ -7,51 +7,63 @@ export type { LanguageCode };
 
 /**
  * Typed React Native projection of src/theme/tokens.css.
- * Palette: Deep Ink-Blue (#16233B) hero + Warm Paper (#F7F3EB) canvas + Saffron-Marigold (#F29F05) CTA.
+ *
+ * Aesthetic: "Casebook" — a warm near-white evidence sheet under a 22px dot grid,
+ * near-black ink rules, one burned-terracotta stamp accent, and paper panels that
+ * sit on hard offset shadows. Editorial lowercase Space Grotesk headings with
+ * wide-tracked uppercase micro-labels. No navy bands, no soft elevation, no gradients.
  */
 export const TOKENS = {
-  heroBg: '#16233B',
+  /* Dark stage reserved for the simulated device chrome, never for page heroes. */
+  heroBg: '#121110',
   heroInk: '#FAF8F4',
-  heroMuted: '#CBD5E1',
+  heroMuted: '#C9C3B8',
 
-  bg: '#F7F3EB',
+  /* Ground & surfaces */
+  bg: '#FAF8F4',
+  bgDot: 'rgba(18, 17, 16, 0.10)',
   surface: '#FFFFFF',
-  surfaceSubtle: '#EFEAE0',
-  surfaceHover: '#E6DFD2',
+  surfaceSubtle: '#F1EEE7',
+  surfaceHover: '#E9E4DA',
 
-  ink: '#18202C',
-  muted: '#525A66',
-  rule: '#DCD4C6',
-  ruleStrong: '#B8AFA0',
+  /* Ink & rules */
+  ink: '#121110',
+  muted: '#57534C',
+  rule: '#DCD7CD',
+  ruleStrong: '#121110',
 
-  accent: '#F29F05',
-  accentHover: '#DF9004',
-  accentPressed: '#C67F02',
-  accentLip: '#9E6302',
-  accentTint: '#FDF3DB',
-  accentFg: '#18202C',
+  /* One accent: burned terracotta (stamp / CTA / selection only) */
+  accent: '#D2602F',
+  accentHover: '#BE5326',
+  accentPressed: '#A9471F',
+  accentLip: '#7E3113',
+  accentTint: '#FBEDE4',
+  accentFg: '#121110',
+  accentText: '#A8431C',
 
-  success: '#1E7E45',
-  successBg: '#EAF6EE',
-  successBorder: '#A8D5B8',
+  /* Signal pairs (outcomes only) */
+  success: '#1F7A4D',
+  successBg: '#EAF4ED',
+  successBorder: '#A9CDB7',
 
-  warn: '#8A5A00',
-  warnBg: '#FFF6DF',
-  warnBorder: '#DFC378',
+  warn: '#8A5300',
+  warnBg: '#FBF0D8',
+  warnBorder: '#DCC07A',
 
-  danger: '#C62828',
-  dangerBg: '#FDECEC',
-  dangerBorder: '#E8ACAC',
+  danger: '#B3261E',
+  dangerBg: '#FBEAE8',
+  dangerBorder: '#E3A9A4',
 
-  disabledBg: '#EAE4D8',
-  disabledBorder: '#D1C9BA',
-  disabledInk: '#646B75',
+  disabledBg: '#EDE9E1',
+  disabledBorder: '#D5D0C6',
+  disabledInk: '#6B665E',
 
-  focusRing: '#F29F05',
-  focusHalo: 'rgba(242, 159, 5, 0.45)',
+  focusRing: '#D2602F',
+  focusHalo: 'rgba(210, 96, 47, 0.38)',
   white: '#FFFFFF',
 } as const;
 
+/** Legacy aliases kept so simulation primitives and scenario screens keep rendering. */
 export const COLORS = {
   bgPage: TOKENS.bg,
   bgCard: TOKENS.surface,
@@ -74,13 +86,13 @@ export const COLORS = {
   accentSoft: TOKENS.accentTint,
   accentLip: TOKENS.accentLip,
 
-  cyan: TOKENS.heroBg,
+  cyan: TOKENS.ink,
   cyanBg: TOKENS.surfaceSubtle,
-  cyanLip: TOKENS.ruleStrong,
+  cyanLip: TOKENS.ink,
 
-  purple: TOKENS.heroBg,
+  purple: TOKENS.ink,
   purpleBg: TOKENS.surfaceSubtle,
-  purpleLip: TOKENS.ruleStrong,
+  purpleLip: TOKENS.ink,
 
   gold: TOKENS.accent,
   goldDark: TOKENS.accentLip,
@@ -142,27 +154,30 @@ export const SPACING = {
   xl: 20,
   xxl: 24,
   s32: 32,
+  s40: 40,
   s48: 48,
+  s64: 64,
+  s80: 80,
 } as const;
 
-/** Role-varied corner radii: small on chips/secondary buttons, soft on cards, pill on primary CTA */
+/** Tight radii stay tight: 6px controls, 10px paper panels, pill only for status chips. */
 export const RADII = {
   xs: 4,
-  sm: 8,
-  md: 12,
-  lg: 12,
+  sm: 6,
+  md: 10,
+  lg: 10,
   pill: 999,
 } as const;
 
-/** Single depth language: soft tinted shadows for static containers */
+/** Soft surface shadows for static cards and modals; hard offset edge reserved for buttons (`sm`). */
 export const SHADOWS = {
   card: Platform.select({
     web: {
-      boxShadow: '0 4px 16px rgba(22, 35, 59, 0.07)',
+      boxShadow: '0 2px 10px rgba(18, 17, 16, 0.08)',
     },
     default: {
-      shadowColor: '#16233B',
-      shadowOffset: { width: 0, height: 3 },
+      shadowColor: '#121110',
+      shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.08,
       shadowRadius: 8,
       elevation: 2,
@@ -170,55 +185,80 @@ export const SHADOWS = {
   }),
   sm: Platform.select({
     web: {
-      boxShadow: '0 2px 8px rgba(22, 35, 59, 0.06)',
+      boxShadow: '2px 2px 0 #121110',
     },
     default: {
-      shadowColor: '#16233B',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.07,
-      shadowRadius: 4,
-      elevation: 1,
+      shadowColor: '#121110',
+      shadowOffset: { width: 2, height: 2 },
+      shadowOpacity: 1,
+      shadowRadius: 0,
+      elevation: 2,
     },
   }),
   md: Platform.select({
     web: {
-      boxShadow: '0 10px 28px rgba(22, 35, 59, 0.16)',
+      boxShadow: '0 4px 16px rgba(18, 17, 16, 0.10)',
     },
     default: {
-      shadowColor: '#16233B',
-      shadowOffset: { width: 0, height: 6 },
-      shadowOpacity: 0.14,
+      shadowColor: '#121110',
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.1,
       shadowRadius: 12,
-      elevation: 5,
+      elevation: 3,
     },
   }),
   glowOrange: {},
 } as const;
 
 export const MOTION = {
-  instant: 100,
-  fast: 150,
-  normal: 220,
+  instant: 90,
+  fast: 140,
+  normal: 200,
+} as const;
+
+/** Letter spacing is expressed in px (React Native units), tuned for the reference look. */
+export const TRACKING = {
+  display: -1.1,
+  title: -0.4,
+  body: 0,
+  label: 1.5,
+  micro: 1.8,
+} as const;
+
+export const TYPE = {
+  micro: 11,
+  caption: 12.5,
+  body: 15,
+  bodyLg: 16.5,
+  title: 18,
+  h3: 22,
+  h2: 30,
+  h1: 44,
 } as const;
 
 export const FONT_WEIGHT_MAP = {
   '400': {
-    en: 'NotoSans_400Regular',
+    en: 'SpaceGrotesk_400Regular',
     hi: 'NotoSansDevanagari_400Regular',
     ta: 'NotoSansTamil_400Regular',
   },
+  '500': {
+    en: 'SpaceGrotesk_500Medium',
+    hi: 'NotoSansDevanagari_600SemiBold',
+    ta: 'NotoSansTamil_600SemiBold',
+  },
   '600': {
-    en: 'NotoSans_600SemiBold',
+    en: 'SpaceGrotesk_600SemiBold',
     hi: 'NotoSansDevanagari_600SemiBold',
     ta: 'NotoSansTamil_600SemiBold',
   },
   '700': {
-    en: 'NotoSans_700Bold',
+    en: 'SpaceGrotesk_700Bold',
     hi: 'NotoSansDevanagari_700Bold',
     ta: 'NotoSansTamil_700Bold',
   },
   '800': {
-    en: 'NotoSans_700Bold',
+    en: 'SpaceGrotesk_700Bold',
     hi: 'NotoSansDevanagari_700Bold',
     ta: 'NotoSansTamil_700Bold',
   },
@@ -226,14 +266,14 @@ export const FONT_WEIGHT_MAP = {
 
 export const DISPLAY_FONT_MAP = {
   '700': {
-    en: 'NotoSerif_700Bold',
-    hi: 'NotoSerifDevanagari_700Bold',
-    ta: 'NotoSerifTamil_700Bold',
+    en: 'SpaceGrotesk_700Bold',
+    hi: 'NotoSansDevanagari_700Bold',
+    ta: 'NotoSansTamil_700Bold',
   },
   '800': {
-    en: 'NotoSerif_700Bold',
-    hi: 'NotoSerifDevanagari_700Bold',
-    ta: 'NotoSerifTamil_700Bold',
+    en: 'SpaceGrotesk_700Bold',
+    hi: 'NotoSansDevanagari_700Bold',
+    ta: 'NotoSansTamil_700Bold',
   },
 } as const;
 
@@ -245,7 +285,7 @@ export function getBodyFont(
   if (Platform.OS === 'web') {
     if (lang === 'hi') return `${row.hi}, ${row.en}, "Noto Sans Devanagari", "Noto Sans", sans-serif`;
     if (lang === 'ta') return `${row.ta}, ${row.en}, "Noto Sans Tamil", "Noto Sans", sans-serif`;
-    return `${row.en}, ${row.hi}, ${row.ta}, "Noto Sans", sans-serif`;
+    return `${row.en}, ${row.hi}, ${row.ta}, "Space Grotesk", "Noto Sans", sans-serif`;
   }
   return row[lang];
 }
@@ -256,9 +296,9 @@ export function getDisplayFont(
 ): string {
   const row = DISPLAY_FONT_MAP[weight];
   if (Platform.OS === 'web') {
-    if (lang === 'hi') return `${row.hi}, ${row.en}, "Noto Serif Devanagari", "Noto Serif", serif`;
-    if (lang === 'ta') return `${row.ta}, ${row.en}, "Noto Serif Tamil", "Noto Serif", serif`;
-    return `${row.en}, ${row.hi}, ${row.ta}, "Noto Serif", serif`;
+    if (lang === 'hi') return `${row.hi}, ${row.en}, "Noto Sans Devanagari", "Space Grotesk", sans-serif`;
+    if (lang === 'ta') return `${row.ta}, ${row.en}, "Noto Sans Tamil", "Space Grotesk", sans-serif`;
+    return `${row.en}, ${row.hi}, ${row.ta}, "Space Grotesk", "Noto Sans", sans-serif`;
   }
   return row[lang];
 }
@@ -266,7 +306,7 @@ export function getDisplayFont(
 export const MONO_FONT = Platform.select({
   ios: 'Menlo',
   android: 'monospace',
-  default: 'ui-monospace, Menlo, monospace',
+  default: 'ui-monospace, "SFMono-Regular", Menlo, monospace',
 });
 
 const noopSubscribe = () => () => {};

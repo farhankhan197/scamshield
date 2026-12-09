@@ -14,12 +14,12 @@ export const STRINGS = {
     soundOn: 'Sound On',
     soundOff: 'Muted',
     facilitatorBtn: 'Trainer view',
-    footerPrivacy: 'Practice only — nothing you type here leaves this device.',
+    footerPrivacy: 'Practice only. Nothing you type here leaves this device.',
     footerHelpline: 'Real fraud helpline: 1930 · cybercrime.gov.in',
 
-    heroTitle: 'A "courier" just texted you a link. What now?',
-    heroLead: 'Practice with real scams going around India — fake parcel fees, KYC blocks, and UPI payment tricks — before a real one catches you off guard.',
-    heroBadge1: 'Works offline',
+    heroTitle: 'A “courier” just texted you a link. What now?',
+    heroLead: 'Practice with real scams going around India, including fake parcel fees, KYC blocks, and UPI payment tricks, before a real one catches you off guard.',
+    heroBadge1: 'No sign-up',
     heroBadge2: 'No blame',
     heroBadge3: 'Real Indian scams',
     heroCardTitle: 'How a round works',
@@ -74,7 +74,7 @@ export const STRINGS = {
     closeClueBtn: 'Close',
     timeRemaining: 'Time left: {{sec}}s',
     timeoutTitle: 'Time ran out under pressure!',
-    timeoutSummary: 'Scammers use countdowns to rush your judgement. Stepping back without giving away details kept you safe — verifying or reporting makes it even stronger.',
+    timeoutSummary: 'Scammers use countdowns to rush your judgement. Stepping back without giving away details kept you safe, and verifying or reporting makes it even stronger.',
 
     revealHeading: 'Replay & Reveal',
     redFlagCounter: 'Red Flag {{idx}} of {{total}}',
@@ -146,7 +146,76 @@ export const STRINGS = {
     scoreOutOfAria: 'Score {{score}} out of 2',
     onText: 'ON',
     offText: 'OFF',
-    closeFacAria: 'Close facilitator panel'
+    closeFacAria: 'Close facilitator panel',
+    tracksTitle: 'Choose where to start',
+    personaPrompt: 'What sounds most like you? (optional)',
+    recommendedBadge: 'Best match for you',
+    pilotTag: 'Real-life scenario',
+    scenariosPlural: '{{count}} situations',
+    scenarioSingular: '1 situation',
+    browseBasicsBtn: 'Browse all 9 basic sets',
+    hideBasicsBtn: 'Hide basic sets',
+    trackProgress: '{{track}} • Scenario {{num}} of {{total}}',
+    trackSummaryTitle: '{{track}} completed',
+    nextTrackBtn: 'Back to all tracks',
+    facTracksLabel: 'Jump to Any Track',
+    facSourcesTitle: 'Scenario Sources & Pre-Release Verification',
+    facSourceVerified: 'Source URL',
+    facSourcePending: 'Needs verification',
+    startHereTag: 'Start here',
+    skipScenarioBtn: 'Skip / Exit',
+    skippedLabel: 'Skipped',
+    skippedSummaryNote: ', {{count}} skipped',
+    allSkippedTrackNote: 'All scenarios in this track were skipped. You can try them anytime from the track list.',
+    playLiveBtn: 'Play live',
+    liveNoticeTitle: 'Live AI practice notice',
+    liveNoticeBody: 'Your messages in this mode are sent to an AI service to generate the scammer replies. Use only the made-up details on your practice card below. Nothing is saved on our server, and you can switch to the scripted version anytime.',
+    liveStartBtn: 'Start live chat',
+    liveUseScriptedBtn: 'Play scripted version instead',
+    liveFooterText: 'Live practice: replies are AI-generated. Use only practice card details, never real IDs or numbers.',
+    liveMaskedNote: 'Real-looking details were hidden before sending.',
+    liveUnavailableTitle: 'Live practice is not available right now',
+    liveUnavailableBody: 'You can play the scripted version of this scenario instead.',
+    liveDistressTitle: 'Practice paused for your safety',
+    liveDistressBody: 'If this is happening in real life, call 1930 or report at cybercrime.gov.in right away.',
+    liveDistressSupportTitle: 'Practice ended',
+    liveDistressSupportBody: 'Take a pause. If you are in immediate danger, call 112. You can also reach out to someone you trust nearby or call Tele-MANAS at 14416.',
+    livePracticeCardTitle: 'Your Practice Card (made-up details)',
+    liveTurnsLeft: 'Turns left: {{count}}',
+    liveSendPlaceholder: 'Type your reply...',
+    liveSendBtn: 'Send',
+    liveTranscriptTab: 'Chat transcript',
+    liveSafeChecklistTitle: 'Safe steps you took',
+    liveNextTacticsTitle: 'What they would have tried next',
+    facLiveToggle: 'Live AI Chat Mode (Session)',
+    sensitiveBannerText: 'Sensitive topic. Take your time or exit anytime. Real helpline: 1930 (cybercrime.gov.in)',
+    tracks: {
+      chats: {
+        title: 'Chats, games & dating',
+        desc: 'Friend DM QR requests, WhatsApp pairing codes, game ID UPI trades & specific cafe meetups.',
+        persona: 'Chats, games & dating',
+      },
+      careers: {
+        title: 'Jobs & careers',
+        desc: 'AI video screening links, take-home repo coding tests & overseas job offers.',
+        persona: 'Jobs & careers',
+      },
+      campus: {
+        title: 'Study & campus',
+        desc: 'Express 48-hour journal reviews, scholarship prompts & student account rental offers.',
+        persona: 'Study & campus',
+      },
+      bills: {
+        title: 'Bills & fines',
+        desc: 'Fake utility support remote-access apps and WhatsApp e-challan APK traps.',
+        persona: 'Bills & fines',
+      },
+      basics: {
+        title: 'Everyday basics',
+        desc: 'All 9 core levels: parcel SMS, KYC OTP, director WhatsApp, telecom IVR, QR & UPI.',
+        persona: 'Everyday basics',
+      },
+    }
   },
 
   hi: {
@@ -162,9 +231,9 @@ export const STRINGS = {
     footerPrivacy: 'अभ्यास के लिए: आपका कोई भी डेटा सेव नहीं होता।', /* [TRANSLATOR_CHECK] */
     footerHelpline: 'धोखाधड़ी हेल्पलाइन: 1930 · cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
 
-    heroTitle: 'किसी "कूरियर" ने अभी लिंक भेजा है। अब क्या करें?', /* [TRANSLATOR_CHECK] */
-    heroLead: 'नकली पार्सल शुल्क, KYC बंद होने की धमकी और UPI झाँसे — देश में चल रहे असली जैसे संदेशों को टैप करने से पहले परखें।', /* [TRANSLATOR_CHECK] */
-    heroBadge1: 'ऑफ़लाइन चलता है', /* [TRANSLATOR_CHECK] */
+    heroTitle: 'किसी “कूरियर” ने अभी लिंक भेजा है। अब क्या करें?', /* [TRANSLATOR_CHECK] */
+    heroLead: 'नकली पार्सल शुल्क, KYC बंद होने की धमकी और UPI झाँसे जैसे असली दिखने वाले संदेशों को टैप करने से पहले परखें।', /* [TRANSLATOR_CHECK] */
+    heroBadge1: 'बिना लॉग-इन', /* [TRANSLATOR_CHECK] */
     heroBadge2: 'कोई दोष नहीं', /* [TRANSLATOR_CHECK] */
     heroBadge3: 'असली भारतीय झाँसे', /* [TRANSLATOR_CHECK] */
     heroCardTitle: 'अभ्यास कैसे चलता है', /* [TRANSLATOR_CHECK] */
@@ -219,7 +288,7 @@ export const STRINGS = {
     closeClueBtn: 'बंद करें', /* [TRANSLATOR_CHECK] */
     timeRemaining: 'शेष समय: {{sec}}s', /* [TRANSLATOR_CHECK] */
     timeoutTitle: 'जल्दबाज़ी के दबाव में समय समाप्त!', /* [TRANSLATOR_CHECK] */
-    timeoutSummary: 'ठग जानबूझकर जल्दबाज़ी करवाते हैं। बिना जानकारी दिए रुक जाना सुरक्षित कदम था — पुष्टि या रिपोर्ट करना इसे और मज़बूत बनाता है।', /* [TRANSLATOR_CHECK] */
+    timeoutSummary: 'ठग जानबूझकर जल्दबाज़ी करवाते हैं। बिना जानकारी दिए रुक जाना सुरक्षित कदम था, और पुष्टि या रिपोर्ट करना इसे और मज़बूत बनाता है।', /* [TRANSLATOR_CHECK] */
 
     revealHeading: 'रीप्ले और खुलासा', /* [TRANSLATOR_CHECK] */
     redFlagCounter: 'खतरे का संकेत {{idx}} / {{total}}', /* [TRANSLATOR_CHECK] */
@@ -291,7 +360,76 @@ export const STRINGS = {
     scoreOutOfAria: 'स्कोर 2 में से {{score}}', /* [TRANSLATOR_CHECK] */
     onText: 'चालू', /* [TRANSLATOR_CHECK] */
     offText: 'बंद', /* [TRANSLATOR_CHECK] */
-    closeFacAria: 'प्रशिक्षक पैनल बंद करें' /* [TRANSLATOR_CHECK] */
+    closeFacAria: 'प्रशिक्षक पैनल बंद करें', /* [TRANSLATOR_CHECK] */
+    tracksTitle: 'शुरुआत कहाँ से करें चुनें', /* [TRANSLATOR_CHECK] */
+    personaPrompt: 'आप पर सबसे ज़्यादा क्या लागू होता है? (वैकल्पिक)', /* [TRANSLATOR_CHECK] */
+    recommendedBadge: 'आपके लिए उपयुक्त', /* [TRANSLATOR_CHECK] */
+    pilotTag: 'असली घटना आधारित', /* [TRANSLATOR_CHECK] */
+    scenariosPlural: '{{count}} स्थितियाँ', /* [TRANSLATOR_CHECK] */
+    scenarioSingular: '1 स्थिति', /* [TRANSLATOR_CHECK] */
+    browseBasicsBtn: 'सभी 9 बुनियादी सेट देखें', /* [TRANSLATOR_CHECK] */
+    hideBasicsBtn: 'सेट छिपाएँ', /* [TRANSLATOR_CHECK] */
+    trackProgress: '{{track}} • परिदृश्य {{num}} / {{total}}', /* [TRANSLATOR_CHECK] */
+    trackSummaryTitle: '{{track}} पूरा हुआ', /* [TRANSLATOR_CHECK] */
+    nextTrackBtn: 'सभी श्रेणियों पर लौटें', /* [TRANSLATOR_CHECK] */
+    facTracksLabel: 'किसी भी ट्रैक पर जाएँ', /* [TRANSLATOR_CHECK] */
+    facSourcesTitle: 'परिदृश्य स्रोत और सत्यापन स्थिति', /* [TRANSLATOR_CHECK] */
+    facSourceVerified: 'स्रोत URL', /* [TRANSLATOR_CHECK] */
+    facSourcePending: 'सत्यापन शेष', /* [TRANSLATOR_CHECK] */
+    startHereTag: 'यहाँ से शुरू करें', /* [TRANSLATOR_CHECK] */
+    skipScenarioBtn: 'छोड़ें / बाहर निकलें', /* [TRANSLATOR_CHECK] */
+    skippedLabel: 'छोड़ा गया', /* [TRANSLATOR_CHECK] */
+    skippedSummaryNote: ', {{count}} छोड़े गए', /* [TRANSLATOR_CHECK] */
+    allSkippedTrackNote: 'इस ट्रैक के सभी परिदृश्य छोड़े गए। आप इन्हें ट्रैक सूची से कभी भी आज़मा सकते हैं।', /* [TRANSLATOR_CHECK] */
+    playLiveBtn: 'लाइव खेलें', /* [TRANSLATOR_CHECK] */
+    liveNoticeTitle: 'लाइव AI अभ्यास सूचना', /* [TRANSLATOR_CHECK] */
+    liveNoticeBody: 'इस मोड में आपके संदेश AI सेवा को भेजे जाते हैं ताकि जवाब बन सकें। केवल नीचे दिए गए नकली अभ्यास कार्ड का ही उपयोग करें। हमारे सर्वर पर कुछ भी सेव नहीं होता, और आप कभी भी स्क्रिप्टेड संस्करण खेल सकते हैं।', /* [TRANSLATOR_CHECK] */
+    liveStartBtn: 'लाइव चैट शुरू करें', /* [TRANSLATOR_CHECK] */
+    liveUseScriptedBtn: 'स्क्रिप्टेड संस्करण खेलें', /* [TRANSLATOR_CHECK] */
+    liveFooterText: 'लाइव अभ्यास: जवाब AI से बनते हैं। केवल नकली कार्ड का विवरण उपयोग करें, असली नंबर या ID नहीं।', /* [TRANSLATOR_CHECK] */
+    liveMaskedNote: 'असली दिखने वाला विवरण भेजने से पहले छिपाया गया।', /* [TRANSLATOR_CHECK] */
+    liveUnavailableTitle: 'लाइव अभ्यास अभी उपलब्ध नहीं है', /* [TRANSLATOR_CHECK] */
+    liveUnavailableBody: 'आप इसके बजाय इस परिदृश्य का स्क्रिप्टेड संस्करण खेल सकते हैं।', /* [TRANSLATOR_CHECK] */
+    liveDistressTitle: 'आपकी सुरक्षा के लिए अभ्यास रोका गया', /* [TRANSLATOR_CHECK] */
+    liveDistressBody: 'यदि यह वास्तविक जीवन में हो रहा है, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+    liveDistressSupportTitle: 'अभ्यास समाप्त किया गया', /* [TRANSLATOR_CHECK] */
+    liveDistressSupportBody: 'थोड़ा रुकें। यदि आप किसी खतरे में हैं, तो तुरंत 112 पर कॉल करें। अपने पास किसी भरोसेमंद व्यक्ति से बात करें या Tele-MANAS 14416 पर संपर्क करें।', /* [TRANSLATOR_CHECK] */
+    livePracticeCardTitle: 'आपका अभ्यास कार्ड (नकली विवरण)', /* [TRANSLATOR_CHECK] */
+    liveTurnsLeft: 'शेष बारी: {{count}}', /* [TRANSLATOR_CHECK] */
+    liveSendPlaceholder: 'अपना जवाब लिखें...', /* [TRANSLATOR_CHECK] */
+    liveSendBtn: 'भेजें', /* [TRANSLATOR_CHECK] */
+    liveTranscriptTab: 'चैट रिकॉर्ड', /* [TRANSLATOR_CHECK] */
+    liveSafeChecklistTitle: 'आपके सुरक्षित कदम', /* [TRANSLATOR_CHECK] */
+    liveNextTacticsTitle: 'वे आगे क्या चाल चलते', /* [TRANSLATOR_CHECK] */
+    facLiveToggle: 'लाइव AI चैट मोड (सत्र)', /* [TRANSLATOR_CHECK] */
+    sensitiveBannerText: 'संवेदनशील विषय। आप कभी भी बाहर निकल सकते हैं। वास्तविक हेल्पलाइन: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
+    tracks: {
+      chats: {
+        title: 'चैट, गेम और डेटिंग', /* [TRANSLATOR_CHECK] */
+        desc: 'दोस्त के DM से QR अनुरोध, WhatsApp पेयरिंग कोड, गेम ID UPI सौदे और खास कैफे मुलाकातें।', /* [TRANSLATOR_CHECK] */
+        persona: 'चैट, गेम और डेटिंग', /* [TRANSLATOR_CHECK] */
+      },
+      careers: {
+        title: 'नौकरी और करियर', /* [TRANSLATOR_CHECK] */
+        desc: 'AI वीडियो स्क्रीनिंग लिंक, कोडिंग टेस्ट रिपो और विदेश नौकरी प्रस्ताव।', /* [TRANSLATOR_CHECK] */
+        persona: 'नौकरी और करियर', /* [TRANSLATOR_CHECK] */
+      },
+      campus: {
+        title: 'पढ़ाई और कैंपस', /* [TRANSLATOR_CHECK] */
+        desc: '48 घंटे में जर्नल समीक्षा, स्कॉलरशिप शुल्क और छात्र खाता किराया प्रस्ताव।', /* [TRANSLATOR_CHECK] */
+        persona: 'पढ़ाई और कैंपस', /* [TRANSLATOR_CHECK] */
+      },
+      bills: {
+        title: 'बिल और जुर्माना', /* [TRANSLATOR_CHECK] */
+        desc: 'नकली बिजली सहायता रिमोट-एक्सेस ऐप और WhatsApp ई-चालान APK जाल।', /* [TRANSLATOR_CHECK] */
+        persona: 'बिल और जुर्माना', /* [TRANSLATOR_CHECK] */
+      },
+      basics: {
+        title: 'बुनियादी सुरक्षा', /* [TRANSLATOR_CHECK] */
+        desc: 'सभी 9 मूल स्तर: कूरियर SMS, KYC OTP, नकली अधिकारी कॉल, SIM और UPI सुरक्षा।', /* [TRANSLATOR_CHECK] */
+        persona: 'बुनियादी सुरक्षा', /* [TRANSLATOR_CHECK] */
+      },
+    }
   },
 
   ta: {
@@ -307,9 +445,9 @@ export const STRINGS = {
     footerPrivacy: 'பயிற்சி மட்டுமே: நீங்கள் இங்கு தட்டச்சு செய்யும் எதுவும் சேமிக்கப்படாது.', /* [TRANSLATOR_CHECK] */
     footerHelpline: 'மோசடி உதவி எண்: 1930 · cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
 
-    heroTitle: 'ஒரு "கூரியர்" மெசேஜில் லிங்க் வந்துள்ளது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
-    heroLead: 'போலி பார்சல் கட்டணம், KYC மிரட்டல், UPI பொறி — இந்தியாவில் நடக்கும் மோசடிச் செய்திகளைத் தட்டும் முன் சரிபார்க்கப் பழகுங்கள்.', /* [TRANSLATOR_CHECK] */
-    heroBadge1: 'ஆஃப்லைனில் இயங்கும்', /* [TRANSLATOR_CHECK] */
+    heroTitle: 'ஒரு “கூரியர்” மெசேஜில் லிங்க் வந்துள்ளது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+    heroLead: 'போலி பார்சல் கட்டணம், KYC மிரட்டல், UPI பொறி போன்ற இந்தியாவில் நடக்கும் மோசடிச் செய்திகளைத் தட்டும் முன் சரிபார்க்கப் பழகுங்கள்.', /* [TRANSLATOR_CHECK] */
+    heroBadge1: 'பதிவு தேவையில்லை', /* [TRANSLATOR_CHECK] */
     heroBadge2: 'குற்றச்சாட்டு இல்லை', /* [TRANSLATOR_CHECK] */
     heroBadge3: 'உண்மை இந்திய மோசடிகள்', /* [TRANSLATOR_CHECK] */
     heroCardTitle: 'பயிற்சி எப்படி இயங்கும்', /* [TRANSLATOR_CHECK] */
@@ -364,7 +502,7 @@ export const STRINGS = {
     closeClueBtn: 'மூடு', /* [TRANSLATOR_CHECK] */
     timeRemaining: 'மீதமுள்ள நேரம்: {{sec}}வி', /* [TRANSLATOR_CHECK] */
     timeoutTitle: 'அவசர அழுத்தத்தில் நேரம் முடிந்தது!', /* [TRANSLATOR_CHECK] */
-    timeoutSummary: 'மோசடியாளர்கள் உங்களை அவசரப்படுத்த நேர அழுத்தம் கொடுப்பார்கள். எந்தத் தகவலும் கொடுக்காமல் நிறுத்தியது உங்களைப் பாதுகாத்தது — உறுதிப்படுத்துவதும் புகாரளிப்பதும் இன்னும் சிறந்தது.', /* [TRANSLATOR_CHECK] */
+    timeoutSummary: 'மோசடியாளர்கள் உங்களை அவசரப்படுத்த நேர அழுத்தம் கொடுப்பார்கள். எந்தத் தகவலும் கொடுக்காமல் நிறுத்தியது உங்களைப் பாதுகாத்தது; உறுதிப்படுத்துவதும் புகாரளிப்பதும் இன்னும் சிறந்தது.', /* [TRANSLATOR_CHECK] */
 
     revealHeading: 'மீள் பார்வை & விளக்கம்', /* [TRANSLATOR_CHECK] */
     redFlagCounter: 'ஆபத்து அறிகுறி {{idx}} / {{total}}', /* [TRANSLATOR_CHECK] */
@@ -436,7 +574,76 @@ export const STRINGS = {
     scoreOutOfAria: 'மதிப்பெண் 2-க்கு {{score}}', /* [TRANSLATOR_CHECK] */
     onText: 'இயக்கம்', /* [TRANSLATOR_CHECK] */
     offText: 'நிறுத்தம்', /* [TRANSLATOR_CHECK] */
-    closeFacAria: 'பயிற்சியாளர் பலகையை மூடு' /* [TRANSLATOR_CHECK] */
+    closeFacAria: 'பயிற்சியாளர் பலகையை மூடு', /* [TRANSLATOR_CHECK] */
+    tracksTitle: 'எங்கிருந்து தொடங்குவது என்பதைத் தேர்ந்தெடுக்கவும்', /* [TRANSLATOR_CHECK] */
+    personaPrompt: 'உங்களுக்கு எது மிகவும் பொருந்தும்? (விருப்பத்தேர்வு)', /* [TRANSLATOR_CHECK] */
+    recommendedBadge: 'உங்களுக்கான பரிந்துரை', /* [TRANSLATOR_CHECK] */
+    pilotTag: 'நிஜச் சூழல்', /* [TRANSLATOR_CHECK] */
+    scenariosPlural: '{{count}} சூழல்கள்', /* [TRANSLATOR_CHECK] */
+    scenarioSingular: '1 சூழல்', /* [TRANSLATOR_CHECK] */
+    browseBasicsBtn: 'அனைத்து 9 அடிப்படை நிலைகளையும் பார்', /* [TRANSLATOR_CHECK] */
+    hideBasicsBtn: 'நிலைகளை மறை', /* [TRANSLATOR_CHECK] */
+    trackProgress: '{{track}} • நிகழ்வு {{num}} / {{total}}', /* [TRANSLATOR_CHECK] */
+    trackSummaryTitle: '{{track}} முடிந்தது', /* [TRANSLATOR_CHECK] */
+    nextTrackBtn: 'அனைத்துப் பிரிவுகளுக்கும் திரும்பு', /* [TRANSLATOR_CHECK] */
+    facTracksLabel: 'எந்தப் பிரிவுக்கும் செல்லவும்', /* [TRANSLATOR_CHECK] */
+    facSourcesTitle: 'நிகழ்வு ஆதாரங்கள் & சரிபார்ப்பு', /* [TRANSLATOR_CHECK] */
+    facSourceVerified: 'ஆதார URL', /* [TRANSLATOR_CHECK] */
+    facSourcePending: 'சரிபார்ப்பு தேவை', /* [TRANSLATOR_CHECK] */
+    startHereTag: 'இங்கே தொடங்குக', /* [TRANSLATOR_CHECK] */
+    skipScenarioBtn: 'தவிர்க்க / வெளியேறு', /* [TRANSLATOR_CHECK] */
+    skippedLabel: 'தவிர்க்கப்பட்டது', /* [TRANSLATOR_CHECK] */
+    skippedSummaryNote: ', {{count}} தவிர்க்கப்பட்டது', /* [TRANSLATOR_CHECK] */
+    allSkippedTrackNote: 'இந்தப் பிரிவின் அனைத்து நிகழ்வுகளும் தவிர்க்கப்பட்டன. பட்டியலிலிருந்து எப்போது வேண்டுமானாலும் முயற்சிக்கலாம்.', /* [TRANSLATOR_CHECK] */
+    playLiveBtn: 'நேரலையில் விளையாடு', /* [TRANSLATOR_CHECK] */
+    liveNoticeTitle: 'நேரலை AI பயிற்சி அறிவிப்பு', /* [TRANSLATOR_CHECK] */
+    liveNoticeBody: 'இந்த முறையில் உங்கள் செய்திகள் பதில்களை உருவாக்க AI சேவைக்கு அனுப்பப்படும். கீழே உள்ள கற்பனைப் பயிற்சி அட்டை விவரங்களை மட்டுமே பயன்படுத்தவும். எங்கள் சேவையகத்தில் எதுவும் சேமிக்கப்படாது.', /* [TRANSLATOR_CHECK] */
+    liveStartBtn: 'நேரலை அரட்டை தொடங்கு', /* [TRANSLATOR_CHECK] */
+    liveUseScriptedBtn: 'ஸ்கிரிப்ட் பதிப்பை விளையாடு', /* [TRANSLATOR_CHECK] */
+    liveFooterText: 'நேரலை பயிற்சி: பதில்கள் AI மூலம் உருவாக்கப்படுகின்றன. உண்மையான எண்களைப் பகிர வேண்டாம்.', /* [TRANSLATOR_CHECK] */
+    liveMaskedNote: 'உண்மையானது போன்ற விவரங்கள் அனுப்பும் முன் மறைக்கப்பட்டன.', /* [TRANSLATOR_CHECK] */
+    liveUnavailableTitle: 'நேரலை பயிற்சி இப்போது கிடைக்கவில்லை', /* [TRANSLATOR_CHECK] */
+    liveUnavailableBody: 'இதற்குப் பதிலாக இந்த நிகழ்வின் ஸ்கிரிப்ட் பதிப்பை விளையாடலாம்.', /* [TRANSLATOR_CHECK] */
+    liveDistressTitle: 'உங்கள் பாதுகாப்பிற்காக பயிற்சி நிறுத்தப்பட்டது', /* [TRANSLATOR_CHECK] */
+    liveDistressBody: 'இது நிஜ வாழ்க்கையில் நடந்தால், உடனே 1930-க்கு அழைக்கவும் அல்லது cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+    liveDistressSupportTitle: 'பயிற்சி முடிக்கப்பட்டது', /* [TRANSLATOR_CHECK] */
+    liveDistressSupportBody: 'சிறிது ஓய்வெடுங்கள். அவசர ஆபத்தில் இருந்தால் 112-ஐ அழைக்கவும். அருகிலுள்ள நம்பிக்கையானவரிடம் பேசுங்கள் அல்லது Tele-MANAS 14416-ஐ அழைக்கவும்.', /* [TRANSLATOR_CHECK] */
+    livePracticeCardTitle: 'உங்கள் பயிற்சி அட்டை (கற்பனை விவரங்கள்)', /* [TRANSLATOR_CHECK] */
+    liveTurnsLeft: 'மீதமுள்ள வாய்ப்புகள்: {{count}}', /* [TRANSLATOR_CHECK] */
+    liveSendPlaceholder: 'உங்கள் பதிலை தட்டச்சு செய்க...', /* [TRANSLATOR_CHECK] */
+    liveSendBtn: 'அனுப்பு', /* [TRANSLATOR_CHECK] */
+    liveTranscriptTab: 'அரட்டைப் பதிவு', /* [TRANSLATOR_CHECK] */
+    liveSafeChecklistTitle: 'நீங்கள் எடுத்த பாதுகாப்பான படிகள்', /* [TRANSLATOR_CHECK] */
+    liveNextTacticsTitle: 'அவர்கள் அடுத்து முயற்சித்திருக்கக் கூடியவை', /* [TRANSLATOR_CHECK] */
+    facLiveToggle: 'நேரலை AI அரட்டை முறை (அமர்வு)', /* [TRANSLATOR_CHECK] */
+    sensitiveBannerText: 'உணர்திறன் மிக்க தலைப்பு. எப்போது வேண்டுமானாலும் வெளியேறலாம். உதவி எண்: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
+    tracks: {
+      chats: {
+        title: 'அரட்டை, கேம் & டேட்டிங்', /* [TRANSLATOR_CHECK] */
+        desc: 'நண்பர் DM QR கோரிக்கைகள், WhatsApp இணைப்பு குறியீடு, கேம் ID UPI வர்த்தகம் & குறிப்பிட்ட கஃபே சந்திப்புகள்.', /* [TRANSLATOR_CHECK] */
+        persona: 'அரட்டை, கேம் & டேட்டிங்', /* [TRANSLATOR_CHECK] */
+      },
+      careers: {
+        title: 'வேலை & தொழில்', /* [TRANSLATOR_CHECK] */
+        desc: 'AI வீடியோ தேர்வு இணைப்புகள், குறியீட்டுத் தேர்வுகள் & வெளிநாட்டு வேலை வாய்ப்புகள்.', /* [TRANSLATOR_CHECK] */
+        persona: 'வேலை & தொழில்', /* [TRANSLATOR_CHECK] */
+      },
+      campus: {
+        title: 'படிப்பு & வளாகம்', /* [TRANSLATOR_CHECK] */
+        desc: '48 மணி நேர ஆய்வு இதழ் அழைப்புகள், உதவித்தொகை கட்டணம் & மாணவர் கணக்கு வாடகை.', /* [TRANSLATOR_CHECK] */
+        persona: 'படிப்பு & வளாகம்', /* [TRANSLATOR_CHECK] */
+      },
+      bills: {
+        title: 'பில் & அபராதம்', /* [TRANSLATOR_CHECK] */
+        desc: 'போலி மின்சார உதவி ரிமோட் செயலி மற்றும் WhatsApp ஈ-சலான் APK பொறிகள்.', /* [TRANSLATOR_CHECK] */
+        persona: 'பில் & அபராதம்', /* [TRANSLATOR_CHECK] */
+      },
+      basics: {
+        title: 'அடிப்படைப் பாதுகாப்பு', /* [TRANSLATOR_CHECK] */
+        desc: 'அனைத்து 9 நிலைகள்: கூரியர் SMS, KYC OTP, தொலைத்தொடர்பு & UPI அன்றாடப் பழக்கங்கள்.', /* [TRANSLATOR_CHECK] */
+        persona: 'அடிப்படைப் பாதுகாப்பு', /* [TRANSLATOR_CHECK] */
+      },
+    }
   }
 };
 

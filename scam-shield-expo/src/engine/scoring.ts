@@ -15,6 +15,8 @@ export interface QueueItem {
 export interface ScenarioResultRecord {
   firstScore: ScoreTier;
   finalScore: ScoreTier;
+  skipped?: boolean;
+  mode?: 'scripted' | 'live';
   retried: boolean;
   masteredOnRetry: boolean;
   timeMs: number;
@@ -57,13 +59,24 @@ export function buildLevelQueue(
   }));
 }
 
+export function buildTrackQueue(
+  trackScenarios: readonly Scenario[],
+  rng: () => number = Math.random
+): QueueItem[] {
+  return shuffleArray(trackScenarios, rng).map((s) => ({
+    scenarioId: s.id,
+    useVariant: false,
+    isRetry: false,
+  }));
+}
+
 export function computeTotalScore(
   scenarios: readonly Scenario[],
   results: Record<string, ScenarioResultRecord>
 ): number {
   return scenarios.reduce((sum, s) => {
     const r = results[s.id];
-    return sum + (r ? r.finalScore : 0);
+    return sum + (r && !r.skipped ? r.finalScore : 0);
   }, 0);
 }
 
@@ -74,10 +87,38 @@ export function computeLevelScore(
 ): number {
   return scenarios
     .filter((s) => s.level === level)
-    .reduce((sum, s) => sum + (results[s.id]?.finalScore ?? 0), 0);
+    .reduce((sum, s) => {
+      const r = results[s.id];
+      return sum + (r && !r.skipped ? r.finalScore : 0);
+    }, 0);
 }
 
-export function getBadgeKey(totalScore: number, maxScore: number = 18): BadgeKey {
+export function computeTrackScore(
+  trackScenarios: readonly Scenario[],
+  results: Record<string, ScenarioResultRecord>
+): number {
+  return trackScenarios.reduce((sum, s) => {
+    const r = results[s.id];
+    return sum + (r && !r.skipped ? r.finalScore : 0);
+  }, 0);
+}
+
+export function computeMaxScore(scenarios: readonly Scenario[]): number {
+  return scenarios.length * 2;
+}
+
+export function computeEffectiveMaxScore(
+  scenarios: readonly Scenario[],
+  results: Record<string, ScenarioResultRecord>
+): number {
+  return scenarios.filter((s) => !results[s.id]?.skipped).length * 2;
+}
+
+export function computeLevelCount(scenarios: readonly Scenario[]): number {
+  return new Set(scenarios.map((s) => s.level).filter((l): l is LevelNumber => l !== undefined)).size;
+}
+
+export function getBadgeKey(totalScore: number, maxScore: number): BadgeKey {
   if (maxScore <= 0) return 'apprentice';
   const ratio = totalScore / maxScore;
   if (ratio >= 0.85) return 'pro';

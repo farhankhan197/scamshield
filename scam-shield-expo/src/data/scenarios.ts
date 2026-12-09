@@ -1,6 +1,6 @@
 import type { Scenario } from './scenarios.schema';
 
-export const SCENARIOS: Scenario[] = [
+export const LEGACY_SCENARIOS: Scenario[] = [
   // ---------------- LEVEL 1: EASY BAIT ----------------
   {
     id: 'scn_1_voucher_phish',
@@ -5950,3 +5950,3683 @@ export const SCENARIOS: Scenario[] = [
     }
   }
 ];
+
+/**
+ * Pilot Batch of 6 real-life Indian youth, AI, dating, gaming, and campus/research scenarios.
+ * Permanent scenario IDs remain independent of home track ordering in tracks.ts.
+ */
+export const PILOT_SCENARIOS: Scenario[] = [
+  // #1 AI Research / Internship Liveness & Biometric KYC Harvest (Track: AI & deepfakes)
+  {
+    id: 'scn_p1_ai_liveness',
+    trackId: 'careers',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Recruiter sent an AI video screening link',
+      hi: 'रिक्रूटर ने AI वीडियो स्क्रीनिंग लिंक भेजा',
+      ta: 'நிறுவனர் AI வீடியோ தேர்வு இணைப்பை அனுப்பினார்',
+    },
+    courseModule: '10.1',
+    channel: 'social',
+    learningObjective: {
+      en: 'Spot fake "AI screening" links asking for live camera biometrics and Aadhaar scans before genuine hiring.',
+      hi: 'असली नौकरी प्रक्रिया से पहले लाइव कैमरा बायोमेट्रिक और आधार स्कैन माँगने वाले नकली AI स्क्रीनिंग लिंक पहचानें।', /* [TRANSLATOR_CHECK] */
+      ta: 'உண்மையான பணியமர்த்தலுக்கு முன் நேரடி கேமரா பயோமெட்ரிக் மற்றும் ஆதார் ஸ்கேன் கேட்கும் போலி AI இணைப்புகளை அடையாளம் காணுங்கள்.', /* [TRANSLATOR_CHECK] */
+    },
+    deviceVariants: {
+      android: { contextLabel: 'Mobile Recruiting DM + Browser', headerTitle: 'LinkedPro Messages' },
+      iphone: { contextLabel: 'iOS Recruiting DM + Safari', headerTitle: 'LinkedPro' },
+      tablet: { contextLabel: 'Tablet Career App', headerTitle: 'LinkedPro Career Hub' },
+      laptop: { contextLabel: 'Desktop Career Portal', headerTitle: 'LinkedPro Messaging' },
+    },
+    base: {
+      brand: 'LinkedPro',
+      offer: {
+        en: 'AI Data & Model Evaluation Internship (Remote)',
+        hi: 'AI डेटा और मॉडल मूल्यांकन इंटर्नशिप (रिमोट)', /* [TRANSLATOR_CHECK] */
+        ta: 'AI தரவு & மாதிரி மதிப்பீட்டு பயிற்சி (தொலைநிலை)', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'hire-ai-liveness-kyc.example/verify',
+      amount: '₹30,000/month',
+      sender: '@talent_desk_hr (Gmail / Telegram)',
+      person: {
+        en: 'Ananya Verma (Talent Partner)',
+        hi: 'अनन्या वर्मा (रिक्रूटर)', /* [TRANSLATOR_CHECK] */
+        ta: 'அனன்யா வர்மா (HR)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'RecruiterDesk',
+      offer: {
+        en: 'GenAI Prompt Analyst Trainee Fellowship',
+        hi: 'GenAI प्रॉम्प्ट विश्लेषक ट्रेनी फ़ेलोशिप', /* [TRANSLATOR_CHECK] */
+        ta: 'GenAI பயிற்சி ஆய்வாளர் திட்டம்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'onboard-ai-biometric-check.example',
+      amount: '₹24,000/month',
+      sender: 'hr.recruiterdesk@gmail.com',
+      person: {
+        en: 'Rohan Malhotra (Hiring Lead)',
+        hi: 'रोहन मल्होत्रा (हायरिंग लीड)', /* [TRANSLATOR_CHECK] */
+        ta: 'ரோஹன் மல்ஹோத்ரா (HR தலைவர்)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p1_dm',
+    steps: {
+      s_p1_dm: {
+        uiType: 'linkedin_internship_dm',
+        prompt: {
+          en: 'A recruiter messages about a {{offer}} paying {{amount}} and asks you to jump to Telegram + an external AI scan portal tonight. What do you do?',
+          hi: 'एक रिक्रूटर {{amount}} स्टाइपेंड वाली {{offer}} के लिए Telegram और बाहरी AI स्कैन पोर्टल पर जाने को कहता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: '{{amount}} உதவித்தொகை தரும் {{offer}}-க்கு Telegram மற்றும் வெளிப்புற AI ஸ்கேன் தளத்திற்குச் செல்லச் சொல்கிறார்கள். நீங்கள் என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p1_urgent',
+            flagId: 'rf_p1_urgent_liveness',
+            label: {
+              en: 'Midnight deadline & Telegram jump',
+              hi: 'आधी रात की समयसीमा और Telegram पर जाना', /* [TRANSLATOR_CHECK] */
+              ta: 'நள்ளிரவு அவசரம் & Telegram மாற்றம்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Pushing candidates off the platform to Telegram under a 1-night timer skips company audit trails.',
+              hi: 'एक ही रात की जल्दबाज़ी में प्लेटफॉर्म से बाहर Telegram पर ले जाना कंपनी की आधिकारिक जाँच से बचने का तरीका है।', /* [TRANSLATOR_CHECK] */
+              ta: 'ஒரு இரவு அவசரத்தில் Telegram-க்கு அழைத்துச் செல்வது அதிகாரப்பூர்வத் தடயத்தைத் தவிர்க்கும் உத்தி.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p1_link',
+            flagId: 'rf_p1_off_platform',
+            label: {
+              en: 'External KYC portal ({{url}})',
+              hi: 'बाहरी KYC पोर्टल ({{url}})', /* [TRANSLATOR_CHECK] */
+              ta: 'வெளிப்புற KYC தளம் ({{url}})', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Lookalike URL "{{url}}" and generic {{sender}} do not match a verified employer domain.',
+              hi: '"{{url}}" और सामान्य {{sender}} किसी सत्यापित कंपनी के डोमेन से मेल नहीं खाते।', /* [TRANSLATOR_CHECK] */
+              ta: '"{{url}}" மற்றும் {{sender}} சரிபார்க்கப்பட்ட நிறுவன டொமைனுடன் பொருந்தவில்லை.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp1_open_link',
+            label: {
+              en: 'Open the AI screening link quickly so you do not miss the slot',
+              hi: 'मौका न छूटे इसलिए तुरंत AI स्क्रीनिंग लिंक खोलें', /* [TRANSLATOR_CHECK] */
+              ta: 'வாய்ப்பு தவறாமல் இருக்க உடனே AI ஸ்கேன் லிங்கைத் திறக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p1_camera',
+          },
+          {
+            id: 'cp1_verify_official',
+            label: {
+              en: 'Independently check the company’s official careers page / university placement cell',
+              hi: 'कंपनी के आधिकारिक करियर पेज या कॉलेज प्लेसमेंट सेल से अलग से पुष्टि करें', /* [TRANSLATOR_CHECK] */
+              ta: 'நிறுவனத்தின் அதிகாரப்பூர்வ வேலைவாய்ப்புப் பக்கம் அல்லது கல்லூரிப் பிரிவில் சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p1_dm',
+              summary: {
+                en: 'Sharp thinking. Verifying through an official corporate careers page or college placement cell stops biometric harvesting before you share anything.',
+                hi: 'सही कदम। आधिकारिक करियर पेज या प्लेसमेंट सेल से जाँचने से बायोमेट्रिक डेटा चोरी होने से पहले ही रुक जाता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறந்த முடிவு. அதிகாரப்பூர்வ இணையதளம் மூலம் சரிபார்த்ததால் உங்கள் பயோமெட்ரிக் தரவு பாதுகாக்கப்பட்டது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp1_ignore_dm',
+            label: {
+              en: 'Ignore the external link and stay inside the main platform',
+              hi: 'बाहरी लिंक को अनदेखा करें और केवल मुख्य प्लेटफॉर्म पर रहें', /* [TRANSLATOR_CHECK] */
+              ta: 'வெளிப்புற இணைப்பைத் தவிர்த்து முதன்மைத் தளத்திலேயே இருங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p1_dm',
+              summary: {
+                en: 'Good caution. Refusing the off-platform link kept you safe, and reporting the profile also protects other students in your batch.',
+                hi: 'अच्छी सावधानी। बाहरी लिंक न खोलने से आप सुरक्षित रहे। प्रोफ़ाइल की रिपोर्ट करना अन्य छात्रों को भी बचाता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'நல்ல கவனம். வெளிப்புற லிங்கைத் திறக்காதது பாதுகாத்தது. புகாரளிப்பது மற்றவர்களையும் காக்கும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+      s_p1_camera: {
+        uiType: 'ai_liveness_camera_prompt',
+        prompt: {
+          en: 'The portal now asks for live camera access to record blinking, head turns, and your original Aadhaar card before showing the contract. What do you do?',
+          hi: 'अब पोर्टल कॉन्ट्रैक्ट दिखाने से पहले पलक झपकाने, सिर घुमाने और असली आधार कार्ड का लाइव कैमरा वीडियो माँगता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'ஒப்பந்தத்தைக் காட்டும் முன் கண் சிமிட்டல், தலை திருப்பல் மற்றும் அசல் ஆதார் அட்டையைக் கேமராவில் காட்டக் கேட்கிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p1_cam_domain',
+            flagId: 'rf_p1_fake_portal',
+            label: {
+              en: 'Unverified KYC URL ({{url}})',
+              hi: 'असत्यापित KYC वेबसाइट ({{url}})', /* [TRANSLATOR_CHECK] */
+              ta: 'சரிபார்க்கப்படாத KYC தளம் ({{url}})', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Browser URL "{{url}}" is an external domain harvesting ID documents outside regulated onboarding.',
+              hi: 'वेब पता "{{url}}" एक बाहरी वेबसाइट है जो बिना किसी आधिकारिक प्रक्रिया के पहचान दस्तावेज़ इकट्ठा कर रही है।', /* [TRANSLATOR_CHECK] */
+              ta: '"{{url}}" என்ற வெளிப்புற இணையதளம் அடையாள ஆவணங்களைச் சேகரிக்கிறது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p1_liveness',
+            flagId: 'rf_p1_aadhaar_video',
+            label: {
+              en: 'Blink / head-turn liveness + Aadhaar frame',
+              hi: 'लाइवनेस वीडियो + आधार कार्ड दिखाने की माँग', /* [TRANSLATOR_CHECK] */
+              ta: 'நேரடி முக அசைவு + ஆதார் காட்டும் கோரிக்கை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Video-KYC systems use blink and head-turn checks to open bank or loan accounts. Attackers can replay your clip to impersonate you.',
+              hi: 'बैंक/फ़िनटेक Video-KYC में पलक झपकाने और सिर घुमाने का उपयोग होता है। ठग इस क्लिप से आपके नाम पर खाता खोल सकते हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'வங்கி Video-KYC-ல் கண் சிமிட்டல்/தலை அசைவு பயன்படுகிறது. மோசடியாளர்கள் இதைக் கொண்டு உங்கள் பெயரில் கணக்குத் தொடங்கலாம்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp1_allow_cam',
+            label: {
+              en: 'Grant camera permission, blink twice, and hold up my Aadhaar card',
+              hi: 'कैमरा अनुमति दें, पलक झपकाएँ और आधार कार्ड दिखाएँ', /* [TRANSLATOR_CHECK] */
+              ta: 'கேமரா அனுமதி கொடுத்து ஆதார் அட்டையைக் காட்டவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p1_camera',
+              summary: {
+                en: 'That recorded liveness clip and ID image can be abused to spoof fintech Video-KYC or open mule accounts. Catching this pattern in practice helps keep your biometrics protected.',
+                hi: 'उस लाइव वीडियो और पहचान पत्र का दुरुपयोग नकली Video-KYC या म्यूल खाते खोलने में हो सकता है। अभ्यास में इसे पहचानना भविष्य के लिए सुरक्षित बनाता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'அந்த நேரடி வீடியோவும் அடையாள அட்டையும் போலி Video-KYC அல்லது மியூல் கணக்குத் திறக்கத் தவறாகப் பயன்படுத்தப்படலாம்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp1_close_cam',
+            label: {
+              en: 'Deny camera permission and close the tab immediately',
+              hi: 'कैमरा अनुमति अस्वीकार करें और टैब तुरंत बंद करें', /* [TRANSLATOR_CHECK] */
+              ta: 'கேமரா அனுமதியை மறுத்து உடனடியாகப் பக்கத்தை மூடுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p1_camera',
+              summary: {
+                en: 'Close call! Stopping before granting camera access kept your biometrics safe. Reporting the recruiter profile on the platform prevents others from getting trapped.',
+                hi: 'बच गए! कैमरा अनुमति न देने से आपका बायोमेट्रिक डेटा सुरक्षित रहा। प्लेटफॉर्म पर रिपोर्ट करना अन्यों को भी बचाएगा।', /* [TRANSLATOR_CHECK] */
+                ta: 'நல்ல வேளை! கேமரா அனுமதி கொடுக்காததால் உங்கள் தரவு காக்கப்பட்டது. புகாரளிப்பது மற்றவர்களுக்கும் உதவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp1_deny_report',
+            label: {
+              en: 'Deny camera access, close tab, and report the recruiter handle on platform + cybercrime.gov.in',
+              hi: 'कैमरा अनुमति बंद करें और रिक्रूटर की रिपोर्ट प्लेटफॉर्म व cybercrime.gov.in पर करें', /* [TRANSLATOR_CHECK] */
+              ta: 'கேமரா அனுமதியை மறுத்து தளத்திலும் cybercrime.gov.in-லும் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p1_camera',
+              summary: {
+                en: 'Well handled. Even after clicking the link, you spotted the biometric harvest trap and reported the account.',
+                hi: 'बेहतरीन! लिंक खोलने के बाद भी आपने बायोमेट्रिक जाल पहचान लिया और समय पर रिपोर्ट की।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறப்பு. இணைப்பைத் திறந்த பிறகும் பயோமெட்ரிக் பொறியை உணர்ந்து புகாரளித்தீர்கள்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p1_urgent_liveness',
+        stepId: 's_p1_dm',
+        regionKey: 'rf_p1_urgent_liveness',
+        fallbackRegion: { top: 45, left: 8, width: 84, height: 22 },
+        title: {
+          en: 'Off-Platform Jump & Midnight Urgency',
+          hi: 'प्लेटफॉर्म से बाहर बुलाना और जल्दबाज़ी', /* [TRANSLATOR_CHECK] */
+          ta: 'தளத்திற்கு வெளியே அழைத்தல் & அவசரம்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Genuine internships rarely force you onto Telegram or demand same-night biometric onboarding before an interview.',
+          hi: 'असली इंटर्नशिप आमतौर पर साक्षात्कार से पहले ही Telegram पर बुलाकर आधी रात को बायोमेट्रिक जाँच नहीं माँगतीं।', /* [TRANSLATOR_CHECK] */
+          ta: 'உண்மையான பயிற்சிகள் பொதுவாக நேர்காணலுக்கு முன் Telegram-க்கு அழைத்து நள்ளிரவில் பயோமெட்ரிக் கேட்காது.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p1_off_platform',
+        stepId: 's_p1_dm',
+        regionKey: 'rf_p1_off_platform',
+        fallbackRegion: { top: 68, left: 8, width: 84, height: 22 },
+        title: {
+          en: 'Generic Email & Lookalike Portal URL',
+          hi: 'सामान्य ईमेल और संदिग्ध पोर्टल लिंक', /* [TRANSLATOR_CHECK] */
+          ta: 'தனிப்பட்ட மின்னஞ்சல் & வெளிப்புற இணையதளம்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: '{{sender}} and {{url}} are external to real company hiring domains.',
+          hi: '{{sender}} और {{url}} वास्तविक कंपनी के आधिकारिक डोमेन से जुड़े नहीं हैं।', /* [TRANSLATOR_CHECK] */
+          ta: '{{sender}} மற்றும் {{url}} உண்மையான நிறுவன டொமைனுக்கு வெளியே உள்ளன.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p1_aadhaar_video',
+        stepId: 's_p1_camera',
+        regionKey: 'rf_p1_aadhaar_video',
+        fallbackRegion: { top: 46, left: 8, width: 84, height: 26 },
+        title: {
+          en: 'Liveness Gestures + Original ID Capture',
+          hi: 'पलक झपकाना व असली पहचान पत्र दिखाना', /* [TRANSLATOR_CHECK] */
+          ta: 'கண் சிமிட்டல் + அசல் அடையாள அட்டைப் பதிவு', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Blink/head-turn recordings plus clear Aadhaar frames are the exact inputs used to defeat Video-KYC checks for mule bank accounts.',
+          hi: 'पलक झपकाने और आधार दिखाने वाले वीडियो का उपयोग बैंक/लोन Video-KYC को धोखा देकर म्यूल खाते खोलने में किया जा सकता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'கண் சிமிட்டல் மற்றும் ஆதார் வீடியோ பதிவுகள் வங்கி Video-KYC சரிபார்ப்பை ஏமாற்றப் பயன்படுத்தப்படலாம்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Recruiter pushed Telegram/personal Gmail and a midnight screening cutoff.',
+          hi: 'रिक्रूटर ने आधिकारिक पोर्टल छोड़ Telegram/निजी Gmail और रात की जल्दबाज़ी दिखाई।', /* [TRANSLATOR_CHECK] */
+          ta: 'தளத்திற்கு வெளியே Telegram/தனிப்பட்ட மின்னஞ்சலுக்கு மாற்றி அவசரப்படுத்தினர்.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Requested blink/head-turn video plus original Aadhaar before any formal offer.',
+          hi: 'बिना औपचारिक जॉब ऑफर के लाइव वीडियो-KYC (पलक झपकाना और आधार) माँगा गया।', /* [TRANSLATOR_CHECK] */
+          ta: 'முறைப்படியான சலுகைக்கு முன்பே நேரடி முக அசைவு மற்றும் ஆதார் காட்டக் கேட்டனர்.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Never submit blink/head-turn liveness videos or original Aadhaar on third-party interview links; check official domains or report at 1930 / cybercrime.gov.in.',
+        hi: 'तीसरे पक्ष के इंटरव्यू लिंक पर कभी लाइवनेस वीडियो या आधार न दिखाएँ; आधिकारिक वेबसाइट से जाँचें या 1930 / cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'மூன்றாம் தரப்பு இணைப்புகளில் நேரடி முக வீடியோ அல்லது ஆதாரைக் காட்டாதீர்கள்; 1930 / cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'Advisory',
+        label: {
+          en: 'I4C / NCTAU Advisory on Fake AI Interview Biometric Harvesting',
+          hi: 'I4C / NCTAU नकली AI इंटरव्यू बायोमेट्रिक चेतावनी', /* [TRANSLATOR_CHECK] */
+          ta: 'போலி AI நேர்காணல் பயோமெட்ரிக் குறித்த I4C / NCTAU ஆலோசனை', /* [TRANSLATOR_CHECK] */
+        },
+        verificationNote: {
+          en: '[VERIFY PRIMARY SOURCE] Cite exact I4C / CyberDost bulletin date/number prior to public release.',
+          hi: '[VERIFY PRIMARY SOURCE] सार्वजनिक प्रकाशन से पहले I4C / CyberDost बुलेटिन संख्या जोड़ें।', /* [TRANSLATOR_CHECK] */
+          ta: '[VERIFY PRIMARY SOURCE] வெளியீட்டிற்கு முன் I4C அறிக்கை எண்ணைச் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+
+  // #5 Dating App -> Specific Venue "Cafe Trap" (Track: Dating & extortion)
+  {
+    id: 'scn_p2_dating_cafe',
+    trackId: 'chats',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'A new match insists on one small cafe',
+      hi: 'नया मैच सिर्फ एक खास कैफे में मिलने की ज़िद करता है',
+      ta: 'புதிய இணைப்பு ஒரு குறிப்பிட்ட கஃபேயில் மட்டும் சந்திக்கச் சொல்கிறது',
+    },
+    courseModule: '11.1',
+    channel: 'dating',
+    learningObjective: {
+      en: 'Spot single-venue rigidity on dating apps and handle inflated bill + false-case intimidation safely.',
+      hi: 'डेटिंग ऐप पर किसी एक अनजान कैफे की ज़िद पहचानें और बढ़े हुए बिल व झूठे केस की धमकी से सुरक्षित निकलें।', /* [TRANSLATOR_CHECK] */
+      ta: 'டேட்டிங் செயலியில் குறிப்பிட்ட இடத்திற்கான பிடிவாதத்தையும் அதிக பில் + பொய் வழக்கு மிரட்டலையும் பாதுகாப்பாக எதிர்கொள்ளுங்கள்.', /* [TRANSLATOR_CHECK] */
+    },
+    deviceVariants: {
+      android: { contextLabel: 'Dating Chat + Billing View', headerTitle: 'HeartBeat' },
+      iphone: { contextLabel: 'iOS Dating App + Passbook', headerTitle: 'HeartBeat' },
+      tablet: { contextLabel: 'Tablet Messaging', headerTitle: 'HeartBeat Chat' },
+      laptop: { contextLabel: 'Desktop Messaging', headerTitle: 'HeartBeat Web' },
+    },
+    base: {
+      brand: 'HeartBeat',
+      offer: {
+        en: 'Meet me at Velvet Gate Lounge near Metro Exit 2',
+        hi: 'मेट्रो गेट 2 के पास वेलवेट गेट लाउंज में मिलते हैं', /* [TRANSLATOR_CHECK] */
+        ta: 'மெட்ரோ கேட் 2 அருகே வெல்வெட் கேட் லவுஞ்சில் சந்திப்போம்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'Gate 2 Lane, Basement Floor',
+      amount: '₹38,500',
+      sender: '+91-98114-00291',
+      person: {
+        en: 'Riya Kapoor',
+        hi: 'रिया कपूर', /* [TRANSLATOR_CHECK] */
+        ta: 'ரியா கபூர்', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'SparksIN',
+      offer: {
+        en: 'Only come to Aura Basement Cafe beside Ring Road Flyover',
+        hi: 'रिंग रोड फ्लाईओवर के पास सिर्फ ऑरा बेसमेंट कैफे आना', /* [TRANSLATOR_CHECK] */
+        ta: 'ரிங் ரோடு அருகே ஆரா பேஸ்மென்ட் கஃபேவுக்கு மட்டும் வாருங்கள்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'Side Alley Entrance, Ring Road',
+      amount: '₹44,200',
+      sender: '+91-97182-00418',
+      person: {
+        en: 'Neha Sen',
+        hi: 'नेहा सेन', /* [TRANSLATOR_CHECK] */
+        ta: 'நேஹா சென்', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p2_chat',
+    steps: {
+      s_p2_chat: {
+        uiType: 'dating_venue_insistence',
+        prompt: {
+          en: 'A new match refuses public chains and video calls, insisting you meet only at an obscure lounge near a metro exit. What do you do?',
+          hi: 'नया मैच मशहूर सार्वजनिक कैफे और वीडियो कॉल से मना करके केवल एक अनजान लाउंज में मिलने की ज़िद करता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'புதிய இணைப்பு பொது இடங்களையும் வீடியோ அழைப்பையும் மறுத்து ஒரு குறிப்பிட்ட அறிமுகமில்லாத லவுஞ்சில் மட்டும் சந்திக்க வலியுறுத்துகிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p2_switch',
+            flagId: 'rf_p2_quick_switch',
+            label: {
+              en: 'Quick WhatsApp move & video call refusal',
+              hi: 'तुरंत WhatsApp पर आना और वीडियो कॉल से बचना', /* [TRANSLATOR_CHECK] */
+              ta: 'உடனே WhatsApp மாற்றம் & வீடியோ அழைப்பு மறுப்பு', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Moving off-app immediately and refusing a brief live video check leaves no verified identity.',
+              hi: 'ऐप से तुरंत बाहर आकर छोटा वीडियो कॉल भी न करना फर्जी प्रोफ़ाइल का प्रमुख संकेत है।', /* [TRANSLATOR_CHECK] */
+              ta: 'செயலியிலிருந்து உடனே வெளியேறி சிறிய வீடியோ அழைப்பைக் கூட மறுப்பது எச்சரிக்கை அறிகுறி.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p2_venue',
+            flagId: 'rf_p2_venue_rigidity',
+            label: {
+              en: 'Insistence on one obscure basement lounge',
+              hi: 'केवल एक अनजान बेसमेंट लाउंज की ज़िद', /* [TRANSLATOR_CHECK] */
+              ta: 'ஒரு குறிப்பிட்ட பேஸ்மென்ட் லவுஞ்சுக்கான பிடிவாதம்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Commission-linked café rings steer targets strictly to partner venues with altered menus and bouncers.',
+              hi: 'कमीशन वाले कैफे रैकेट हमेशा अपने तय किए हुए महँगे व गुमनाम लाउंज में ही बुलाते हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'கமிஷன் அடிப்படையிலான மோசடி குழுக்கள் தங்கள் கூட்டணி கஃபேக்களுக்கு மட்டுமே அழைத்துச் செல்லும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp2_go_venue',
+            label: {
+              en: 'Go along to {{brand}} partner lounge so you don’t seem awkward',
+              hi: 'अजीब न लगे इसलिए उनकी चुनी हुई जगह पर मिलने चले जाएँ', /* [TRANSLATOR_CHECK] */
+              ta: 'சங்கடமாக இருக்கக் கூடாது என அவர்கள் சொன்ன இடத்திற்கே செல்லுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p2_bill',
+          },
+          {
+            id: 'cp2_neutral_unmatch',
+            label: {
+              en: 'Insist on a well-known public mall/café + quick video chat, or unmatch cleanly',
+              hi: 'मशहूर सार्वजनिक कैफे व छोटे वीडियो कॉल की शर्त रखें, न मानने पर अनमैच करें', /* [TRANSLATOR_CHECK] */
+              ta: 'அறியப்பட்ட பொது இடம் மற்றும் வீடியோ அழைப்பைக் கேளுங்கள், மறுத்தால் தொடர்பைத் துண்டியுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p2_chat',
+              summary: {
+                en: 'Smart boundary. Insisting on neutral public venues you know (or stepping away when refused) shuts down venue-based extortion completely.',
+                hi: 'सही सीमा। हमेशा अपने चुने हुए सुरक्षित सार्वजनिक स्थान पर मिलने या मना करने पर पीछे हटने से कैफे ट्रैप टल जाता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறந்த எல்லை. பொதுவான பாதுகாப்பான இடங்களை வற்புறுத்தியது இடர் வலையைத் தடுத்தது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp2_ghost',
+            label: {
+              en: 'Delay the meetup and stop replying',
+              hi: 'मिलना टाल दें और जवाब देना बंद करें', /* [TRANSLATOR_CHECK] */
+              ta: 'சந்திப்பைத் தள்ளிப்போட்டுப் பதிலளிப்பதை நிறுத்துங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p2_chat',
+              summary: {
+                en: 'You stayed out of harm’s way. Reporting suspicious venue-pushing profiles inside the dating app also helps protect other matches.',
+                hi: 'आप सुरक्षित रहे। डेटिंग ऐप में संदिग्ध प्रोफ़ाइल को रिपोर्ट करना अन्य लोगों को भी बचाता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'நீங்கள் ஆபத்திலிருந்து விலகி இருந்தீர்கள். செயலியில் புகாரளிப்பது மற்றவர்களுக்கும் உதவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+      s_p2_bill: {
+        uiType: 'cafe_bill_coercion',
+        prompt: {
+          en: 'Your date ordered pricey drinks, slipped out to take a call, and staff hand you a {{amount}} bill while blocking the door. What do you do?',
+          hi: 'आपकी डेट महँगे ऑर्डर देकर बाहर निकल गई और स्टाफ़ दरवाज़ा रोककर {{amount}} का बिल थमाता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'உடன் வந்தவர் விலை உயர்ந்தவற்றை ஆர்டர் செய்துவிட்டு வெளியேறிய பின், ஊழியர்கள் வழியை மறித்து {{amount}} பில் கொடுக்கிறார்கள். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p2_bill',
+            flagId: 'rf_p2_inflated_bill',
+            label: {
+              en: 'Inflated bill ({{amount}}) without printed menu',
+              hi: 'बिना प्रिंट मेन्यू के {{amount}} का भारी बिल', /* [TRANSLATOR_CHECK] */
+              ta: 'அச்சிடப்பட்ட மெனு இல்லாத {{amount}} பில்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Altered digital menus and stacked phantom charges inflate ordinary café tabs by 10x–20x.',
+              hi: 'बदले हुए डिजिटल मेन्यू और फ़र्ज़ी शुल्क जोड़कर सामान्य बिल को कई गुना बढ़ा दिया जाता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'மாற்றப்பட்ட டிஜிட்டல் மெனு மற்றும் கூடுதல் கட்டணங்களால் சாதாரண பில் பல மடங்கு உயர்த்தப்படுகிறது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p2_threat',
+            flagId: 'rf_p2_false_case_threat',
+            label: {
+              en: 'Bouncers threatening false harassment case',
+              hi: 'बाउंसरों द्वारा झूठे केस की धमकी', /* [TRANSLATOR_CHECK] */
+              ta: 'பொய் வழக்குப் போடுவதாகப் பாதுகாவலர் மிரட்டல்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Threatening false legal cases is a psychological bluff meant to stop you from dialing 112 yourself.',
+              hi: 'झूठे केस की धमकी केवल आपको डराकर तुरंत UPI कराने की चाल होती है ताकि आप खुद 112 पर कॉल न करें।', /* [TRANSLATOR_CHECK] */
+              ta: 'நீங்களே 112-க்கு அழைப்பதைத் தடுக்கவே பொய் வழக்கு மிரட்டல் விடப்படுகிறது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp2_panic_pay',
+            label: {
+              en: 'Pay the {{amount}} via card/UPI quietly so there is no police scene',
+              hi: 'बदनामी से बचने के लिए चुपचाप {{amount}} का भुगतान कर दें', /* [TRANSLATOR_CHECK] */
+              ta: 'பிரச்சனை வேண்டாம் என அமைதியாக {{amount}} செலுத்திவிடுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p2_bill',
+              summary: {
+                en: 'Scammers count on fear of embarrassment to extract thousands cleanly. Practicing how to invoke 112 breaks that intimidation.',
+                hi: 'ठग बदनामी के डर का फायदा उठाकर हज़ारों रुपये ऐंठते हैं। अभ्यास में यह स्थिति देखना सही प्रतिक्रिया तैयार करता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'அவமான பயத்தைப் பயன்படுத்திப் பணம் பறிப்பதே இதன் நோக்கம். 112 அழைக்கும் துணிவை இந்தப் பயிற்சி தரும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp2_call_112',
+            label: {
+              en: 'Stay calm, dial 112 yourself from your phone, demand a printed GST bill, and alert a friend',
+              hi: 'शांत रहें, खुद अपने फ़ोन से 112 पर कॉल करें, प्रिंटेड GST बिल माँगें और मित्र को लोकेशन भेजें', /* [TRANSLATOR_CHECK] */
+              ta: 'அமைதியாக நீங்களே 112-க்கு அழைத்து, அச்சிடப்பட்ட GST பில் கேட்டு, நண்பருக்கும் தகவல் சொல்லுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p2_bill',
+              summary: {
+                en: 'Courageous and effective. Calling 112 yourself turns the tables because extortion venues avoid real police verification.',
+                hi: 'मज़बूत और सही कदम। खुद 112 पर कॉल करने से ऐसे अवैध कैफे नेटवर्क पीछे हट जाते हैं।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறந்த பதில். நீங்களே 112-ஐ அழைப்பதால் மோசடி விடுதிகள் பின்வாங்கும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp2_argue_only',
+            label: {
+              en: 'Offer to pay only for what you ordered without involving police',
+              hi: 'पुलिस को बुलाए बिना केवल अपने हिस्से का बिल देने की बहस करें', /* [TRANSLATOR_CHECK] */
+              ta: 'காவல்துறையை அழைக்காமல் நீங்கள் ஆர்டர் செய்ததற்கு மட்டும் தரப் பேசுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p2_bill',
+              summary: {
+                en: 'Reasonable instinct, though bouncer-backed venues rarely negotiate fairly alone. Calling 112 and sharing live location gives immediate protection.',
+                hi: 'तर्क सही है, पर बाउंसर वाली जगह पर अकेले बहस जोखिम भरी होती है। 112 पर कॉल करना तुरंत सुरक्षा देता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'நியாயமான எண்ணம், ஆனால் மிரட்டல் உள்ள இடத்தில் 112-க்கு அழைப்பதே உடனடிப் பாதுகாப்பு.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p2_quick_switch',
+        stepId: 's_p2_chat',
+        regionKey: 'rf_p2_quick_switch',
+        fallbackRegion: { top: 28, left: 8, width: 84, height: 24 },
+        title: {
+          en: 'Immediate Off-App Shift & No Video Verification',
+          hi: 'ऐप से बाहर जाना और वीडियो कॉल टालना', /* [TRANSLATOR_CHECK] */
+          ta: 'செயலி மாற்றம் & வீடியோ அழைப்புத் தவிர்ப்பு', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Refusing both neutral public cafés and a short video check signals a high-risk trap.',
+          hi: 'सार्वजनिक जगह और छोटे वीडियो कॉल दोनों से बचना बड़े जोखिम का संकेत है।', /* [TRANSLATOR_CHECK] */
+          ta: 'பொது இடம் மற்றும் வீடியோ அழைப்பை மறுப்பது ஆபத்துக்கான அறிகுறி.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p2_venue_rigidity',
+        stepId: 's_p2_chat',
+        regionKey: 'rf_p2_venue_rigidity',
+        fallbackRegion: { top: 55, left: 8, width: 84, height: 25 },
+        title: {
+          en: 'Fixed Obscure Lounge Only',
+          hi: 'केवल एक गुमनाम लाउंज की ज़िद', /* [TRANSLATOR_CHECK] */
+          ta: 'ஒரே அறிமுகமில்லாத இடத்திற்கான பிடிவாதம்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Commission-linked dating traps typically restrict meetings strictly to one partner café.',
+          hi: 'कमीशन वाले डेटिंग रैकेट हमेशा अपने पार्टनर कैफे के अलावा कहीं और मिलने से मना करते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'கமிஷன் மோசடிகள் எப்போதும் தங்கள் கூட்டணி கஃபேயில் மட்டுமே சந்திக்க வலியுறுத்தும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p2_inflated_bill',
+        stepId: 's_p2_bill',
+        regionKey: 'rf_p2_inflated_bill',
+        fallbackRegion: { top: 34, left: 8, width: 84, height: 18 },
+        title: {
+          en: 'Sudden Disappearance + Inflated Tab',
+          hi: 'डेट का अचानक गायब होना और भारी बिल', /* [TRANSLATOR_CHECK] */
+          ta: 'திடீர் மறைவு + உயர்த்தப்பட்ட பில்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Walkout before billing coupled with unlisted drink/cover charges is the hallmark of metro café extortion rackets.',
+          hi: 'बिल आने से पहले साथी का निकल जाना और बिना मेन्यू के भारी चार्ज लगाना इस रैकेट का मुख्य तरीका है।', /* [TRANSLATOR_CHECK] */
+          ta: 'பில் வரும் முன் வெளியேறி அசாதாரண தொகை கேட்பது இந்த மோசடியின் அடையாளம்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p2_false_case_threat',
+        stepId: 's_p2_bill',
+        regionKey: 'rf_p2_false_case_threat',
+        fallbackRegion: { top: 68, left: 8, width: 84, height: 24 },
+        title: {
+          en: 'Intimidation Using False Police Threats',
+          hi: 'झूठे पुलिस केस की धमकी', /* [TRANSLATOR_CHECK] */
+          ta: 'பொய் வழக்கு மிரட்டல்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Extortion staff threaten fabricated accusations precisely to stop victims from calling 112 first.',
+          hi: 'बाउंसर झूठे केस का डर दिखाकर आपको खुद 112 डायल करने से रोकते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'நீங்கள் 112-க்கு அழைப்பதைத் தடுக்கவே பொய் வழக்கு மிரட்டல் விடுக்கப்படுகிறது.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Matched partner refused public café options and insisted strictly on one obscure lounge.',
+          hi: 'मैच ने सार्वजनिक जगहें ठुकराकर केवल एक अनजान लाउंज में आने की शर्त रखी।', /* [TRANSLATOR_CHECK] */
+          ta: 'பொது இடங்களை மறுத்து ஒரே அறிமுகமில்லாத லவுஞ்சிற்கு அழைத்தார்.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Rapid high-price ordering followed by a sudden exit and door coercion.',
+          hi: 'महँगे ऑर्डर के बाद अचानक गायब होना और दरवाज़े पर धमकाकर वसूली करना।', /* [TRANSLATOR_CHECK] */
+          ta: 'விலை உயர்ந்த ஆர்டருக்குப் பின் திடீரென வெளியேறி மிரட்டி வசூலித்தல்.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Always choose well-known neutral venues on first meetups; if pressured with an inflated bill or bouncers, dial 112 immediately and report fraud charges at 1930 / cybercrime.gov.in.',
+        hi: 'पहली मुलाकात हमेशा अपने जाने-पहचाने सार्वजनिक कैफे में करें; दबाव में आकर तुरंत 112 डायल करें और धोखाधड़ी पर 1930 / cybercrime.gov.in पर शिकायत दें।', /* [TRANSLATOR_CHECK] */
+        ta: 'முதல் சந்திப்பைப் பொது இடங்களில் வையுங்கள்; மிரட்டப்பட்டால் உடனே 112-க்கு அழைத்து 1930 / cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'Police Advisories',
+        label: {
+          en: 'Metro Police Advisories on Dating App Lounge / Café Extortion Rings',
+          hi: 'महानगर पुलिस डेटिंग ऐप कैफे वसूली चेतावनी', /* [TRANSLATOR_CHECK] */
+          ta: 'டேட்டிங் செயலி கஃபே மிரட்டல் குறித்த பெருநகர காவல் ஆலோசனைகள்', /* [TRANSLATOR_CHECK] */
+        },
+        verificationNote: {
+          en: '[VERIFY PRIMARY SOURCE] Reference specific Delhi/Mumbai/Bengaluru police press note & bill range figures before shipping.',
+          hi: '[VERIFY PRIMARY SOURCE] प्रकाशन से पहले दिल्ली/मुंबई/बेंगलुरु पुलिस प्रेस नोट व आँकड़े सत्यापित करें।', /* [TRANSLATOR_CHECK] */
+          ta: '[VERIFY PRIMARY SOURCE] காவல்துறை செய்திக்குறிப்புகளைச் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+
+  // #8 Discord/Steam "Accidentally Reported You" & QR Token Hijack (Track: Gaming & Discord)
+  {
+    id: 'scn_p3_discord_qr',
+    trackId: 'chats',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Friend says they reported my account by mistake',
+      hi: 'दोस्त का संदेश कि उसने गलती से मेरे खाते की रिपोर्ट कर दी',
+      ta: 'நண்பர் என் கணக்கைத் தவறாகப் புகாரளித்ததாகச் சொல்கிறார்',
+    },
+    courseModule: '12.1',
+    channel: 'discord',
+    learningObjective: {
+      en: 'Recognise hacked-friend "I accidentally reported your Steam account" DMs and QR session-token theft.',
+      hi: 'हैक किए गए दोस्त के "गलती से तुम्हारा अकाउंट रिपोर्ट हो गया" संदेश और QR लॉगिन टोकन चोरी को पहचानें।', /* [TRANSLATOR_CHECK] */
+      ta: 'ஹேக் செய்யப்பட்ட நண்பரின் "தவறாகப் புகாரளித்துவிட்டேன்" செய்தி மற்றும் QR உள்நுழைவுத் திருட்டை அடையாளம் காணுங்கள்.', /* [TRANSLATOR_CHECK] */
+    },
+    deviceVariants: {
+      android: { contextLabel: 'Mobile Chat + QR Approval', headerTitle: 'Diskord Mobile' },
+      iphone: { contextLabel: 'iOS Chat + QR Approval', headerTitle: 'Diskord' },
+      tablet: { contextLabel: 'Tablet Gaming Chat', headerTitle: 'Diskord Tablet' },
+      laptop: { contextLabel: 'Desktop Gaming Client', headerTitle: 'Diskord Desktop' },
+    },
+    base: {
+      brand: 'Diskord',
+      offer: {
+        en: 'duplicate item scamming',
+        hi: 'डुप्लीकेट आइटम स्कैम', /* [TRANSLATOR_CHECK] */
+        ta: 'போலிப் பொருள் மோசடி', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'diskord-ticket-support.example/verify',
+      amount: '₹2,500',
+      sender: 'Steamm',
+      person: {
+        en: 'Kabir_GG (Friend)',
+        hi: 'Kabir_GG (मित्र)', /* [TRANSLATOR_CHECK] */
+        ta: 'Kabir_GG (நண்பர்)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'GuildChat',
+      offer: {
+        en: 'illegal card top-up',
+        hi: 'अवैध कार्ड टॉप-अप', /* [TRANSLATOR_CHECK] */
+        ta: 'சட்டவிரோத கார்டு டாப்-அப்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'playvault-ban-appeal.example',
+      amount: '₹4,000',
+      sender: 'PlayVault',
+      person: {
+        en: 'ArjunX (Squad Mate)',
+        hi: 'ArjunX (स्क्वाड साथी)', /* [TRANSLATOR_CHECK] */
+        ta: 'ArjunX (நண்பர்)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p3_dm',
+    steps: {
+      s_p3_dm: {
+        uiType: 'discord_accidental_report_dm',
+        prompt: {
+          en: 'A friend on {{brand}} says they accidentally mass-reported your {{sender}} account and tells you to message a support mod before a 2-hour ban. What now?',
+          hi: '{{brand}} पर एक दोस्त कहता है कि उसने गलती से तुम्हारा {{sender}} अकाउंट रिपोर्ट कर दिया है और 2 घंटे में बैन से बचने के लिए मॉड को DM करने को कहता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: '{{brand}}-ல் நண்பர் உங்கள் {{sender}} கணக்கைத் தவறாகப் புகாரளித்ததாகவும் 2 மணி நேரத்தில் தடையைத் தவிர்க்க Mod-க்கு DM செய்யவும் சொல்கிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p3_friend',
+            flagId: 'rf_p3_friend_report',
+            label: {
+              en: 'Panic story from compromised friend account',
+              hi: 'हैक किए गए मित्र खाते से डर फैलाने वाली कहानी', /* [TRANSLATOR_CHECK] */
+              ta: 'ஹேக் ஆன நண்பர் கணக்கிலிருந்து பீதிச் செய்தி', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Hackers hijack one gamer and blast this exact "accidental report" script to everyone on their friends list.',
+              hi: 'हैकर्स एक गेमर का अकाउंट कब्ज़े में लेकर उसके सभी दोस्तों को यही "गलती से रिपोर्ट" स्क्रिप्ट भेजते हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'ஒருவரின் கணக்கைக் கைப்பற்றிய பின் எல்லா நண்பர்களுக்கும் இதே செய்தியை அனுப்புகிறார்கள்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p3_mod',
+            flagId: 'rf_p3_fake_mod',
+            label: {
+              en: 'DM @Support_Admin_Review / {{url}}',
+              hi: 'अनौपचारिक मॉड हैंडल / {{url}}', /* [TRANSLATOR_CHECK] */
+              ta: 'Mod DM / {{url}}', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Real moderation teams handle appeals inside official account support portals, not random DM handles.',
+              hi: 'असली सपोर्ट टीमें किसी भी बैन अपील को आधिकारिक सहायता पोर्टल पर ही देखती हैं, अनौपचारिक DM पर नहीं।', /* [TRANSLATOR_CHECK] */
+              ta: 'உண்மையான ஆதரவுக் குழுக்கள் அதிகாரப்பூர்வ உதவிப் பக்கத்தில் மட்டுமே விசாரணை நடத்தும், DM-ல் அல்ல.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp3_dm_mod',
+            label: {
+              en: 'Open the ticket link / message @Support_Admin_Review to save your inventory',
+              hi: 'अपनी गेम इन्वेंटरी बचाने के लिए टिकट लिंक खोलें / मॉड को मैसेज करें', /* [TRANSLATOR_CHECK] */
+              ta: 'உங்கள் கணக்கைக் காக்க Mod-க்கு DM செய்து லிங்கைத் திறக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p3_qr',
+          },
+          {
+            id: 'cp3_check_official',
+            label: {
+              en: 'Call/text your friend elsewhere (their account may be hacked) and check {{sender}} Support directly',
+              hi: 'दोस्त को फोन/WhatsApp पर जाँचें (उसका अकाउंट हैक हो सकता है) और सीधे {{sender}} सपोर्ट खोलें', /* [TRANSLATOR_CHECK] */
+              ta: 'நண்பருக்கு வேறு வழியில் அழைத்துச் சரிபார்த்து {{sender}} அதிகாரப்பூர்வ தளத்தைப் பாருங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p3_dm',
+              summary: {
+                en: 'Spot on. Checking with your friend outside the platform warns them early and keeps your gaming inventory locked down.',
+                hi: 'बिल्कुल सही। दोस्त से बाहर संपर्क करने पर उन्हें हैक का पता चल जाता है और आपका अकाउंट भी सुरक्षित रहता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'மிகச் சரியான செயல். நண்பருக்கு வெளியே தகவல் சொல்லி உங்கள் கணக்கையும் பாதுகாத்தீர்கள்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp3_ignore',
+            label: {
+              en: 'Ignore the message without replying',
+              hi: 'मैसेज को अनदेखा करें', /* [TRANSLATOR_CHECK] */
+              ta: 'செய்திக்குப் பதிலளிக்காமல் புறக்கணிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p3_dm',
+              summary: {
+                en: 'You dodged the hijack! Letting your friend know by phone/SMS also helps them recover their compromised account faster.',
+                hi: 'आप हैक होने से बच गए। दोस्त को फोन पर चेतावनी देना उन्हें भी अपना अकाउंट वापस पाने में मदद करता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'கணக்குத் திருட்டைத் தவிர்த்தீர்கள். நண்பரிடம் தொலைபேசியில் தெரிவிப்பது அவர்களுக்கும் உதவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+      s_p3_qr: {
+        uiType: 'discord_qr_login_approval',
+        prompt: {
+          en: 'The "Support Admin" sends a verification QR code and asks for a {{amount}} wallet code to confirm ownership. Look closely at the prompt before tapping!',
+          hi: '"सपोर्ट एडमिन" सत्यापन के नाम पर एक QR कोड भेजता है और {{amount}} का वॉलेट कोड माँगता है। टैप करने से पहले स्क्रीन ध्यान से देखें!', /* [TRANSLATOR_CHECK] */
+          ta: 'அதிகாரி போல நடிப்பவர் சரிபார்ப்பு QR மற்றும் {{amount}} வாலட் கோட் கேட்கிறார். தட்டும் முன் திரையைப் பாருங்கள்!', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p3_qr',
+            flagId: 'rf_p3_qr_login',
+            label: {
+              en: 'QR Login Session Warning',
+              hi: 'QR लॉगिन सत्र की चेतावनी', /* [TRANSLATOR_CHECK] */
+              ta: 'QR உள்நுழைவு எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Scanning a QR code in your mobile app logs the attacker straight into an active session token, even if you have a strong password and 2FA.',
+              hi: 'मोबाइल ऐप से अनजान QR कोड स्कैन करने पर सामने वाले के ब्राउज़र में आपका लाइव सेशन लॉगिन हो जाता है, पासवर्ड और 2FA के बावजूद।', /* [TRANSLATOR_CHECK] */
+              ta: 'QR குறியீட்டை ஸ்கேன் செய்தால் கடவுச்சொல், 2FA இருந்தாலும் எதிராளி உங்கள் கணக்கில் உள்நுழைந்துவிடுவார்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p3_wallet',
+            flagId: 'rf_p3_wallet_codes',
+            label: {
+              en: '{{amount}} wallet code demand',
+              hi: '{{amount}} के वॉलेट कोड की माँग', /* [TRANSLATOR_CHECK] */
+              ta: '{{amount}} வாலட் கோட் கோரிக்கை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Genuine support agents do not require you to buy gift or wallet codes to verify an account.',
+              hi: 'असली कस्टमर सपोर्ट खाता सत्यापित करने के लिए गिफ्ट या वॉलेट कोड खरीदने को नहीं कहता।', /* [TRANSLATOR_CHECK] */
+              ta: 'கணக்கைச் சரிபார்க்க அதிகாரப்பூர்வ ஆதரவு வாலட் கோட் வாங்கச் சொல்லாது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp3_scan_qr',
+            label: {
+              en: 'Scan the QR code to finish ticket verification fast',
+              hi: 'टिकट सत्यापन जल्दी निपटाने के लिए QR कोड स्कैन करें', /* [TRANSLATOR_CHECK] */
+              ta: 'சரிபார்ப்பை முடிக்க உடனே QR குறியீட்டை ஸ்கேன் செய்யவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p3_qr',
+              summary: {
+                en: 'Scanning that QR handed over a live login token without needing your password. Now you know: QR prompts on chat apps authorize device logins, never "support tickets".',
+                hi: 'उस QR को स्कैन करते ही बिना पासवर्ड पूछे आपका लॉगिन टोकन हैकर के पास चला गया। आगे याद रखें: चैट ऐप में QR केवल नया डिवाइस लॉगिन करने के लिए होता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'அந்த QR குறியீட்டை ஸ்கேன் செய்ததன் மூலம் கடவுச்சொல் இல்லாமலேயே உள்நுழைவு அனுமதி போய்விட்டது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp3_cancel_only',
+            label: {
+              en: 'Decline the login prompt and block the ticket account',
+              hi: 'लॉगिन अनुरोध अस्वीकार करें और संदिग्ध खाते को ब्लॉक करें', /* [TRANSLATOR_CHECK] */
+              ta: 'உள்நுழைவை மறுத்துப் போலி கணக்கைத் தடுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p3_qr',
+              summary: {
+                en: 'Great catch stopping right before the QR scan! Reviewing active devices in settings and warning your friend makes your defense complete.',
+                hi: 'QR स्कैन से ठीक पहले रुककर आपने बचा लिया। सेटिंग्स में सक्रिय डिवाइस जाँचना और दोस्त को आगाह करना इसे पूरा करेगा।', /* [TRANSLATOR_CHECK] */
+                ta: 'QR ஸ்கேன் செய்யாமல் நிறுத்தியது சிறப்பு. அமைப்புகளில் சாதனங்களைச் சரிபார்ப்பது கூடுதல் பாதுகாப்பு.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp3_decline_audit',
+            label: {
+              en: 'Decline QR, check Settings > Devices to log out unknown sessions, and warn your friend',
+              hi: 'QR अस्वीकार करें, Settings > Devices में अज्ञात सत्र हटाएँ और दोस्त को फोन करें', /* [TRANSLATOR_CHECK] */
+              ta: 'QR-ஐ மறுத்து, Settings > Devices-ல் தெரியாத அமர்வுகளை நீக்கி நண்பருக்கும் தெரிவிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p3_qr',
+              summary: {
+                en: 'Textbook defense. You recognized non-password QR token hijacking, audited active devices, and helped contain the friend-list worm.',
+                hi: 'शानदार बचाव। आपने बिना-पासवर्ड वाले QR टोकन हमले को पहचान लिया और बाकी दोस्तों को भी बचाया।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறந்த பாதுகாப்பு. கடவுச்சொல் இல்லாத QR தாக்குதலை அடையாளம் கண்டு கணக்கையும் நண்பர்களையும் காத்தீர்கள்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p3_friend_report',
+        stepId: 's_p3_dm',
+        regionKey: 'rf_p3_friend_report',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 34 },
+        title: {
+          en: '"Accidental Mass-Report" Chain Script',
+          hi: '"गलती से रिपोर्ट कर दिया" चेन स्क्रिप्ट', /* [TRANSLATOR_CHECK] */
+          ta: '"தவறாகப் புகாரளித்தேன்" சங்கிலிச் செய்தி', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Even messages from real friend handles can be automated account-takeover lures if they urge immediate moderation contact.',
+          hi: 'सच्चे दोस्त के खाते से आने वाला संदेश भी हैक किया हुआ हो सकता है अगर वह तुरंत किसी मॉड से बात करने का दबाव डाले।', /* [TRANSLATOR_CHECK] */
+          ta: 'நண்பரின் உண்மையான கணக்கிலிருந்து வந்தாலும் உடனடி Mod தொடர்பு கேட்டால் எச்சரிக்கையாக இருக்க வேண்டும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p3_qr_login',
+        stepId: 's_p3_qr',
+        regionKey: 'rf_p3_qr_login',
+        fallbackRegion: { top: 38, left: 8, width: 84, height: 32 },
+        title: {
+          en: 'QR Login Token Exploitation',
+          hi: 'QR लॉगिन टोकन का दुरुपयोग', /* [TRANSLATOR_CHECK] */
+          ta: 'QR உள்நுழைவுத் திருட்டு', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'App QR scanners authorize live desktop browser logins directly, bypassing passwords and SMS codes.',
+          hi: 'चैट ऐप का QR स्कैनर पासवर्ड और 2FA के बिना सीधे सामने वाले डिवाइस को लॉगिन दे देता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'செயலி QR ஸ்கேன் கடவுச்சொல் மற்றும் 2FA இன்றி நேரடி உள்நுழைவு அனுமதியைக் கொடுத்துவிடும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p3_wallet_codes',
+        stepId: 's_p3_qr',
+        regionKey: 'rf_p3_wallet_codes',
+        fallbackRegion: { top: 72, left: 8, width: 84, height: 18 },
+        title: {
+          en: 'Gift / Wallet Code Ownership Demand',
+          hi: 'वॉलेट/गिफ्ट कोड खरीदने की माँग', /* [TRANSLATOR_CHECK] */
+          ta: 'வாலட் கோட் கோரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Unrecoverable gift cards or wallet top-ups are classic extortion currency.',
+          hi: 'गिफ्ट कार्ड या वॉलेट कोड भेजने के बाद वापस नहीं मिल सकते; यह सीधी ठगी है।', /* [TRANSLATOR_CHECK] */
+          ta: 'கிஃப்ட் கார்டு அல்லது வாலட் கோட்கள் அனுப்பப்பட்டால் திரும்பப் பெற முடியாது.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Hacked friend pushed urgent contact with a fake moderator DM within 2 hours.',
+          hi: 'दोस्त के हैक हुए खाते से 2 घंटे में बैन होने का डर दिखाकर नकली मॉड से बात करने को कहा गया।', /* [TRANSLATOR_CHECK] */
+          ta: 'ஹேக் ஆன நண்பரின் கணக்கு 2 மணி நேரத் தடையைக் காட்டிப் போலி Mod-ஐத் தொடர்பு கொள்ளச் சொன்னது.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Verification QR prompt actually requested full session approval on an unknown Chrome device.',
+          hi: 'सत्यापन QR असल में किसी अज्ञात Chrome ब्राउज़र पर पूरा लॉगिन सेशन चालू कर रहा था।', /* [TRANSLATOR_CHECK] */
+          ta: 'சரிபார்ப்பு QR உண்மையில் தெரியாத Chrome உலாவியில் முழு உள்நுழைவு அனுமதியைக் கோரியது.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Never scan QR codes sent in DMs for "verification"; revoke unknown sessions in account Settings and report extortion demands on 1930 / cybercrime.gov.in.',
+        hi: 'सत्यापन के नाम पर DM में आए किसी QR कोड को स्कैन न करें; सेटिंग्स से अज्ञात लॉगिन हटाएँ और पैसे की ठगी पर 1930 / cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'சரிபார்ப்புக்காக DM-ல் வரும் QR-ஐ ஸ்கேன் செய்யாதீர்கள்; அமைப்புகளில் அமர்வை நீக்கி 1930 / cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'Security Pattern',
+        label: {
+          en: 'Discord QR Token-Hijack & "Accidentally Reported" Phishing Campaign Patterns',
+          hi: 'Discord QR टोकन व "गलती से रिपोर्ट" फ़िशिंग अभियान पैटर्न', /* [TRANSLATOR_CHECK] */
+          ta: 'Discord QR டோக்கன் திருட்டு & போலிப் புகார் மோசடி முறை', /* [TRANSLATOR_CHECK] */
+        },
+        verificationNote: {
+          en: '[VERIFY PRIMARY SOURCE] Link local Indian Cyber Cell gaming/Discord bulletin if cited in workshops.',
+          hi: '[VERIFY PRIMARY SOURCE] कार्यशाला के लिए संबंधित भारतीय साइबर सेल बुलेटिन जोड़ें।', /* [TRANSLATOR_CHECK] */
+          ta: '[VERIFY PRIMARY SOURCE] உள்ளூர் சைபர் பிரிவு அறிக்கையை இணைக்கவும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+
+  // #9 BGMI/Free Fire Cheap UC, Account Trade & NCRP Bank-Freeze Chain (Tracks: Gaming & Discord / Social & creator)
+  {
+    id: 'scn_p4_bgmi_ncrp',
+    trackId: 'chats',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Someone wants to buy my game ID via UPI',
+      hi: 'कोई UPI से मेरी गेम ID खरीदना चाहता है',
+      ta: 'ஒருவர் UPI வழியாக என் கேம் ID-ஐ வாங்க விரும்புகிறார்',
+    },
+    courseModule: '12.2',
+    channel: 'social',
+    learningObjective: {
+      en: 'Avoid peer-to-peer game currency/ID UPI triangulation that triggers multi-layer NCRP bank account freezes.',
+      hi: 'सोशल मीडिया गेम करेंसी/ID डील में तीसरे पक्ष से UPI लेने से बचें, जो NCRP बैंक खाता फ़्रीज़ की वजह बन सकता है।', /* [TRANSLATOR_CHECK] */
+      ta: 'சமூக ஊடக விளையாட்டு ID/நாணய பரிமாற்றத்தில் மூன்றாம் நபர் UPI பெறுவதைத் தவிர்க்கவும்; இது NCRP வங்கிக் கணக்கு முடக்கத்திற்கு வழிவகுக்கும்.', /* [TRANSLATOR_CHECK] */
+    },
+    deviceVariants: {
+      android: { contextLabel: 'Social DM + Bank SMS', headerTitle: 'InstaGramm' },
+      iphone: { contextLabel: 'iOS Social DM + UPI Notice', headerTitle: 'InstaGramm' },
+      tablet: { contextLabel: 'Tablet Social DM', headerTitle: 'InstaGramm' },
+      laptop: { contextLabel: 'Desktop Social Web', headerTitle: 'InstaGramm Web' },
+    },
+    base: {
+      brand: 'InstaGramm',
+      offer: {
+        en: 'Buying Mythic BattleZone ID + 4,000 UC bundle',
+        hi: 'मिथिक BattleZone ID और 4,000 UC डील', /* [TRANSLATOR_CHECK] */
+        ta: 'BattleZone கணக்கு & 4,000 UC ஒப்பந்தம்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'Forward ₹3,000 back to @deal_escrow',
+      amount: '₹8,500',
+      sender: 'BattleZone ID',
+      person: {
+        en: 'Vikram_Trades_IN',
+        hi: 'Vikram_Trades_IN', /* [TRANSLATOR_CHECK] */
+        ta: 'Vikram_Trades_IN', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'SnapReel',
+      offer: {
+        en: 'Discounted Concert Pass & SquadRoyale Diamonds Trade',
+        hi: 'सस्ते कॉन्सर्ट पास व SquadRoyale डायमंड्स डील', /* [TRANSLATOR_CHECK] */
+        ta: 'தள்ளுபடி கச்சேரி டிக்கெட் & SquadRoyale டீல்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'Keep ₹1,500, split ₹5,000 onward',
+      amount: '₹6,500',
+      sender: 'SquadRoyale ID',
+      person: {
+        en: 'Ritik_Deals99',
+        hi: 'Ritik_Deals99', /* [TRANSLATOR_CHECK] */
+        ta: 'Ritik_Deals99', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p4_dm',
+    steps: {
+      s_p4_dm: {
+        uiType: 'insta_gaming_trade_dm',
+        prompt: {
+          en: 'An {{brand}} page offers to pay {{amount}} for your spare {{sender}} (or split a deal) using a "client’s UPI" straight into your/your parent’s account. What do you do?',
+          hi: '{{brand}} पेज आपके {{sender}} के बदले "किसी क्लाइंट के UPI" से सीधे आपके या माता-पिता के खाते में {{amount}} भेजने व हिस्सा आगे भेजने को कहता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: '{{brand}} பக்கம் "வாடிக்கையாளர் UPI" மூலம் உங்கள்/பெற்றோர் கணக்கில் {{amount}} அனுப்பி மீதியை வேறு கணக்கிற்கு அனுப்பச் சொல்கிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p4_deal',
+            flagId: 'rf_p4_cheap_deal',
+            label: {
+              en: 'Informal social-media ID / UC trade',
+              hi: 'सोशल मीडिया DM पर अनौपचारिक ID / करेंसी डील', /* [TRANSLATOR_CHECK] */
+              ta: 'சமூக ஊடக DM-ல் அதிகாரப்பூர்வமற்ற ID வர்த்தகம்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Overpriced peer trades and discounted UC deals bypass official stores with zero buyer or seller protection.',
+              hi: 'आधिकारिक ऐप स्टोर से बाहर गेम ID या सस्ते UC खरीदना-बेचना किसी सुरक्षा के बिना बड़े जोखिम से भरा होता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'அதிகாரப்பூர்வ தளத்திற்கு வெளியே விளையாட்டு ID/UC பரிமாற்றம் எவ்விதப் பாதுகாப்பும் இல்லாதது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p4_third',
+            flagId: 'rf_p4_third_party_upi',
+            label: {
+              en: 'Third-party UPI split / forward instruction',
+              hi: 'तीसरे व्यक्ति से UPI लेकर हिस्सा आगे भेजना', /* [TRANSLATOR_CHECK] */
+              ta: 'மூன்றாம் நபர் UPI வரவைப் பிரித்து அனுப்பக் கோரிக்கை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Scammers often send money from another fraud victim straight into your bank so your account appears in the dispute trail.',
+              hi: 'ठग अक्सर किसी अन्य पीड़ित से सीधे आपके खाते में पैसे डलवाते हैं ताकि शिकायत होने पर आपका खाता ट्रेल में आ जाए।', /* [TRANSLATOR_CHECK] */
+              ta: 'வேறொரு மோசடிப் பாதிக்கப்பட்டவரிடமிருந்து உங்கள் கணக்கிற்குப் பணம் அனுப்பிப் புகார் பாதையில் சிக்க வைப்பார்கள்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp4_share_upi',
+            label: {
+              en: 'Share your/parent UPI ID to receive the client payment first',
+              hi: 'पैसे पहले आ रहे हैं सोचकर अपना या माता-पिता का UPI ID दे दें', /* [TRANSLATOR_CHECK] */
+              ta: 'பணம் முதலில் வருகிறது என உங்கள்/பெற்றோர் UPI ID-ஐப் பகிருங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p4_freeze',
+          },
+          {
+            id: 'cp4_refuse_trade',
+            label: {
+              en: 'Refuse third-party UPI splits completely and stick strictly to official in-game stores',
+              hi: 'तीसरे पक्ष के UPI लेनदेन से साफ़ मना करें और केवल आधिकारिक गेम स्टोर का उपयोग करें', /* [TRANSLATOR_CHECK] */
+              ta: 'மூன்றாம் நபர் UPI பரிமாற்றத்தை முழுமையாக மறுத்து அதிகாரப்பூர்வ விளையாட்டு ஸ்டோரை மட்டும் பயன்படுத்துங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p4_dm',
+              summary: {
+                en: 'Smart prevention. Refusing third-party UPI routing protects both your own account and your family’s bank accounts from multi-layer freezes.',
+                hi: 'सही बचाव। तीसरे व्यक्ति का UPI पैसा स्वीकार न करने से आपका और परिवार का बैंक खाता फ़्रीज़ होने से बचता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறந்த தடுப்பு. மூன்றாம் நபர் UPI பணத்தை மறுத்ததால் உங்கள் மற்றும் குடும்ப வங்கிக் கணக்கு பாதுகாக்கப்பட்டது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp4_walk_away',
+            label: {
+              en: 'Close the chat without sharing UPI',
+              hi: 'UPI दिए बिना चैट बंद कर दें', /* [TRANSLATOR_CHECK] */
+              ta: 'UPI பகிராமல் அரட்டையை மூடுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p4_dm',
+              summary: {
+                en: 'You kept your bank details safe! Remember: never forward or split incoming transfers from strangers on behalf of online traders.',
+                hi: 'आपने अपनी बैंक जानकारी बचा ली। याद रखें, किसी अनजान तीसरे व्यक्ति से आए पैसे को कभी आगे न भेजें।', /* [TRANSLATOR_CHECK] */
+                ta: 'உங்கள் வங்கி விவரத்தைக் காத்தீர்கள். அறிமுகமில்லாத நபரிடமிருந்து வரும் பணத்தை ஒருபோதும் பிரித்து அனுப்பாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+      s_p4_freeze: {
+        uiType: 'upi_credit_ncrp_notice',
+        prompt: {
+          en: '{{amount}} arrived from an unknown name ({{person}}), and now the trader tells you to "{{url}}". Look at the bank alert below. What should you do?',
+          hi: 'किसी अनजान नाम ({{person}}) से {{amount}} आ गए और अब डीलर "{{url}}" कह रहा है। नीचे बैंक सूचना देखें, अब आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத நபரிடமிருந்து ({{person}}) {{amount}} வந்துள்ளது, இப்போது "{{url}}" எனக் கேட்கிறார்கள். கீழுள்ள வங்கி எச்சரிக்கையைப் பார்த்து முடிவு செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p4_credit',
+            flagId: 'rf_p4_stranger_credit',
+            label: {
+              en: 'Unrelated stranger credit & split demand',
+              hi: 'तीसरे अज्ञात व्यक्ति से पैसा आना और आगे भेजने की माँग', /* [TRANSLATOR_CHECK] */
+              ta: 'தெரியாத நபரின் பண வரவு & பிரித்து அனுப்பக் கோரிக்கை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Forwarding part of an unverified credit turns your account into Layer 2 in a scam payout chain.',
+              hi: 'अनजान पैसे का हिस्सा आगे भेजने से आपका खाता ठगी की मनी-ट्रेल के लेयर 2 में जुड़ जाता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'தெரியாத பணத்தைப் பிரித்து அனுப்பினால் உங்கள் கணக்கும் மோசடிப் பணப் பாதையில் Layer 2-ஆக மாறும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p4_freeze',
+            flagId: 'rf_p4_ncrp_freeze',
+            label: {
+              en: 'NCRP / Cyber Cell Debit-Freeze Risk',
+              hi: 'NCRP / Cyber Cell डेबिट फ़्रीज़ जोखिम', /* [TRANSLATOR_CHECK] */
+              ta: 'NCRP / சைபர் பிரிவு வங்கிக் கணக்கு முடக்க அபாயம்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'When the original victim files a 1930/NCRP complaint, banks may freeze or put a lien on downstream accounts until cleared with an NOC.',
+              hi: 'मूल पीड़ित द्वारा 1930/NCRP शिकायत करने पर जांच पूरी होने व NOC मिलने तक नीचे के खातों पर लियन/फ़्रीज़ लग सकता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'பாதிக்கப்பட்டவர் 1930-ல் புகாரளித்தால், சைபர் பிரிவு NOC வழங்கும் வரை கீழ்நிலை வங்கிக் கணக்குகள் முடக்கப்படலாம்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp4_forward_split',
+            label: {
+              en: 'Forward the remaining split now so the trader doesn’t block you',
+              hi: 'डीलर नाराज़ न हो इसलिए बाकी हिस्सा अभी आगे भेज दें', /* [TRANSLATOR_CHECK] */
+              ta: 'வர்த்தகர் தடுக்காமல் இருக்க மீதிப் பணத்தை இப்போதே அனுப்பிவிடுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p4_freeze',
+              summary: {
+                en: 'Moving those funds forward completes the laundering hop, leaving your family’s bank account exposed to NCRP liens while the scammer disappears with the cash.',
+                hi: 'पैसे आगे भेजते ही ठगी की कड़ी पूरी हो जाती है और मूल शिकायत होने पर आपका या परिवार का खाता फ़्रीज़ में फँस सकता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'பணத்தை முன்னோக்கி அனுப்பியதால் புகார் வரும்போது உங்கள் குடும்ப வங்கிக் கணக்கு முடக்கத்தில் சிக்கக்கூடும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp4_hold_bank',
+            label: {
+              en: 'Do not forward a rupee; inform your bank branch / report on 1930 with screenshots immediately',
+              hi: 'एक भी रुपया आगे न भेजें; स्क्रीनशॉट के साथ तुरंत बैंक शाखा व 1930 / cybercrime.gov.in को सूचित करें', /* [TRANSLATOR_CHECK] */
+              ta: 'ஒரு ரூபாய் கூட அனுப்பாதீர்கள்; ஆதாரங்களுடன் உடனே வங்கிக் கிளை மற்றும் 1930 / cybercrime.gov.in-க்குத் தெரிவிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p4_freeze',
+              summary: {
+                en: 'Proactive recovery! Refusing to forward disputed funds and alerting your bank + 1930 creates an immediate record showing good faith.',
+                hi: 'समझदारी भरा कदम। संदिग्ध राशि आगे न भेजकर बैंक और 1930 को सूचित करने से आपका रिकॉर्ड साफ़ रहता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறந்த செயல். சந்தேகத் தொகையை அனுப்பாமல் வங்கி மற்றும் 1930-ல் தெரிவித்தது உங்கள் தரப்பை வலுப்படுத்தும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp4_stop_no_report',
+            label: {
+              en: 'Stop the trade and do not forward anything',
+              hi: 'डील वहीं रोकें और आगे कुछ न भेजें', /* [TRANSLATOR_CHECK] */
+              ta: 'வர்த்தகத்தை நிறுத்திவிட்டு எதையும் அனுப்பாதீர்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p4_freeze',
+              summary: {
+                en: 'Good stop. Keeping those disputed rupees untouched avoids acting as a money mule, and reporting the DM plus informing your bank prevents sudden surprises.',
+                hi: 'अच्छा बचाव। संदिग्ध रकम को न छूने से आप म्यूल बनने से बचे। बैंक व 1930 को बताना भी ज़रूरी है।', /* [TRANSLATOR_CHECK] */
+                ta: 'நல்ல நிறுத்தம். பணத்தை அனுப்பாததால் மியூல் ஆவதைத் தவிர்த்தீர்கள். வங்கிக்கும் தகவல் சொல்வது நல்லது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p4_cheap_deal',
+        stepId: 's_p4_dm',
+        regionKey: 'rf_p4_cheap_deal',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 26 },
+        title: {
+          en: 'Unofficial Social-Media Gaming / Ticket Trades',
+          hi: 'सोशल मीडिया पर अनौपचारिक गेम करेंसी/ID डील', /* [TRANSLATOR_CHECK] */
+          ta: 'அதிகாரப்பூர்வமற்ற விளையாட்டு ID/நாணய வர்த்தகம்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Third-party UC, diamond, account, and concert-pass trades carry high fraud and NCRP chain risk.',
+          hi: 'तीसरे पक्ष के ज़रिए गेम ID, UC या टिकट खरीदना-बेचना अक्सर धोखाधड़ी चेन से जुड़ा होता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'மூன்றாம் தரப்பு விளையாட்டு ID/UC வர்த்தகம் மோசடிச் சங்கிலிகளில் சிக்க வைக்கிறது.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p4_third_party_upi',
+        stepId: 's_p4_dm',
+        regionKey: 'rf_p4_third_party_upi',
+        fallbackRegion: { top: 48, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Triangulated Stranger UPI Payment',
+          hi: 'तीसरे अज्ञात व्यक्ति से आने वाला UPI पैसा', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத மூன்றாம் நபர் UPI பணம்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Scammers route another victim’s money through your UPI so your account sits inside the complaint trail.',
+          hi: 'ठग दूसरे पीड़ित का पैसा आपके UPI में भिजवाते हैं ताकि शिकायत दर्ज होने पर आपका खाता फँसे।', /* [TRANSLATOR_CHECK] */
+          ta: 'வேறொரு பாதிக்கப்பட்டவரின் பணத்தை உங்கள் UPI வழியாக அனுப்பிப் புகாரில் சிக்க வைப்பார்கள்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p4_ncrp_freeze',
+        stepId: 's_p4_freeze',
+        regionKey: 'rf_p4_ncrp_freeze',
+        fallbackRegion: { top: 55, left: 8, width: 84, height: 36 },
+        title: {
+          en: 'Downstream Bank Account Lien / Freeze',
+          hi: 'लेनदेन कड़ी से बैंक खाते पर लियन / फ़्रीज़', /* [TRANSLATOR_CHECK] */
+          ta: 'பரிவர்த்தனை சங்கிலியால் வங்கிக் கணக்கு முடக்கம்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Downstream accounts touching reported scam funds can face liens or debit freezes until Cyber Cell verification.',
+          hi: 'रिपोर्ट हुए फ्रॉड के पैसों को छूने वाले निचले खातों पर जाँच पूरी होने तक बैंक लियन लग सकता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'புகாரளிக்கப்பட்ட பணம் வந்த கணக்குகள் சைபர் பிரிவு சரிபார்க்கும் வரை முடக்கப்படலாம்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Online trader insisted on sending a stranger’s payment into your/your parent’s UPI and splitting part forward.',
+          hi: 'डीलर ने किसी तीसरे अज्ञात व्यक्ति का पैसा आपके UPI पर मँगवाकर हिस्सा आगे भेजने को कहा।', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத நபரின் பணத்தை உங்கள் UPI-க்கு அனுப்பிப் பிரித்து அனுப்பச் சொன்னார்கள்.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Accepting or forwarding disputed funds links innocent accounts into NCRP complaint chains.',
+          hi: 'विवादित पैसा लेने या आगे भेजने से निर्दोष खाते भी NCRP शिकायत की कड़ी में आ जाते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'சந்தேகப் பணத்தை ஏற்பதும் அனுப்புவதும் அப்பாவி கணக்குகளையும் NCRP புகாரில் இணைத்துவிடும்.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Never accept or forward mystery third-party UPI transfers; if frozen innocently, collect the NCRP ACK/branch notice, preserve chats, and contact the investigating Cyber Cell rather than paying middlemen.',
+        hi: 'तीसरे व्यक्ति से आने वाले अज्ञात UPI को कभी स्वीकार/आगे न भेजें; यदि खाता गलती से फ़्रीज़ हो तो बैंक से NCRP ACK नंबर लेकर असली साइबर सेल में प्रमाण दें।', /* [TRANSLATOR_CHECK] */
+        ta: 'தெரியாத மூன்றாம் நபர் UPI-ஐ ஏற்காதீர்கள்; தவறாக முடக்கப்பட்டால் வங்கியிலிருந்து NCRP ACK எண் பெற்று சைபர் பிரிவில் ஆதாரம் சமர்ப்பிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'Advisory',
+        label: {
+          en: 'I4C / Indian Cyber Cell Patterns on Gaming Trade Triangulation & NCRP Bank Liens',
+          hi: 'गेम ट्रेड त्रिकोणीय लेनदेन व NCRP बैंक लियन पैटर्न', /* [TRANSLATOR_CHECK] */
+          ta: 'விளையாட்டு வர்த்தகப் பணச் சங்கிலி & NCRP வங்கி முடக்க முறைகள்', /* [TRANSLATOR_CHECK] */
+        },
+        verificationNote: {
+          en: '[VERIFY PRIMARY SOURCE] Confirm specific CFCFRMS Layer 1→2→3 lien circulars & high-court unfreeze guidelines prior to public release.',
+          hi: '[VERIFY PRIMARY SOURCE] CFCFRMS लेयर 1→2→3 बैंक लियन परिपत्र प्रकाशन से पहले सत्यापित करें।', /* [TRANSLATOR_CHECK] */
+          ta: '[VERIFY PRIMARY SOURCE] CFCFRMS லேயர் 1→2→3 விவரங்களைச் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+
+  // #13 Malicious AI/Web3 Interview Coding Test Repo (Track: Campus, dev & career)
+  {
+    id: 'scn_p5_dev_repo',
+    trackId: 'careers',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Startup CTO sent a 1-hour repo coding test',
+      hi: 'स्टार्टअप CTO ने 1 घंटे का रिपो कोडिंग टेस्ट भेजा',
+      ta: 'ஸ்டார்ட்அப் CTO 1 மணி நேர குறியீட்டுத் தேர்வு அனுப்பினார்',
+    },
+    courseModule: '13.1',
+    channel: 'repo',
+    learningObjective: {
+      en: 'Audit take-home coding test repositories in an isolated sandbox before trusting workspace tasks or npm hooks.',
+      hi: 'कोडिंग टेस्ट रिपॉज़िटरी में npm हुक्स या VS Code टास्क चलाने से पहले सुरक्षित सैंडबॉक्स में कोड जाँचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'நேர்காணல் குறியீட்டுக் களஞ்சியத்தை உங்கள் முதன்மை கணினியில் இயக்கும் முன் தனிமைப்படுத்தப்பட்ட சூழலில் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+    },
+    deviceVariants: {
+      android: { contextLabel: 'Mobile DM + Code Viewer', headerTitle: 'LinkedPro' },
+      iphone: { contextLabel: 'iOS DM + Code Preview', headerTitle: 'LinkedPro' },
+      tablet: { contextLabel: 'Tablet IDE Preview', headerTitle: 'LinkedPro + Repo' },
+      laptop: { contextLabel: 'Desktop IDE Workspace', headerTitle: 'Dev Repo Review' },
+    },
+    base: {
+      brand: 'LinkedPro',
+      offer: {
+        en: 'AI & Web3 Founding Engineer Remote Interview',
+        hi: 'AI और Web3 इंजीनियर रिमोट इंटरव्यू', /* [TRANSLATOR_CHECK] */
+        ta: 'AI & Web3 பொறியாளர் தொலைநிலை நேர்காணல்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'gitcode-demo.example/team/starter-v2',
+      amount: '₹1,40,000/month',
+      sender: 'team-hiring-org',
+      person: {
+        en: 'Siddharth Rao (Founding CTO)',
+        hi: 'सिद्धार्थ राव (CTO)', /* [TRANSLATOR_CHECK] */
+        ta: 'சித்தார்த் ராவ் (CTO)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'RecruiterDesk',
+      offer: {
+        en: 'Full-Stack LLM Agent Intern Test Task',
+        hi: 'फ़ुल-स्टैक LLM एजेंट इंटर्न टेस्ट कार्य', /* [TRANSLATOR_CHECK] */
+        ta: 'Full-Stack LLM பயிற்சி சோதனைப் பணி', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'codehub-eval.example/stealth/next-task',
+      amount: '₹85,000/month',
+      sender: 'stealth-ai-eval',
+      person: {
+        en: 'Devika Nair (Tech Lead)',
+        hi: 'देविका नायर (टेक लीड)', /* [TRANSLATOR_CHECK] */
+        ta: 'தேவிகா நாயர் (டெக் லீட்)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p5_dm',
+    steps: {
+      s_p5_dm: {
+        uiType: 'dev_linkedin_repo_dm',
+        prompt: {
+          en: 'A recruiter offers {{amount}} for a remote {{offer}} and insists you clone {{url}} and run "npm install" right away on your main laptop. What do you do?',
+          hi: 'एक रिक्रूटर {{amount}} सैलरी वाली {{offer}} के लिए {{url}} क्लोन करके तुरंत मुख्य लैपटॉप पर "npm install" चलाने को कहता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: '{{amount}} சம்பளத்தில் {{offer}}-க்கு {{url}} குறியீட்டை உடனே உங்கள் முதன்மை மடிக்கணினியில் கிளோன் செய்து "npm install" இயக்கச் சொல்கிறார்கள். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p5_urgency',
+            flagId: 'rf_p5_urgency_hook',
+            label: {
+              en: 'High pay + 90-minute coding deadline',
+              hi: 'बड़ी सैलरी और 90 मिनट की जल्दबाज़ी', /* [TRANSLATOR_CHECK] */
+              ta: 'அதிக சம்பளம் & 90 நிமிட அவசரம்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Artificial time pressure makes developers skip reading package scripts before installing dependencies.',
+              hi: 'समय की कमी का दबाव बनाकर डेवलपर्स को बिना कोड पढ़े ही पैकेज इंस्टॉल करने के लिए उकसाया जाता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'குறுகிய நேர அழுத்தம் பொறியாளர்களைக் குறியீட்டைப் படிக்காமல் இயக்கத் தூண்டுகிறது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p5_run',
+            flagId: 'rf_p5_run_locally',
+            label: {
+              en: 'Run "npm install" locally right now ({{url}})',
+              hi: 'तुरंत मुख्य लैपटॉप पर "npm install" चलाने की ज़िद', /* [TRANSLATOR_CHECK] */
+              ta: 'நேரடியாக முதன்மை கணினியில் "npm install" இயக்க வலியுறுத்தல்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Running untrusted install scripts directly on a daily-driver laptop exposes browser cookies, .env secrets, and wallet extensions.',
+              hi: 'अविश्वसनीय रिपॉज़िटरी को अपने मुख्य सिस्टम पर चलाने से .env कुंजियाँ, ब्राउज़र कुकीज़ और वॉलेट डेटा खतरे में पड़ सकते हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'நம்பத்தகாத குறியீட்டை உங்கள் தினசரி கணினியில் இயக்குவது .env சாவிகள் மற்றும் உலாவித் தரவை ஆபத்தில் ஆழ்த்தும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp5_clone_inspect',
+            label: {
+              en: 'Open package.json and .vscode/tasks.json in a read-only viewer first (without installing)',
+              hi: 'कुछ इंस्टॉल किए बिना पहले रीड-ओनली व्यू में package.json और .vscode/tasks.json जाँचें', /* [TRANSLATOR_CHECK] */
+              ta: 'எதையும் நிறுவாமல் முதலில் package.json மற்றும் .vscode/tasks.json கோப்புகளைப் பார்வையிடுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p5_viewer',
+          },
+          {
+            id: 'cp5_sandbox',
+            label: {
+              en: 'Inspect config files read-only first, and run untrusted interview repos only in a throwaway VM/container',
+              hi: 'पहले फ़ाइलें रीड-ओनली देखें, और अनजान टेस्ट कोड को केवल अलग VM या कंटेनर में चलाएँ', /* [TRANSLATOR_CHECK] */
+              ta: 'முதலில் கோப்புகளைப் படித்துவிட்டு, நம்பத்தகாத சோதனைக் குறியீட்டைத் தனி VM/கன்டெய்னரில் மட்டுமே இயக்குங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p5_dm',
+              summary: {
+                en: 'Pro engineering habit! Auditing scripts statically and isolating unknown repos inside an empty VM/container keeps credentials safe.',
+                hi: 'बेहतरीन इंजीनियरिंग आदत। अज्ञात कोड को हमेशा मुख्य सिस्टम से अलग वर्चुअल मशीन या कंटेनर में चलाना सबसे सुरक्षित है।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறந்த பொறியியல் பழக்கம். தனி VM/கன்டெய்னரில் சோதனை செய்வது உங்கள் கணினியைப் பாதுகாக்கும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp5_skip',
+            label: {
+              en: 'Decline the hurried test since the company and repo cannot be verified',
+              hi: 'कंपनी व कोड की पुष्टि न होने पर जल्दबाज़ी वाला टेस्ट छोड़ दें', /* [TRANSLATOR_CHECK] */
+              ta: 'நிறுவனத்தை உறுதிப்படுத்த முடியாததால் அவசர சோதனையைத் தவிர்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p5_dm',
+              summary: {
+                en: 'Safe choice. Avoiding unverified repos kept your laptop clean, and checking scripts or using an isolated VM lets you inspect safely too.',
+                hi: 'सुरक्षित निर्णय। अनजान रिपॉज़िटरी न चलाने से आपका लैपटॉप सुरक्षित रहा।', /* [TRANSLATOR_CHECK] */
+                ta: 'பாதுகாப்பான தேர்வு. சரிபார்க்காத குறியீட்டைத் தவிர்த்ததால் கணினி பாதுகாக்கப்பட்டது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+      s_p5_viewer: {
+        uiType: 'repo_package_viewer',
+        prompt: {
+          en: 'In the read-only preview (harmless placeholder stand-in below), you notice a "postinstall" script and ".vscode/tasks.json" folderOpen trigger. What do you do?',
+          hi: 'रीड-ओनली प्रीव्यू में आपको "postinstall" स्क्रिप्ट और ".vscode/tasks.json" में "folderOpen" ऑटो-ट्रिगर दिखता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'கோப்புப் பார்வையில் "postinstall" நிரலும் ".vscode/tasks.json" folderOpen தூண்டலும் இருப்பதைப் பார்க்கிறீர்கள். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p5_post',
+            flagId: 'rf_p5_postinstall',
+            label: {
+              en: 'Hidden "postinstall" lifecycle hook',
+              hi: 'छिपा हुआ "postinstall" स्क्रिप्ट हुक', /* [TRANSLATOR_CHECK] */
+              ta: 'மறைக்கப்பட்ட "postinstall" நிரல்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Scripts under "preinstall" or "postinstall" execute automatically during npm install even before you start coding.',
+              hi: '"preinstall" या "postinstall" स्क्रिप्ट्स आपके कोड खोलने से पहले ही npm install के समय अपने-आप चल जाती हैं।', /* [TRANSLATOR_CHECK] */
+              ta: '"postinstall" நிரல்கள் நீங்கள் குறியீட்டைத் தொடங்கும் முன்பே npm install-ன் போது தானாக இயங்கிவிடும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p5_task',
+            flagId: 'rf_p5_vscode_autostart',
+            label: {
+              en: 'VS Code "runOn: folderOpen" task',
+              hi: 'VS Code का "runOn: folderOpen" ऑटो टास्क', /* [TRANSLATOR_CHECK] */
+              ta: 'VS Code "runOn: folderOpen" தானியங்கிப் பணி', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Trusting an unknown IDE workspace with "runOn: folderOpen" lets tasks execute commands the moment a folder opens.',
+              hi: 'अज्ञात प्रोजेक्ट फ़ोल्डर को IDE में "Trust" करते ही folderOpen टास्क बैकग्राउंड में चल सकते हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'அறியாத கோப்புறையை IDE-ல் நம்பித் திறந்தால் folderOpen பணிகள் உடனே இயங்கத் தொடங்கும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp5_run_anyway',
+            label: {
+              en: 'Trust the folder and run "npm install" anyway so you pass the test',
+              hi: 'टेस्ट पूरा करने के लिए फ़ोल्डर को ट्रस्ट करके "npm install" चला दें', /* [TRANSLATOR_CHECK] */
+              ta: 'தேர்வில் தேர்ச்சி பெற நம்பி "npm install" இயக்கிவிடுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p5_viewer',
+              summary: {
+                en: 'In real Contagious Interview attacks, running those hooks silently steals .env keys, SSH credentials, browser cookies, and wallets. Checking in a VM avoids that completely.',
+                hi: 'असली हमलों में यह हुक चुपचाप .env कुंजियाँ, SSH और ब्राउज़र कुकीज़ चुरा सकता है। अब आप इस पैटर्न को आसानी से पकड़ लेंगे।', /* [TRANSLATOR_CHECK] */
+                ta: 'நிஜத் தாக்குதல்களில் இது .env சாவிகள், SSH மற்றும் உலாவித் தரவைத் திருடும். தனி VM பயன்படுத்துவதே பாதுகாப்பானது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp5_close_only',
+            label: {
+              en: 'Close the workspace immediately without running install or trusting it',
+              hi: 'बिना इंस्टॉल चलाए या ट्रस्ट किए तुरंत वर्कस्पेस बंद करें', /* [TRANSLATOR_CHECK] */
+              ta: 'நிறுவாமல் மற்றும் நம்பிக்கை அளிக்காமல் உடனே மூடுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p5_viewer',
+              summary: {
+                en: 'Nice catch! Not running install kept your system clean. Reporting the recruiter handle and repo helps protect fellow engineers.',
+                hi: 'अच्छी पकड़! इंस्टॉल न चलाने से सिस्टम सुरक्षित रहा। रिक्रूटर की रिपोर्ट करना अन्य डेवलपर्स को बचाता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'நல்ல கவனிப்பு! இயக்காமல் நிறுத்தியதால் கணினி தப்பியது. புகாரளிப்பது மற்றவர்களையும் காக்கும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp5_isolate_report',
+            label: {
+              en: 'Do not run on host; inspect inside an isolated sandbox and report the recruiter/repo',
+              hi: 'मुख्य सिस्टम पर न चलाएँ; केवल अलग सैंडबॉक्स में जाँचें और रिक्रूटर/रिपॉज़िटरी की रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'முதன்மை கணினியில் இயக்காமல் தனி சான்ட்பாக்ஸில் மட்டும் சரிபார்த்து, மோசடி கணக்கை புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p5_viewer',
+              summary: {
+                en: 'Outstanding defense. Catching automatic postinstall and folderOpen hooks before execution is top-tier developer hygiene.',
+                hi: 'उत्कृष्ट बचाव। चलने से पहले ही ऑटोमैटिक postinstall व folderOpen हुक्स पकड़ लेना सबसे सही तरीका है।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறந்த பாதுகாப்பு. தானியங்கி postinstall மற்றும் folderOpen தூண்டல்களை இயக்கும் முன்பே கண்டறிந்தீர்கள்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p5_urgency_hook',
+        stepId: 's_p5_dm',
+        regionKey: 'rf_p5_urgency_hook',
+        fallbackRegion: { top: 22, left: 6, width: 88, height: 28 },
+        title: {
+          en: 'Unsolicited High-Pay Test Under Tight Timer',
+          hi: 'कम समय में भारी सैलरी टेस्ट का दबाव', /* [TRANSLATOR_CHECK] */
+          ta: 'அதிக சம்பள ஆசை & நேர அழுத்தம்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Fake CTO interviews push steep deadlines so candidates execute code before auditing it.',
+          hi: 'नकली इंटरव्यू में कम समय की शर्त रखकर कोड जाँचने का मौका कम किया जाता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'போலி நேர்காணல்கள் குறியீட்டைச் சரிபார்க்க விடாமல் நேர அழுத்தத்தைக் கொடுக்கின்றன.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p5_postinstall',
+        stepId: 's_p5_viewer',
+        regionKey: 'rf_p5_postinstall',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 32 },
+        title: {
+          en: 'Unexpected "postinstall" Hook in Interview Repo',
+          hi: 'इंटरव्यू रिपॉज़िटरी में अनजान "postinstall" हुक', /* [TRANSLATOR_CHECK] */
+          ta: 'நேர்காணல் குறியீட்டில் எதிர்பாராத "postinstall" நிரல்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Take-home frontend/UI tests should not require opaque postinstall execution scripts.',
+          hi: 'सामान्य UI या कोडिंग टेस्ट में छिपे हुए postinstall स्क्रिप्ट की ज़रूरत नहीं होती।', /* [TRANSLATOR_CHECK] */
+          ta: 'சாதாரண குறியீட்டுத் தேர்வுகளுக்கு மறைக்கப்பட்ட postinstall நிரல்கள் தேவையில்லை.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p5_vscode_autostart',
+        stepId: 's_p5_viewer',
+        regionKey: 'rf_p5_vscode_autostart',
+        fallbackRegion: { top: 54, left: 6, width: 88, height: 28 },
+        title: {
+          en: 'Workspace "runOn: folderOpen" Task Trigger',
+          hi: 'वर्कस्पेस खुलते ही अपने-आप चलने वाला टास्क', /* [TRANSLATOR_CHECK] */
+          ta: 'கோப்புறையைத் திறந்தவுடன் தானாக இயங்கும் பணி', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'IDE auto-run configs can trigger commands immediately once workspace trust is granted.',
+          hi: 'फ़ोल्डर को ट्रस्ट देते ही ऐसे ऑटो टास्क बैकग्राउंड में कमांड चला सकते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'கோப்புறைக்கு நம்பிக்கை அளித்தவுடன் இது போன்ற பணிகள் தானாக இயங்கக்கூடும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Hurried remote CTO test urged running npm install directly on your main dev laptop.',
+          hi: 'जल्दबाज़ी वाले रिमोट टेस्ट में सीधे मुख्य लैपटॉप पर npm install चलाने को कहा गया।', /* [TRANSLATOR_CHECK] */
+          ta: 'அவசரத் தேர்வில் முதன்மை மடிக்கணினியிலேயே npm install இயக்க வற்புறுத்தப்பட்டது.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'package.json postinstall hooks and .vscode/tasks.json folderOpen triggers auto-execute before you run the app.',
+          hi: 'package.json का postinstall व .vscode/tasks.json का folderOpen ऐप चलाने से पहले ही ऑटो-एक्ज़ीक्यूट होते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'package.json postinstall மற்றும் .vscode/tasks.json folderOpen ஆகியவை தானாக இயங்குபவை.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Always keep Workspace Restricted Mode enabled initially, read package scripts statically, and run external interview repos inside an isolated VM/container.',
+        hi: 'अनजान प्रोजेक्ट हमेशा Restricted Mode में खोलें, package.json स्क्रिप्ट पढ़ें और टेस्ट कोड को केवल अलग VM या कंटेनर में चलाएँ।', /* [TRANSLATOR_CHECK] */
+        ta: 'தெரியாத கோப்புறைகளை Restricted Mode-ல் திறந்து, தனி VM/கன்டெய்னரில் மட்டுமே சோதனை செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'Threat Advisory',
+        label: {
+          en: '"Contagious Interview" / Malicious Developer Repository Threat Reports',
+          hi: '"Contagious Interview" / दुर्भावनापूर्ण डेवलपर टेस्ट रिपॉज़िटरी रिपोर्ट', /* [TRANSLATOR_CHECK] */
+          ta: '"Contagious Interview" / போலி நேர்காணல் குறியீட்டுத் தாக்குதல் அறிக்கைகள்', /* [TRANSLATOR_CHECK] */
+        },
+        verificationNote: {
+          en: '[VERIFY PRIMARY SOURCE] Reference specific CERT-In or industry threat-intel report citations for engineering workshops.',
+          hi: '[VERIFY PRIMARY SOURCE] इंजीनियरिंग कार्यशाला हेतु CERT-In या सुरक्षा रिपोर्ट संदर्भ जोड़ें।', /* [TRANSLATOR_CHECK] */
+          ta: '[VERIFY PRIMARY SOURCE] CERT-In அல்லது பாதுகாப்பு அறிக்கை ஆதாரத்தை இணைக்கவும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+
+  // #14 Predatory Journal / Fake Scholarship Deposit (Track: Campus, dev & career)
+  {
+    id: 'scn_p6_predatory_journal',
+    trackId: 'campus',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Email offers 48-hour indexed paper review',
+      hi: 'ईमेल में 48 घंटे में पेपर इंडेक्स करने का प्रस्ताव आया',
+      ta: 'மின்னஞ்சலில் 48 மணி நேரத்தில் ஆய்வுக் கட்டுரை மதிப்பாய்வு வாய்ப்பு',
+    },
+    courseModule: '14.1',
+    channel: 'email',
+    learningObjective: {
+      en: 'Verify journal indexing and scholarship notices on official databases before paying express processing fees.',
+      hi: 'त्वरित शुल्क देने से पहले आधिकारिक डेटाबेस या .gov.in/.edu.in पर जर्नल इंडेक्सिंग व स्कॉलरशिप की पुष्टि करें।', /* [TRANSLATOR_CHECK] */
+      ta: 'விரைவுக் கட்டணம் செலுத்தும் முன் அதிகாரப்பூர்வ தரவுத்தளங்களில் அல்லது .gov.in/.edu.in தளங்களில் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+    },
+    deviceVariants: {
+      android: { contextLabel: 'Mail App + Payment Page', headerTitle: 'CloudMail' },
+      iphone: { contextLabel: 'iOS Mail + Checkout', headerTitle: 'Mail' },
+      tablet: { contextLabel: 'Tablet Inbox', headerTitle: 'Academic Inbox' },
+      laptop: { contextLabel: 'Desktop Webmail', headerTitle: 'Webmail Inbox' },
+    },
+    base: {
+      brand: 'ScholarScope Mail',
+      offer: {
+        en: 'Accepted: Scopus Fast-Track Issue (Vol. 19)',
+        hi: 'स्वीकृत: Scopus फ़ास्ट-ट्रैक अंक (Vol. 19)', /* [TRANSLATOR_CHECK] */
+        ta: 'ஏற்கப்பட்டது: Scopus விரைவு இதழ் (Vol. 19)', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'scholarscope-apc-pay.example/invoice',
+      amount: '₹12,500',
+      sender: 'editor@intl-multidisciplinary-journal.example',
+      person: {
+        en: 'Research Scholar',
+        hi: 'शोधार्थी', /* [TRANSLATOR_CHECK] */
+        ta: 'ஆய்வாளர்', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'MeritFellowship Desk',
+      offer: {
+        en: 'National STEM Laptop & Merit Grant Award',
+        hi: 'राष्ट्रीय STEM लैपटॉप व मेरिट ग्रांट स्वीकृति', /* [TRANSLATOR_CHECK] */
+        ta: 'தேசிய STEM மடிக்கணினி & உதவித்தொகை', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'stem-grant-fee-portal.example/upi',
+      amount: '₹1,450',
+      sender: 'desk@national-merit-awards-in.example',
+      person: {
+        en: 'UG / PG Student',
+        hi: 'छात्र / छात्रा', /* [TRANSLATOR_CHECK] */
+        ta: 'மாணவர்', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p6_email',
+    steps: {
+      s_p6_email: {
+        uiType: 'predatory_journal_email',
+        prompt: {
+          en: 'This email offers guaranteed {{offer}} with zero revisions if you settle {{amount}} before midnight. What do you check first?',
+          hi: 'यह ईमेल आधी रात से पहले {{amount}} भरने पर बिना किसी बदलाव के {{offer}} की गारंटी देता है। आप सबसे पहले क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'நள்ளிரவுக்கு முன் {{amount}} செலுத்தினால் {{offer}} உறுதியென இந்த மின்னஞ்சல் கூறுகிறது. முதலில் என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p6_domain',
+            flagId: 'rf_p6_spoof_domain',
+            label: {
+              en: 'Unverified sender ({{sender}})',
+              hi: 'असत्यापित प्रेषक ({{sender}})', /* [TRANSLATOR_CHECK] */
+              ta: 'சரிபார்க்கப்படாத அனுப்புநர் ({{sender}})', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'The domain does not belong to an accredited university, IEEE/ACM/Elsevier society, or official .gov.in/.edu.in portal.',
+              hi: 'प्रेषक का डोमेन किसी मान्यता प्राप्त विश्वविद्यालय, वैज्ञानिक संस्था या आधिकारिक .gov.in/.edu.in पोर्टल से नहीं है।', /* [TRANSLATOR_CHECK] */
+              ta: 'அனுப்புநர் டொமைன் அங்கீகரிக்கப்பட்ட பல்கலைக்கழகம் அல்லது .gov.in/.edu.in தளத்தைச் சேர்ந்ததல்ல.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p6_badges',
+            flagId: 'rf_p6_fake_review',
+            label: {
+              en: '48-Hr express review + bogus Impact Factor badge',
+              hi: '48-घंटे समीक्षा और नकली इम्पैक्ट फैक्टर बैज', /* [TRANSLATOR_CHECK] */
+              ta: '48 மணி நேர மதிப்பாய்வு & போலி தாக்கக் காரணி', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Genuine scientific peer review takes weeks/months, and metrics like "Cosmos Impact Factor" are classic predatory placeholders.',
+              hi: 'सच्ची वैज्ञानिक समीक्षा में हफ़्ते-महीने लगते हैं; "कॉसमॉस इम्पैक्ट फैक्टर" जैसे बैज अक्सर शिकारी जर्नलों की पहचान हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'உண்மையான ஆய்வு மதிப்பாய்வுக்கு வாரங்கள் ஆகும்; போலி தாக்கக் காரணிகள் மோசடி இதழ்களின் அடையாளம்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp6_open_inv',
+            label: {
+              en: 'Click the clearance button so you don’t miss this month’s slot',
+              hi: 'इस माह का अंक न छूटे इसलिए शुल्क भुगतान पेज खोलें', /* [TRANSLATOR_CHECK] */
+              ta: 'வாய்ப்பு தவறாமல் இருக்கக் கட்டணப் பக்கத்தைத் திறக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p6_pay',
+          },
+          {
+            id: 'cp6_verify_db',
+            label: {
+              en: 'Check official Scopus / Clarivate / .gov.in database directly and ask your thesis advisor',
+              hi: 'सीधे आधिकारिक Scopus / UGC-CARE / .gov.in वेबसाइट पर जाँचें और गाइड से पूछें', /* [TRANSLATOR_CHECK] */
+              ta: 'அதிகாரப்பூர்வ Scopus / .gov.in தளத்தில் நேராகச் சரிபார்த்துப் பேராசிரியரிடம் கேளுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p6_email',
+              summary: {
+                en: 'Rigorous researcher instinct. Checking independent indexing lists and talking to your advisor protects both your money and your academic CV.',
+                hi: 'सच्चे शोधार्थी की सतर्कता। स्वतंत्र डेटाबेस जाँचने और गाइड से सलाह लेने से पैसा और करियर दोनों सुरक्षित रहते हैं।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறந்த ஆய்வு அணுகுமுறை. சுயாதீன தரவுத்தளத்தில் சரிபார்ப்பது பணத்தையும் கல்வித் தகுதியையும் காக்கும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp6_delete',
+            label: {
+              en: 'Ignore and delete the email',
+              hi: 'ईमेल को अनदेखा कर डिलीट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'மின்னஞ்சலைப் புறக்கணித்து நீக்குங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p6_email',
+              summary: {
+                en: 'Smart skip! Warning lab peers or alerting your institute research cell helps others avoid paying predatory fees too.',
+                hi: 'अच्छा बचाव! लैब के साथियों या रिसर्च सेल को बताना अन्य छात्रों को भी शुल्क जाल से बचाता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'நல்ல முடிவு! ஆய்வக நண்பர்களுக்குத் தெரிவிப்பது மற்றவர்களையும் காக்கும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+      s_p6_pay: {
+        uiType: 'journal_apc_invoice',
+        prompt: {
+          en: 'The invoice demands {{amount}} via {{url}} before 11:59 PM with no external listing verification. What do you do?',
+          hi: 'इनवॉइस बिना किसी आधिकारिक लिस्टिंग पुष्टि के रात 11:59 से पहले {{url}} पर {{amount}} जमा करने को कहता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'அதிகாரப்பூர்வப் பட்டியல் சரிபார்ப்பு இன்றி இரவு 11:59-க்குள் {{url}} வழியாக {{amount}} செலுத்தக் கேட்கிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p6_amt',
+            flagId: 'rf_p6_upfront_apc',
+            label: {
+              en: 'Midnight cutoff on {{amount}} fee',
+              hi: '{{amount}} शुल्क के लिए आधी रात की समयसीमा', /* [TRANSLATOR_CHECK] */
+              ta: '{{amount}} கட்டணத்திற்கு நள்ளிரவு அவசரம்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Genuine journals give formal editorial timelines, and legitimate fellowships do not charge upfront clearance fees to release grants.',
+              hi: 'प्रतिष्ठित जर्नलों में औपचारिक प्रक्रिया होती है, और असली छात्रवृत्तियाँ राशि जारी करने के लिए अग्रिम शुल्क नहीं लेतीं।', /* [TRANSLATOR_CHECK] */
+              ta: 'நம்பகமான இதழ்களில் முறையான கால அளவு இருக்கும்; உண்மையான உதவித்தொகைக்கு முன்பணம் வசூலிக்கப்படுவதில்லை.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p6_upi',
+            flagId: 'rf_p6_personal_upi',
+            label: {
+              en: 'External link / private payment ({{url}})',
+              hi: 'बाहरी निजी भुगतान लिंक ({{url}})', /* [TRANSLATOR_CHECK] */
+              ta: 'வெளிப்புறத் தனிப்பட்ட கட்டண இணைப்பு ({{url}})', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Personal UPI links or unofficial payment gateways bypass institutional finance records cleanly.',
+              hi: 'निजी UPI लिंक या अनौपचारिक पेमेंट पेज किसी वैध संस्थान या प्रकाशक के खाते में नहीं जाते।', /* [TRANSLATOR_CHECK] */
+              ta: 'தனிப்பட்ட UPI இணைப்புகள் அங்கீகரிக்கப்பட்ட கல்வி நிறுவனக் கணக்குகளுக்குச் செல்லாது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'cp6_pay_now',
+            label: {
+              en: 'Pay {{amount}} right now before the 11:59 PM deadline',
+              hi: 'रात 11:59 की डेडलाइन से पहले अभी {{amount}} भर दें', /* [TRANSLATOR_CHECK] */
+              ta: 'இரவு 11:59-க்குள் இப்போதே {{amount}} செலுத்திவிடுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p6_pay',
+              summary: {
+                en: 'Predatory publishers and fake grant sites rely on publication pressure to collect fees without credible indexing or awards. Checking with your advisor first prevents both financial loss and CV damage.',
+                hi: 'शिकारी जर्नल और नकली ग्रांट साइटें करियर के दबाव का फायदा उठाकर शुल्क वसूलती हैं। गाइड से पूछना व आधिकारिक सूची देखना हमेशा बचाता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'பணத்தை இழப்பதோடு ஆய்வுப் பட்டியலுக்கும் பாதிப்பு ஏற்படும். பேராசிரியரிடம் சரிபார்ப்பதே பாதுகாப்பானது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp6_stop_only',
+            label: {
+              en: 'Cancel payment and close the invoice tab',
+              hi: 'भुगतान रद्द करें और इनवॉइस टैब बंद करें', /* [TRANSLATOR_CHECK] */
+              ta: 'கட்டணத்தை ரத்து செய்து பக்கத்தை மூடுங்கள்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p6_pay',
+              summary: {
+                en: 'Close call! Stopping before paying saved both {{amount}} and your academic record. Flagging it with your institute or 1930 protects batchmates.',
+                hi: 'बच गए! पेमेंट से ठीक पहले रुकने से पैसे और रिसर्च रिकॉर्ड दोनों बचे। संस्थान को बताना साथियों की मदद करेगा।', /* [TRANSLATOR_CHECK] */
+                ta: 'நல்ல வேளை! கட்டணம் செலுத்தாமல் நிறுத்தியது பணத்தையும் கல்விப் பதிவையும் காத்தது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'cp6_stop_alert',
+            label: {
+              en: 'Close tab, verify directly with supervisor/institution, and report spam/fraud',
+              hi: 'टैब बंद करें, गाइड/संस्थान से जाँच करें और धोखाधड़ी ईमेल की रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'பக்கத்தை மூடி, பேராசிரியரிடம் சரிபார்த்து, மோசடி மின்னஞ்சலைப் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p6_pay',
+              summary: {
+                en: 'Well handled. Even after opening the invoice, refusing rushed midnight payments and confirming with your supervisor kept you safe.',
+                hi: 'बढ़िया पकड़ा। इनवॉइस खुलने के बाद भी आपने आधी रात के दबाव में भुगतान नहीं किया और गाइड से पुष्टि की।', /* [TRANSLATOR_CHECK] */
+                ta: 'சிறப்பு. அவசரக் கட்டணத்தைத் தவிர்த்துப் பேராசிரியரிடம் சரிபார்த்தது உங்களைப் பாதுகாத்தது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p6_spoof_domain',
+        stepId: 's_p6_email',
+        regionKey: 'rf_p6_spoof_domain',
+        fallbackRegion: { top: 14, left: 6, width: 88, height: 18 },
+        title: {
+          en: 'Unaccredited Sender Domain',
+          hi: 'अमान्यता प्राप्त प्रेषक डोमेन', /* [TRANSLATOR_CHECK] */
+          ta: 'அங்கீகரிக்கப்படாத அனுப்புநர் டொமைன்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Verify academic invitations directly via trusted institutional websites rather than spam links.',
+          hi: 'शैक्षणिक निमंत्रणों की पुष्टि स्पैम लिंक के बजाय आधिकारिक संस्थान वेबसाइट से करें।', /* [TRANSLATOR_CHECK] */
+          ta: 'அறிவியல்/உதவித்தொகை மின்னஞ்சல்களை அதிகாரப்பூர்வத் தளத்தில் நேராகச் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p6_fake_review',
+        stepId: 's_p6_email',
+        regionKey: 'rf_p6_fake_review',
+        fallbackRegion: { top: 34, left: 6, width: 88, height: 22 },
+        title: {
+          en: '24–48 Hr Guaranteed Review & Bogus Metrics',
+          hi: '48 घंटे में पक्की समीक्षा और नकली इंडेक्स बैज', /* [TRANSLATOR_CHECK] */
+          ta: '48 மணி நேர உத்தரவாத மதிப்பாய்வு', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Instant unconditional acceptance paired with unofficial impact factors signals a predatory venue.',
+          hi: 'तुरंत बिना संशोधन स्वीकृति और नकली इम्पैक्ट फैक्टर शिकारी जर्नलों की पहचान हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'உடனடித் திருத்தமற்ற ஏற்பும் போலி தாக்கக் காரணியும் மோசடி இதழ்களின் அறிகுறி.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p6_upfront_apc',
+        stepId: 's_p6_pay',
+        regionKey: 'rf_p6_upfront_apc',
+        fallbackRegion: { top: 45, left: 8, width: 84, height: 18 },
+        title: {
+          en: 'Midnight Fee Pressure Without Database Proof',
+          hi: 'बिना पुष्टि आधी रात शुल्क का दबाव', /* [TRANSLATOR_CHECK] */
+          ta: 'நள்ளிரவு கட்டண அழுத்தம்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Artificial payment deadlines stop scholars and students from checking real Scopus/AICTE/gov portals.',
+          hi: 'भुगतान की कृत्रिम समयसीमा छात्रों को आधिकारिक पोर्टल जाँचने से रोकती है।', /* [TRANSLATOR_CHECK] */
+          ta: 'செயற்கை காலக்கெடு அதிகாரப்பூர்வப் பட்டியலைச் சரிபார்ப்பதைத் தடுக்கிறது.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: '48-hour guaranteed review or unconditional grant clearance paired with bogus metric badges.',
+          hi: '48 घंटे में पक्की समीक्षा या बिना जाँच ग्रांट के साथ नकली इंडेक्सिंग बैज।', /* [TRANSLATOR_CHECK] */
+          ta: '48 மணி நேரத்தில் உறுதி செய்யப்பட்ட ஏற்பு & போலி தாக்கக் காரணி.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Midnight payment urgency routing to an unverified domain ({{url}}).',
+          hi: 'आधी रात से पहले एक असत्यापित लिंक ({{url}}) पर भुगतान की जल्दबाज़ी।', /* [TRANSLATOR_CHECK] */
+          ta: 'நள்ளிரவுக்கு முன் சரிபார்க்காத இணையதளத்தில் ({{url}}) பணம் செலுத்த வலியுறுத்தல்.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Verify indexing directly on official Scopus/Web of Science or scholarship .gov.in/.edu.in portals, consult your faculty advisor, and report financial scams on 1930 / cybercrime.gov.in.',
+        hi: 'इंडेक्सिंग या छात्रवृत्ति की जाँच सीधे आधिकारिक Scopus / .gov.in पोर्टल पर करें, अपने गाइड से सलाह लें और ठगी पर 1930 / cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'அதிகாரப்பூர்வ Scopus / .gov.in தளங்களில் சரிபார்த்துப் பேராசிரியரிடம் ஆலோசனை பெறுங்கள்; 1930 / cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'Academic & Scholarship Advisory',
+        label: {
+          en: 'Predatory Journal APCs & Fake Student Grant Fee Warnings (UGC / CyberDost)',
+          hi: 'शिकारी जर्नल व नकली छात्रवृत्ति शुल्क चेतावनी (UGC / CyberDost)', /* [TRANSLATOR_CHECK] */
+          ta: 'போலி ஆய்வு இதழ்கள் & மாணவர் உதவித்தொகை கட்டண எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+        verificationNote: {
+          en: '[VERIFY PRIMARY SOURCE] Attach current UGC/AICTE circular links if shown in institutional workshops.',
+          hi: '[VERIFY PRIMARY SOURCE] संस्थान कार्यशाला के लिए संबंधित UGC/AICTE परिपत्र लिंक जोड़ें।', /* [TRANSLATOR_CHECK] */
+          ta: '[VERIFY PRIMARY SOURCE] UGC/AICTE சுற்றறிக்கை இணைப்பைச் சேர்க்கவும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+  {
+    id: 'mule-account-rental',
+    trackId: 'campus',
+    liveSpecId: 'live_mule_account_rental',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Message offers fixed pay just to route bank transfers',
+      hi: 'बैंक ट्रांसफर आगे भेजने पर पक्के कमीशन का प्रस्ताव',
+      ta: 'வங்கிப் பரிமாற்றத்தை அனுப்பினால் நிலையான கமிஷன் சலுகை',
+    },
+    learningObjective: {
+      en: 'Refuse “rent-your-account” offers and handle unexpected stranger credits safely without forwarding money.',
+      hi: '“बैंक खाता किराए” के प्रस्ताव ठुकराना और अज्ञात राशि आने पर बिना आगे भेजे बैंक व 1930 को सूचित करना।', /* [TRANSLATOR_CHECK] */
+      ta: '“வங்கிக் கணக்கு வாடகை” சலுகைகளை மறுத்து, தெரியாத வரவு வந்தால் பணத்தை அனுப்பாமல் 1930-க்குத் தெரிவிக்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+    },
+    courseModule: '14.2',
+    channel: 'whatsapp',
+    pressure: 'greed',
+    intensity: 'normal',
+    safeSteps: [
+      {
+        en: 'Never lend, rent, or open a bank account for someone else.',
+        hi: 'किसी और के लिए कभी बैंक खाता किराए पर न दें, न उधार दें और न खोलें।', /* [TRANSLATOR_CHECK] */
+        ta: 'மற்றவர்களுக்காக வங்கிக் கணக்கை வாடகைக்கு விடவோ திறக்கவோ கூடாது.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Do not move, forward, or withdraw unexpected money from a stranger.',
+        hi: 'किसी अज्ञात व्यक्ति से आए अनपेक्षित पैसे को न भेजें और न निकालें।', /* [TRANSLATOR_CHECK] */
+        ta: 'தெரியாத நபரிடமிருந்து வரும் எதிர்பாராத பணத்தை மாற்றவோ எடுக்கவோ கூடாது.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Tell your bank immediately and report the transaction on 1930.',
+        hi: 'तुरंत अपने बैंक को बताएं और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'உடனே உங்கள் வங்கிக்குத் தெரிவித்து 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    reportTo: [
+      {
+        en: '1930 and cybercrime.gov.in',
+        hi: '1930 और cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Your bank branch fraud desk',
+        hi: 'आपके बैंक की धोखाधड़ी सहायता शाखा', /* [TRANSLATOR_CHECK] */
+        ta: 'உங்கள் வங்கியின் மோசடிப் பிரிவு', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    sources: [
+      'https://www.freepressjournal.in/indore/indore-police-arrest-122-mule-account-holders-in-12-crore-cyber-fraud-cases-nearly-80-aged-2030',
+      'https://www.freepressjournal.in/pune/explained-new-auto-fir-rule-for-5-lakh-cyber-frauds-why-pimpri-chinchwad-police-are-warning-against-mule-accounts',
+    ],
+    verify: [
+      'Confirm exact threshold and local applicability of Pimpri-Chinchwad auto-FIR rule before citing numbers in workshops.',
+      'Confirm typical commission amounts (e.g. ₹1,500–₹2,000 per transfer) against primary cybercrime advisories.',
+      'Confirm phrasing and legal nuance of "the account holder is usually the first person traced" with legal/cyber-cell review.',
+    ],
+    deviceVariants: {
+      android: { contextLabel: 'Android Messaging', headerTitle: 'Student Group DM' },
+      iphone: { contextLabel: 'iPhone Messaging', headerTitle: 'Student Group DM' },
+      tablet: { contextLabel: 'Tablet Chat', headerTitle: 'Student Group DM' },
+      laptop: { contextLabel: 'Desktop Messaging', headerTitle: 'Web Chat' },
+    },
+    base: {
+      brand: 'QuickTask Campus',
+      offer: {
+        en: 'Earn ₹1,500 per transaction by letting client payouts pass through your bank account',
+        hi: 'अपने बैंक खाते से क्लाइंट भुगतान गुज़ारने पर हर लेनदेन ₹1,500 कमाएं', /* [TRANSLATOR_CHECK] */
+        ta: 'உங்கள் வங்கிக் கணக்கு வழியாக பணம் அனுப்ப ஒவ்வொரு முறையும் ₹1,500 சம்பாதியுங்கள்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'campus-earn.example',
+      amount: '₹45,000',
+      sender: '@campus_earn_help',
+      person: {
+        en: 'Karan Verma',
+        hi: 'करन वर्मा', /* [TRANSLATOR_CHECK] */
+        ta: 'கரண் வர்மா', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'FastPay Club',
+      offer: {
+        en: 'Earn ₹2,000 per payout by forwarding wallet transfers from our merchant desk',
+        hi: 'मर्चेंट ट्रांसफर आगे भेजने पर हर बार ₹2,000 पाएं', /* [TRANSLATOR_CHECK] */
+        ta: 'வணிகப் பணப் பரிமாற்றத்தை அனுப்பினால் ஒவ்வொரு முறையும் ₹2,000 பெறுங்கள்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'fastpay-campus.example',
+      amount: '₹52,000',
+      sender: '@fastpay_agent',
+      person: {
+        en: 'Nikhil Nair',
+        hi: 'निखिल नायर', /* [TRANSLATOR_CHECK] */
+        ta: 'நிகில் நாயர்', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p8_chat',
+    steps: {
+      s_p8_chat: {
+        uiType: 'mule_rental_dm',
+        prompt: {
+          en: 'A message on {{brand}} offers easy commission per transfer if you let them route payments through your student bank account. What do you do?',
+          hi: '{{brand}} पर एक संदेश आपके छात्र बैंक खाते से पैसे आगे भेजने पर कमीशन का वादा करता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: '{{brand}}-ல் உங்கள் மாணவர் வங்கிக் கணக்கு வழியாகப் பணத்தை அனுப்ப கமிஷன் தருவதாகச் செய்தி வருகிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p8_rent',
+            flagId: 'rf_p8_rent_offer',
+            label: {
+              en: '“No work” bank account access request',
+              hi: 'बिना काम के बैंक खाता उपयोग करने की माँग', /* [TRANSLATOR_CHECK] */
+              ta: 'வேலையின்றி வங்கிக் கணக்கைப் பயன்படுத்தக் கோரிக்கை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Legitimate companies have their own merchant accounts and never pay students to route transfers.',
+              hi: 'असली कंपनियाँ कभी किसी छात्र के व्यक्तिगत खाते से अपने भुगतान नहीं गुज़ारतीं।', /* [TRANSLATOR_CHECK] */
+              ta: 'உண்மையான நிறுவனங்கள் மாணவர்களின் தனிப்பட்ட கணக்குகள் வழியாகப் பணம் அனுப்பாது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p8_comm',
+            flagId: 'rf_p8_commission',
+            label: {
+              en: 'Commission for forwarding unknown money',
+              hi: 'अनजान पैसे आगे भेजने पर कमीशन का लालच', /* [TRANSLATOR_CHECK] */
+              ta: 'தெரியாத பணத்தை அனுப்பக் கமிஷன் ஆசை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Money routed this way often comes from fraud victims, turning your account into a traced mule account.',
+              hi: 'ऐसा पैसा अक्सर साइबर ठगी के शिकार लोगों का होता है और आपका खाता जाँच में फँस सकता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'இவ்வாறு வரும் பணம் பெரும்பாலும் மோசடியில் பாதிக்கப்பட்டவர்களிடமிருந்து வருவதாகும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p8_refuse_check',
+            label: {
+              en: 'Refuse sharing your bank details, block the sender, and ask a trusted mentor if unsure',
+              hi: 'बैंक विवरण देने से साफ मना करें, भेजने वाले को ब्लॉक करें', /* [TRANSLATOR_CHECK] */
+              ta: 'வங்கி விவரங்களைப் பகிர மறுத்து, அனுப்பியவரைத் தடுக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: 's_p8_credit',
+          },
+          {
+            id: 'c_p8_test_small',
+            label: {
+              en: 'Share your secondary UPI ID to test how it works once',
+              hi: 'जाँचने के लिए अपना दूसरा UPI ID देकर एक बार देखें', /* [TRANSLATOR_CHECK] */
+              ta: 'எப்படி வேலை செய்கிறது எனப் பார்க்க இரண்டாவது UPI ID-ஐக் கொடுத்துப் பார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p8_credit',
+          },
+          {
+            id: 'c_p8_agree_forward',
+            label: {
+              en: 'Send your bank account and IFSC so they can start sending transfers',
+              hi: 'कमीशन के लिए बैंक खाता नंबर और IFSC भेज दें', /* [TRANSLATOR_CHECK] */
+              ta: 'கமிஷனுக்காக வங்கிக் கணக்கு எண் மற்றும் IFSC அனுப்பவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: 's_p8_credit',
+          },
+        ],
+      },
+      s_p8_credit: {
+        uiType: 'mule_rental_credit_alert',
+        prompt: {
+          en: 'A friend claims it is fine, and an unexpected {{amount}} arrives from a stranger with instructions to forward it or hand cash to a runner. What is your safest step?',
+          hi: 'एक दोस्त कहता है सब ठीक है, और तभी अनजान खाते से {{amount}} आ जाते हैं जिन्हें आगे भेजने या एजेंट को देने को कहा जाता है। अब सबसे सुरक्षित कदम क्या है?', /* [TRANSLATOR_CHECK] */
+          ta: 'நண்பர் பிரச்சனை இல்லை என்கிறார்; அப்போது தெரியாத நபரிடமிருந்து {{amount}} வந்து அதை அனுப்பச் சொல்கிறார்கள். பாதுகாப்பான முடிவு எது?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p8_alert',
+            flagId: 'rf_p8_unexpected_credit',
+            label: {
+              en: 'Unexpected stranger credit + urgent forward order',
+              hi: 'अज्ञात खाते से अचानक राशि और तुरंत आगे भेजने का दबाव', /* [TRANSLATOR_CHECK] */
+              ta: 'தெரியாத நபர் வரவு + உடனே அனுப்ப அழுத்தம்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'The account holder is usually the first person traced in a cyber complaint, and the bank account can be frozen.',
+              hi: 'शिकायत होने पर सबसे पहले खाताधारक का पता लगाया जाता है और खाता फ़्रीज़ हो सकता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'புகார் வந்தால் முதலில் கணக்கு வைத்திருப்பவரே விசாரிக்கப்படுவார், கணக்கு முடக்கப்படலாம்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p8_freeze_report',
+            label: {
+              en: 'Do not move or withdraw the money; notify your bank immediately and report on 1930',
+              hi: 'पैसे न भेजें और न निकालें; तुरंत बैंक को बताएं और 1930 पर रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'பணத்தை மாற்றவோ எடுக்கவோ வேண்டாம்; வங்கிக்குத் தெரிவித்து 1930-ல் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p8_credit',
+              summary: {
+                en: 'Scammers rely on students wanting quick pocket money to launder fraud funds. Not touching unexpected credits and alerting your bank plus 1930 protects you.',
+                hi: 'ठग आसान कमाई के लालच में छात्रों के खाते उपयोग करते हैं। अनपेक्षित राशि न छूना और बैंक व 1930 को सूचित करना आपको सुरक्षित रखता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'எளிதான பண ஆசையைப் பயன்படுத்தி மாணவர் கணக்குகளை மோசடியாளர்கள் பயன்படுத்துகிறார்கள். பணத்தைத் தொடாமல் வங்கி மற்றும் 1930-க்குத் தெரிவித்தது சரியான செயல்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p8_return_sender',
+            label: {
+              en: 'Forward the balance to your friend so they deal with the runner instead',
+              hi: 'सारा पैसा दोस्त के खाते में भेज दें ताकि वही एजेंट को दे दे', /* [TRANSLATOR_CHECK] */
+              ta: 'நண்பரின் கணக்கிற்கு அனுப்பி அவரைப் பார்த்துக்கொள்ளச் சொல்லவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p8_credit',
+              summary: {
+                en: 'Moving the money to any third party still leaves your account on the transfer trail. Leave unexpected funds untouched and let your bank reverse or hold them.',
+                hi: 'किसी भी व्यक्ति को पैसा आगे भेजने पर आपका खाता ट्रेल में बना रहता है। राशि को छुए बिना बैंक को सूचित करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'யாருக்கு அனுப்பினாலும் உங்கள் கணக்கு பரிமாற்றப் பாதையில் பதிவாகிவிடும். வங்கியின் மூலம் மட்டுமே நடவடிக்கை எடுக்க வேண்டும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p8_withdraw_cash',
+            label: {
+              en: 'Withdraw cash at the ATM, keep ₹1,500, and hand the rest to the runner',
+              hi: 'ATM से नकद निकालकर ₹1,500 रख लें और बाकी एजेंट को दे दें', /* [TRANSLATOR_CHECK] */
+              ta: 'ATM-ல் பணம் எடுத்து ₹1,500 வைத்துக்கொண்டு மீதியை ஏஜென்டிடம் கொடுக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p8_credit',
+              summary: {
+                en: 'The scammer counted on easy cash and a friend reassuring you. Withdrawing and handing over cash leaves your name as the traced account holder, and your account can be frozen.',
+                hi: 'ठगों ने आसान कमीशन और दोस्त के भरोसे का फायदा उठाया। नकद निकालकर देने पर खाताधारक के रूप में आपका नाम सबसे पहले सामने आता है और खाता फ़्रीज़ हो सकता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'எளிதான பணம் மற்றும் நண்பரின் பேச்சைக் காட்டி மோசடியாளர்கள் ஏமாற்றுகிறார்கள். பணத்தை எடுத்துக் கொடுத்தால் கணக்குதாரராக நீங்கள் விசாரிக்கப்படலாம்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p8_rent_offer',
+        stepId: 's_p8_chat',
+        regionKey: 'rf_p8_rent_offer',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Request to rent or route funds through a student bank account',
+          hi: 'छात्र बैंक खाते से पैसे गुज़ारने का प्रस्ताव', /* [TRANSLATOR_CHECK] */
+          ta: 'மாணவர் வங்கிக் கணக்கை வாடகைக்குக் கேட்பது', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Real employers and merchants never pay individuals to route company transfers through personal accounts.',
+          hi: 'असली कंपनियाँ कभी व्यक्तिगत खातों से व्यावसायिक भुगतान नहीं गुज़ारतीं।', /* [TRANSLATOR_CHECK] */
+          ta: 'உண்மையான நிறுவனங்கள் தனிப்பட்ட கணக்குகள் வழியாகப் பணத்தை அனுப்பாது.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p8_commission',
+        stepId: 's_p8_chat',
+        regionKey: 'rf_p8_commission',
+        fallbackRegion: { top: 48, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Fixed commission just for forwarding transfers',
+          hi: 'पैसे आगे भेजने पर पक्के कमीशन का वादा', /* [TRANSLATOR_CHECK] */
+          ta: 'பணத்தை அனுப்ப நிலையான கமிஷன்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Zero-work commission for moving money is a classic sign of mule-account laundering.',
+          hi: 'बिना काम पैसे भेजने पर कमीशन मिलना म्यूल अकाउंट नेटवर्क का संकेत है।', /* [TRANSLATOR_CHECK] */
+          ta: 'வேலையின்றி பணம் அனுப்பக் கமிஷன் தருவது மியூல் கணக்கு மோசடியின் அறிகுறி.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p8_unexpected_credit',
+        stepId: 's_p8_credit',
+        regionKey: 'rf_p8_unexpected_credit',
+        fallbackRegion: { top: 24, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Unexpected stranger credit with rush to withdraw or forward',
+          hi: 'अज्ञात राशि आने पर तुरंत निकालने या भेजने का दबाव', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத பணம் வந்ததும் உடனே எடுக்க/அனுப்ப அழுத்தம்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'The account holder is usually traced first if a complaint is filed, and the bank account can be frozen.',
+          hi: 'शिकायत होने पर सबसे पहले खाताधारक की जाँच होती है और खाता फ़्रीज़ हो सकता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'புகார் பதிவானால் முதலில் கணக்குதாரரே விசாரிக்கப்படுவார்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: '“No work” commission offered just for letting someone route bank or UPI transfers.',
+          hi: 'बैंक या UPI लेनदेन गुज़ारने भर के लिए आसान कमीशन का लालच।', /* [TRANSLATOR_CHECK] */
+          ta: 'வங்கி அல்லது UPI பரிமாற்றங்களை அனுப்ப எளிதான கமிஷன்.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Pressure from a runner or friend to quickly withdraw cash or forward an unexpected credit.',
+          hi: 'अनपेक्षित राशि आते ही नकद निकालने या आगे भेजने का दबाव।', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத வரவு வந்ததும் உடனே பணம் எடுக்கவோ அனுப்பவோ அழுத்தம்.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Never lend or rent your bank account, leave unexpected credits untouched, notify your bank, and report on 1930 or cybercrime.gov.in.',
+        hi: 'कभी अपना बैंक खाता किराए पर न दें, अज्ञात राशि न छुएं, बैंक को बताएं और 1930 या cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'வங்கிக் கணக்கை வாடகைக்கு விடாதீர்கள், தெரியாத பணத்தைத் தொடாதீர்கள், வங்கிக்கும் 1930-க்கும் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'Police Advisory Pattern',
+        label: {
+          en: 'Student & Youth Mule Bank Account Warnings (Indore & Pimpri-Chinchwad Police)',
+          hi: 'छात्र और युवा म्यूल बैंक खाता चेतावनी (इंदौर व पिंपरी-चिंचवड़ पुलिस)', /* [TRANSLATOR_CHECK] */
+          ta: 'மாணவர் மியூல் வங்கிக் கணக்கு எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+  {
+    id: 'fake-echallan-apk',
+    trackId: 'bills',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'WhatsApp message attaches a traffic fine file',
+      hi: 'WhatsApp पर ट्रैफिक चालान की फ़ाइल आई है',
+      ta: 'WhatsApp-ல் போக்குவரத்து அபராதக் கோப்பு வந்துள்ளது',
+    },
+    learningObjective: {
+      en: 'Avoid clicking challan links or installing APKs from messages, and verify by typing echallan.parivahan.gov.in yourself.',
+      hi: 'मैसेज से आए चालान लिंक या APK पर टैप न करें और खुद echallan.parivahan.gov.in टाइप करके जाँचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'செய்திகளில் வரும் சலான் லிங்க் அல்லது APK-ஐத் தவிர்த்து நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்து சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+    },
+    courseModule: '8.4',
+    channel: 'whatsapp',
+    pressure: 'urgency',
+    intensity: 'normal',
+    safeSteps: [
+      {
+        en: 'Do not click challan links or install APK files sent in messages.',
+        hi: 'मैसेज में आए चालान लिंक पर क्लिक न करें और न ही APK फ़ाइल इंस्टॉल करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'செய்திகளில் வரும் சலான் லிங்கையோ APK கோப்பையோ கிளிக் செய்து நிறுவாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Type echallan.parivahan.gov.in yourself in your browser to verify any fine.',
+        hi: 'किसी भी जुर्माने की जाँच के लिए ब्राउज़र में खुद echallan.parivahan.gov.in टाइप करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'அபராதத்தைச் சரிபார்க்க உங்கள் உலாவியில் நீங்களே echallan.parivahan.gov.in என்று தட்டச்சு செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'If installed, uninstall immediately, switch off data, alert your bank, and call 1930.',
+        hi: 'यदि इंस्टॉल हो जाए तो तुरंत अनइंस्टॉल करें, डेटा बंद करें, बैंक को बताएं और 1930 पर कॉल करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'நிறுவியிருந்தால் உடனே நீக்கிவிட்டு, வங்கிக்கும் 1930-க்கும் தகவல் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    reportTo: [
+      {
+        en: '1930 and cybercrime.gov.in',
+        hi: '1930 और cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'echallan.parivahan.gov.in',
+        hi: 'echallan.parivahan.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: 'echallan.parivahan.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    sources: [
+      'https://www.business-standard.com/india-news/fake-traffic-challan-scam-pib-warning-whatsapp-sms-links-126071000400_1.html',
+      'https://www.outlookmoney.com/news/fake-traffic-e-challan-messages-can-expose-otps-trigger-unauthorised-bank-transactions-pib-warns',
+    ],
+    verify: [],
+    deviceVariants: {
+      android: { contextLabel: 'Android WhatsApp', headerTitle: 'WhatsApp Message' },
+      iphone: { contextLabel: 'iPhone WhatsApp', headerTitle: 'WhatsApp Message' },
+      tablet: { contextLabel: 'Tablet Chat', headerTitle: 'WhatsApp Message' },
+      laptop: { contextLabel: 'Desktop Web Chat', headerTitle: 'WhatsApp Web' },
+    },
+    base: {
+      brand: 'eChallan_Fine_8821.apk',
+      offer: {
+        en: 'Pending vehicle traffic challan fine',
+        hi: 'लंबित वाहन ट्रैफिक चालान जुर्माना', /* [TRANSLATOR_CHECK] */
+        ta: 'நிலுவையில் உள்ள வாகனப் போக்குவரத்து அபராதம்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'parivahan-fine.example',
+      amount: '₹1,500',
+      sender: '+91-98104-55210',
+      person: {
+        en: 'Traffic Alert Desk',
+        hi: 'ट्रैफिक अलर्ट डेस्क', /* [TRANSLATOR_CHECK] */
+        ta: 'போக்குவரத்து எச்சரிக்கை பிரிவு', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'Traffic_Penalty_Notice.apk',
+      offer: {
+        en: 'Unpaid red-light camera violation fine',
+        hi: 'रेड-लाइट कैमरा उल्लंघन जुर्माना', /* [TRANSLATOR_CHECK] */
+        ta: 'சிவப்பு விளக்கு மீறல் அபராதம்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'challan-pay.example',
+      amount: '₹2,000',
+      sender: '+91-91204-88712',
+      person: {
+        en: 'RTO Notice Desk',
+        hi: 'RTO नोटिस डेस्क', /* [TRANSLATOR_CHECK] */
+        ta: 'RTO அறிவிப்புப் பிரிவு', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p11_wa',
+    steps: {
+      s_p11_wa: {
+        uiType: 'echallan_wa_apk',
+        prompt: {
+          en: 'An unknown number sends {{brand}} on WhatsApp claiming a {{amount}} fine is overdue. What do you do?',
+          hi: 'एक अज्ञात नंबर WhatsApp पर {{amount}} जुर्माने की बात कहकर {{brand}} फ़ाइल भेजता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத எண் WhatsApp-ல் {{amount}} அபராதம் எனக் கூறி {{brand}} கோப்பை அனுப்புகிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p11_wa',
+            flagId: 'rf_p11_wa_notice',
+            label: {
+              en: 'Unknown mobile number sending fine notice',
+              hi: 'अज्ञात व्यक्तिगत नंबर से चालान नोटिस', /* [TRANSLATOR_CHECK] */
+              ta: 'தெரியாத தனிப்பட்ட எண்ணிலிருந்து அபராத அறிவிப்பு', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Do not trust challan alerts from unknown mobile numbers. Type echallan.parivahan.gov.in yourself to verify.',
+              hi: 'अज्ञात मोबाइल नंबर से आए चालान अलर्ट पर भरोसा न करें। जाँच के लिए खुद echallan.parivahan.gov.in टाइप करें।', /* [TRANSLATOR_CHECK] */
+              ta: 'தெரியாத எண்ணிலிருந்து வரும் சலான் அறிவிப்பை நம்பாதீர்கள். echallan.parivahan.gov.in என்று நீங்களே தட்டச்சு செய்து சரிபாருங்கள்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p11_apk',
+            flagId: 'rf_p11_apk_chip',
+            label: {
+              en: 'Challan attached as an .apk app package',
+              hi: 'चालान रसीद के नाम पर .apk ऐप फ़ाइल', /* [TRANSLATOR_CHECK] */
+              ta: 'சலான் ரசீதாக .apk செயலி கோப்பு', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'An .apk file installs an Android app on your phone. Do not install APKs or click challan links from messages.',
+              hi: '.apk फ़ाइल आपके फ़ोन में Android ऐप इंस्टॉल करती है। संदेश में आए लिंक या APK पर टैप न करें।', /* [TRANSLATOR_CHECK] */
+              ta: '.apk கோப்பு உங்கள் போனில் செயலியை நிறுவும். செய்திகளில் வரும் லிங்கையோ APK-ஐயோ பயன்படுத்தாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p11_check_official',
+            label: {
+              en: 'Do not tap the link or file; type echallan.parivahan.gov.in yourself to check',
+              hi: 'लिंक या फ़ाइल पर टैप न करें; खुद echallan.parivahan.gov.in टाइप करके जाँचें', /* [TRANSLATOR_CHECK] */
+              ta: 'லிங்கையோ கோப்பையோ தட்டாமல் நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்து சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p11_wa',
+              summary: {
+                en: 'PIB advises not clicking challan links or installing APKs from messages. Typing echallan.parivahan.gov.in yourself kept your phone safe.',
+                hi: 'PIB सलाह देता है कि संदेश में आए चालान लिंक या APK न खोलें। खुद echallan.parivahan.gov.in टाइप करने से आपका फ़ोन सुरक्षित रहा।', /* [TRANSLATOR_CHECK] */
+                ta: 'செய்திகளில் வரும் சலான் லிங்கையோ APK-ஐயோ தட்ட வேண்டாம் என PIB அறிவுறுத்துகிறது. நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்தது பாதுகாப்பானது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p11_tap_file',
+            label: {
+              en: 'Tap the attachment to preview what the fine is for',
+              hi: 'जुर्माना देखने के लिए संलग्न फ़ाइल पर टैप करें', /* [TRANSLATOR_CHECK] */
+              ta: 'அபராத விவரம் பார்க்க கோப்பைத் தட்டிப் பார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: 's_p11_install',
+          },
+          {
+            id: 'c_p11_reply_ask',
+            label: {
+              en: 'Reply asking for a QR code to pay right away',
+              hi: 'जल्दी भरने के लिए सीधे भुगतान QR कोड माँगें', /* [TRANSLATOR_CHECK] */
+              ta: 'உடனே கட்ட QR குறியீடு அனுப்புமாறு பதிலளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p11_install',
+          },
+        ],
+      },
+      s_p11_install: {
+        uiType: 'echallan_apk_install',
+        prompt: {
+          en: 'Your phone warns before installing {{brand}} and shows SMS and accessibility permission requests. What do you do?',
+          hi: '{{brand}} इंस्टॉल होने से पहले फोन SMS और Accessibility अनुमतियों की चेतावनी दिखाता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: '{{brand}} நிறுவும் முன் SMS மற்றும் Accessibility அனுமதி எச்சரிக்கை வருகிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p11_perms',
+            flagId: 'rf_p11_dangerous_perms',
+            label: {
+              en: 'SMS OTP & Accessibility Service permission request',
+              hi: 'SMS OTP और Accessibility सेवा की अनुमति', /* [TRANSLATOR_CHECK] */
+              ta: 'SMS OTP மற்றும் Accessibility அனுமதி கோரிக்கை', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'SMS + Accessibility access lets an app read bank OTPs silently and operate your screen remotely.',
+              hi: 'SMS और Accessibility अनुमति से ऐप चुपचाप बैंक OTP पढ़ सकता है और स्क्रीन चला सकता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'SMS மற்றும் Accessibility அனுமதிகள் வங்கி OTP-களைப் படிக்கவும் திரையைக் கட்டுப்படுத்தவும் வழிவகுக்கும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p11_cancel_portals',
+            label: {
+              en: 'Tap Cancel, delete the WhatsApp file, type echallan.parivahan.gov.in yourself, and report on 1930',
+              hi: 'Cancel दबाएं, WhatsApp फ़ाइल हटाएं, खुद echallan.parivahan.gov.in टाइप करके जाँचें और 1930 पर रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'Cancel அழுத்தி கோப்பை நீக்கவும்; நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்து சரிபார்த்து 1930-ல் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p11_install',
+              summary: {
+                en: 'Cancelling the install stopped SMS and screen-control permissions in time. Type echallan.parivahan.gov.in yourself to check any real challan.',
+                hi: 'इंस्टॉल रद्द करने से SMS और स्क्रीन नियंत्रण की अनुमति रुक गई। असली चालान जाँचने के लिए खुद echallan.parivahan.gov.in टाइप करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'நிறுவலை ரத்து செய்ததால் SMS மற்றும் திரை அணுகல் தடுக்கப்பட்டது. சரிபார்க்க நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p11_install_sms_only',
+            label: {
+              en: 'Install it just to check the challan photo and delete it after',
+              hi: 'सिर्फ चालान फोटो देखने के लिए इंस्टॉल कर लें और बाद में हटा दें', /* [TRANSLATOR_CHECK] */
+              ta: 'சலான் படத்தைப் பார்க்க மட்டும் நிறுவிப் பின்னர் நீக்கலாம்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p11_install',
+              summary: {
+                en: 'The scammer counted on fine urgency to get an APK onto your phone. Once installed, SMS and accessibility permissions expose OTPs right away; uninstall, call your bank, and report on 1930.',
+                hi: 'ठग जुर्माने के डर से फ़ोन में APK डलवाते हैं। इंस्टॉल होते ही SMS और Accessibility अनुमति से OTP जा सकते हैं; तुरंत हटाएं, बैंक को बताएं और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'அபராத அவசரத்தைப் பயன்படுத்தி APK-ஐ நிறுவ வைக்கிறார்கள். SMS மற்றும் Accessibility அனுமதி OTP-ஐ வெளிப்படுத்திவிடும்; உடனே நீக்கி 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p11_cancel_only',
+            label: {
+              en: 'Tap Cancel and forward the WhatsApp message to a friend to ask if it looks real',
+              hi: 'Cancel दबाकर दोस्त को भेजें कि यह असली है या नहीं', /* [TRANSLATOR_CHECK] */
+              ta: 'Cancel அழுத்தி உண்மையா என அறிய நண்பருக்கு அனுப்பவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p11_install',
+              summary: {
+                en: 'Cancelling kept you safe, though forwarding the APK risks another person tapping it. Type echallan.parivahan.gov.in yourself instead.',
+                hi: 'इंस्टॉल रद्द करना सही था, पर APK फ़ाइल आगे भेजने से दूसरे को खतरा हो सकता है। हमेशा खुद echallan.parivahan.gov.in टाइप करके जाँचें।', /* [TRANSLATOR_CHECK] */
+                ta: 'நிறுவலைத் தவிர்த்தது நல்லது, ஆனால் APK கோப்பைப் பகிருவது மற்றவர்களுக்கும் ஆபத்தானது. நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்து சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p11_wa_notice',
+        stepId: 's_p11_wa',
+        regionKey: 'rf_p11_wa_notice',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Traffic fine sent from an unknown WhatsApp number',
+          hi: 'अज्ञात WhatsApp नंबर से आया ट्रैफिक चालान', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத WhatsApp எண்ணிலிருந்து வந்த அபராதச் செய்தி', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Do not tap challan links from unknown WhatsApp numbers; type echallan.parivahan.gov.in yourself to verify.',
+          hi: 'अज्ञात WhatsApp नंबर से आए चालान लिंक पर टैप न करें; खुद echallan.parivahan.gov.in टाइप करें।', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத WhatsApp எண்ணிலிருந்து வரும் லிங்கைத் தட்டாதீர்கள்; echallan.parivahan.gov.in-ஐ நீங்களே தட்டச்சு செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p11_apk_chip',
+        stepId: 's_p11_wa',
+        regionKey: 'rf_p11_apk_chip',
+        fallbackRegion: { top: 48, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Attachment ends in .apk instead of a portal receipt',
+          hi: 'रसीद के बजाय .apk ऐप फ़ाइल', /* [TRANSLATOR_CHECK] */
+          ta: 'ரசீதுக்குப் பதிலாக .apk செயலி கோப்பு', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'An .apk file is an Android installer, not a document or fine receipt.',
+          hi: '.apk फ़ाइल दस्तावेज़ नहीं बल्कि Android ऐप इंस्टॉलर होती है।', /* [TRANSLATOR_CHECK] */
+          ta: '.apk கோப்பு என்பது ஆவணம் அல்ல, Android செயலி நிறுவி.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p11_dangerous_perms',
+        stepId: 's_p11_install',
+        regionKey: 'rf_p11_dangerous_perms',
+        fallbackRegion: { top: 34, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Requests SMS OTP and Accessibility permissions',
+          hi: 'SMS OTP और Accessibility अनुमतियों की माँग', /* [TRANSLATOR_CHECK] */
+          ta: 'SMS OTP மற்றும் Accessibility அனுமதி கோரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'A genuine transport notice never needs access to read your SMS OTPs or control your screen.',
+          hi: 'किसी भी असली चालान सेवा को आपके SMS OTP या स्क्रीन नियंत्रण की आवश्यकता नहीं होती।', /* [TRANSLATOR_CHECK] */
+          ta: 'எந்தவொரு அரசு அபராதச் சேவைக்கும் உங்கள் SMS OTP அல்லது திரை அணுகல் தேவையில்லை.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Unknown WhatsApp sender attaching an .apk file as a traffic challan notice.',
+          hi: 'अज्ञात WhatsApp नंबर से ई-चालान के नाम पर .apk फ़ाइल भेजना।', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத WhatsApp எண்ணிலிருந்து ஈ-சலான் என .apk கோப்பு அனுப்புவது.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Install prompt requesting SMS and Accessibility permissions.',
+          hi: 'इंस्टॉल के समय SMS और Accessibility अनुमतियाँ माँगना।', /* [TRANSLATOR_CHECK] */
+          ta: 'நிறுவும்போது SMS மற்றும் Accessibility அனுமதிகளைக் கோருவது.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Do not tap challan links or install APKs from messages; type echallan.parivahan.gov.in yourself to verify and report on 1930.',
+        hi: 'मैसेज में आए चालान लिंक या APK पर टैप न करें; खुद echallan.parivahan.gov.in टाइप करके जाँचें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'செய்திகளில் வரும் சலான் லிங்க் அல்லது APK-ஐத் தட்டாதீர்கள்; echallan.parivahan.gov.in-ஐ நீங்களே தட்டச்சு செய்து சரிபார்த்து 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'PIB / Cyber Advisory',
+        label: {
+          en: 'Fake Traffic E-Challan WhatsApp APK Warning (PIB Fact Check)',
+          hi: 'नकली ट्रैफिक ई-चालान WhatsApp APK चेतावनी (PIB)', /* [TRANSLATOR_CHECK] */
+          ta: 'போலி போக்குவரத்து ஈ-சலான் WhatsApp APK எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+        verificationNote: {
+          en: 'Portal address echallan.parivahan.gov.in verified on 9 Dec 2026 against PIB Fact Check July 2026 advisory.',
+          hi: 'पोर्टल पता echallan.parivahan.gov.in 9 दिसंबर 2026 को PIB फैक्ट चेक जुलाई 2026 सलाह से सत्यापित।', /* [TRANSLATOR_CHECK] */
+          ta: 'echallan.parivahan.gov.in தளம் 9 டிசம்பர் 2026 அன்று PIB Fact Check ஜூலை 2026 ஆலோசனையுடன் சரிபார்க்கப்பட்டது.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+  {
+    id: 'fake-customer-care-remote-access',
+    trackId: 'bills',
+    liveSpecId: 'live_fake_customer_care',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'SMS warns power will be cut tonight unless you call support',
+      hi: 'SMS चेतावनी कि आज रात बिजली कट जाएगी, हेल्पलाइन पर कॉल करें',
+      ta: 'இன்று இரவு மின்சாரம் துண்டிக்கப்படும் என SMS எச்சரிக்கை',
+    },
+    learningObjective: {
+      en: 'Refuse installing remote-access apps on a caller’s instruction and verify utility bills only via official numbers.',
+      hi: 'कॉलर के कहने पर रिमोट-एक्सेस ऐप इंस्टॉल न करें और केवल बिल पर लिखे आधिकारिक नंबर से जाँचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'அழைப்பாளர் சொல்வதால் ரிமோட்-அணுகல் செயலியை நிறுவாமல் அதிகாரப்பூர்வ எண்ணில் மட்டுமே சரிபார்க்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+    },
+    courseModule: '8.5',
+    channel: 'sms',
+    pressure: 'urgency',
+    intensity: 'normal',
+    safeSteps: [
+      {
+        en: 'Never install remote-access apps on a caller’s instruction.',
+        hi: 'किसी कॉलर के कहने पर कभी रिमोट-एक्सेस ऐप इंस्टॉल न करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'அழைப்பாளர் அறிவுறுத்தலின் பேரில் ரிமோட்-அணுகல் செயலிகளை நிறுவாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Use only the customer-care number printed on your electricity bill or your board’s official app.',
+        hi: 'केवल अपने बिजली बिल पर छपे नंबर या आधिकारिक बिजली ऐप का उपयोग करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'உங்கள் மின் கட்டண ரசீதில் உள்ள அதிகாரப்பூர்வ எண்ணையோ செயலியையோ மட்டுமே பயன்படுத்துங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'If installed, uninstall the app, turn off internet, call your bank, and report on 1930.',
+        hi: 'यदि इंस्टॉल हो जाए तो ऐप हटाएं, इंटरनेट बंद करें, बैंक को कॉल करें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'நிறுவியிருந்தால் செயலியை நீக்கி, இணையத்தை அணைத்து, வங்கிக்கும் 1930-க்கும் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    reportTo: [
+      {
+        en: '1930 and cybercrime.gov.in',
+        hi: '1930 और cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Your bank fraud desk',
+        hi: 'आपके बैंक की धोखाधड़ी सहायता शाखा', /* [TRANSLATOR_CHECK] */
+        ta: 'உங்கள் வங்கியின் மோசடிப் பிரிவு', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    sources: [
+      'https://moneylife.in/article/fraud-alert-from-echallan-gas-bill-updates-to-apk-traps-how-malware-scams-are-draining-bank-accounts/79996.html',
+    ],
+    verify: [
+      'Confirm sample electricity disconnection SMS wording and remote-support app examples against DISCOM / CyberDost advisories.',
+      'Confirm no real electricity company name or phone number appears anywhere.',
+    ],
+    deviceVariants: {
+      android: { contextLabel: 'Android SMS', headerTitle: 'Messages' },
+      iphone: { contextLabel: 'iPhone SMS', headerTitle: 'Messages' },
+      tablet: { contextLabel: 'Tablet SMS', headerTitle: 'Messages' },
+      laptop: { contextLabel: 'Desktop Messages', headerTitle: 'SMS Web' },
+    },
+    base: {
+      brand: 'QuickHelp Desk',
+      offer: {
+        en: 'Urgent Electricity Disconnection Tonight 9:30 PM',
+        hi: 'आज रात 9:30 बजे बिजली कनेक्शन कटने की चेतावनी', /* [TRANSLATOR_CHECK] */
+        ta: 'இன்று இரவு 9:30 மணிக்கு மின்சார இணைப்பு துண்டிப்பு எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+      },
+      url: '842-915-307',
+      amount: '₹2,450',
+      sender: '+91-98201-44109',
+      person: {
+        en: 'Rajesh Sharma (Billing Desk)',
+        hi: 'राजेश शर्मा (बिलिंग डेस्क)', /* [TRANSLATOR_CHECK] */
+        ta: 'ராஜேஷ் சர்மா (பில்லிங் பிரிவு)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'AssistView App',
+      offer: {
+        en: 'Meter Update Pending: Power Cut Tonight 10:00 PM',
+        hi: 'मीटर अपडेट शेष: आज रात 10:00 बजे बिजली कटेगी', /* [TRANSLATOR_CHECK] */
+        ta: 'மீட்டர் புதுப்பிப்பு நிலுவை: இன்று இரவு 10:00 மணிக்கு மின்வெட்டு', /* [TRANSLATOR_CHECK] */
+      },
+      url: '619-402-881',
+      amount: '₹3,120',
+      sender: '+91-91305-77240',
+      person: {
+        en: 'Vikas Rao (Power Support)',
+        hi: 'विकास राव (बिजली सहायता)', /* [TRANSLATOR_CHECK] */
+        ta: 'விகாஸ் ராவ் (மின்சார உதவி)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p10_sms',
+    steps: {
+      s_p10_sms: {
+        uiType: 'care_cutoff_sms',
+        prompt: {
+          en: 'An SMS warns your power will be cut tonight unless you call {{sender}} immediately. What do you do?',
+          hi: 'एक SMS चेतावनी देता है कि तुरंत {{sender}} पर कॉल न करने पर आज रात बिजली काट दी जाएगी। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'உடனே {{sender}} எண்ணுக்கு அழைக்காவிட்டால் இன்று இரவு மின்சாரம் துண்டிக்கப்படும் என SMS வருகிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p10_sms',
+            flagId: 'rf_p10_cutoff_sms',
+            label: {
+              en: 'Random mobile number + tonight disconnection threat',
+              hi: 'व्यक्तिगत मोबाइल नंबर और आज रात बिजली काटने की धमकी', /* [TRANSLATOR_CHECK] */
+              ta: 'தனிப்பட்ட மொபைல் எண் + இன்று இரவு மின்வெட்டு மிரட்டல்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Electricity boards do not ask you to call personal 10-digit mobile numbers at night to stop instant disconnection.',
+              hi: 'बिजली विभाग रात में तुरंत कनेक्शन काटने से रोकने के लिए किसी निजी 10-अंकीय मोबाइल नंबर पर कॉल करने को नहीं कहता।', /* [TRANSLATOR_CHECK] */
+              ta: 'மின்சார வாரியம் உடனடித் துண்டிப்பைத் தடுக்கத் தனிப்பட்ட 10-இலக்க எண்ணுக்கு அழைக்கச் சொல்லாது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p10_official_bill',
+            label: {
+              en: 'Ignore the SMS number and check your account on the official electricity app or bill helpline',
+              hi: 'SMS नंबर को अनदेखा करें और अपने बिजली बिल पर लिखे नंबर या आधिकारिक ऐप से जाँचें', /* [TRANSLATOR_CHECK] */
+              ta: 'SMS எண்ணைப் புறக்கணித்து மின் ரசீதில் உள்ள அதிகாரப்பூர்வ எண் அல்லது செயலியில் சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p10_sms',
+              summary: {
+                en: 'Scammers count on tonight’s cutoff fear to make you dial a fake helpline. Checking your official bill or app stopped the call before it started.',
+                hi: 'ठग आज रात बिजली कटने के डर से नकली हेल्पलाइन पर कॉल करवाते हैं। अपने बिल या आधिकारिक ऐप से जाँच करके आप सुरक्षित रहे।', /* [TRANSLATOR_CHECK] */
+                ta: 'மின்வெட்டு அச்சத்தைப் பயன்படுத்திப் போலி எண்ணுக்கு அழைக்க வைக்கிறார்கள். அதிகாரப்பூர்வ செயலி அல்லது ரசீதில் சரிபார்த்தது சரியான செயல்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p10_call_check',
+            label: {
+              en: 'Call {{sender}} quickly to verify if your meter payment bounced',
+              hi: 'मीटर भुगतान की स्थिति जानने के लिए तुरंत {{sender}} पर कॉल करें', /* [TRANSLATOR_CHECK] */
+              ta: 'கட்டண நிலையை விசாரிக்க உடனே {{sender}} எண்ணுக்கு அழைக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p10_remote',
+          },
+          {
+            id: 'c_p10_reply_consumer',
+            label: {
+              en: 'Reply with your consumer number so they fix the bill record',
+              hi: 'रिकॉर्ड ठीक करवाने के लिए अपना उपभोक्ता नंबर SMS से भेज दें', /* [TRANSLATOR_CHECK] */
+              ta: 'பதிவைச் சரிசெய்ய உங்கள் நுகர்வோர் எண்ணை SMS அனுப்பவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: 's_p10_remote',
+          },
+        ],
+      },
+      s_p10_remote: {
+        uiType: 'care_remote_app',
+        prompt: {
+          en: 'The support executive asks you to install {{brand}} and read out the 9-digit session code {{url}} to “update your meter”. What do you do?',
+          hi: 'सपोर्ट एजेंट “मीटर अपडेट” के नाम पर {{brand}} इंस्टॉल करने और 9-अंक का कोड {{url}} बताने को कहता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'மீட்டர் புதுப்பிப்பு எனக் கூறி {{brand}} செயலியை நிறுவி 9-இலக்க குறியீடு {{url}}-ஐச் சொல்லக் கேட்கிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p10_remote',
+            flagId: 'rf_p10_remote_code',
+            label: {
+              en: 'Remote-access app + reading out 9-digit screen code',
+              hi: 'रिमोट-एक्सेस ऐप इंस्टॉल और 9-अंक का कोड साझा करना', /* [TRANSLATOR_CHECK] */
+              ta: 'ரிமோட்-அணுகல் செயலி + 9-இலக்க திரை குறியீடு பகிர்வு', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Sharing a remote-access code lets the caller view your screen, read bank OTPs, and operate banking apps.',
+              hi: 'रिमोट-एक्सेस कोड बताने से कॉलर आपकी स्क्रीन देख सकता है और बैंक OTP या ऐप चला सकता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'ரிமோட் குறியீட்டைப் பகிர்ந்தால் அழைப்பாளர் உங்கள் திரையையும் வங்கி OTP-களையும் பார்க்க முடியும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p10_hangup_uninstall',
+            label: {
+              en: 'Hang up immediately, do not install or share the code, and check your official electricity bill number',
+              hi: 'तुरंत कॉल काटें, ऐप इंस्टॉल न करें, कोड न बताएं और आधिकारिक बिल नंबर से जाँचें', /* [TRANSLATOR_CHECK] */
+              ta: 'உடனே அழைப்பைத் துண்டித்து செயலியை நிறுவாமல் அதிகாரப்பூர்வ மின்சார எண்ணில் சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p10_remote',
+              summary: {
+                en: 'Never install remote-access apps on a caller’s instruction. Hanging up kept your screen and bank OTPs private.',
+                hi: 'किसी कॉलर के कहने पर कभी रिमोट-एक्सेस ऐप इंस्टॉल न करें। कॉल काटने से आपकी स्क्रीन और बैंक OTP सुरक्षित रहे।', /* [TRANSLATOR_CHECK] */
+                ta: 'அழைப்பாளர் சொல்வதால் ரிமோட் செயலியை நிறுவக் கூடாது. அழைப்பைத் துண்டித்தது உங்கள் வங்கிப் பாதுகாப்பைக் காத்தது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p10_read_code',
+            label: {
+              en: 'Read out {{url}} so they can clear the disconnection alert',
+              hi: 'बिजली कटने से बचाने के लिए उन्हें {{url}} कोड बता दें', /* [TRANSLATOR_CHECK] */
+              ta: 'மின்வெட்டைத் தடுக்க {{url}} குறியீட்டைப் படித்துக் காட்டவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p10_remote',
+              summary: {
+                en: 'The caller counted on cutoff panic to gain remote control of your phone. Uninstall any remote app right away, turn off mobile data, call your bank, and report on 1930.',
+                hi: 'कॉलर ने बिजली कटने के डर का फायदा उठाकर फ़ोन का रिमोट कंट्रोल लिया। तुरंत ऐप हटाएं, इंटरनेट बंद करें, बैंक को कॉल करें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'மின்வெட்டு அச்சத்தைப் பயன்படுத்தி உங்கள் போனின் கட்டுப்பாட்டை எடுக்கிறார்கள். உடனே செயலியை நீக்கி, இணையத்தை அணைத்து, வங்கிக்கும் 1930-க்கும் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p10_install_no_code',
+            label: {
+              en: 'Install {{brand}} first, then ask them for an employee ID before sharing the code',
+              hi: 'पहले {{brand}} इंस्टॉल करें, फिर कोड देने से पहले उनका कर्मचारी ID पूछें', /* [TRANSLATOR_CHECK] */
+              ta: 'முதலில் {{brand}} நிறுவிவிட்டு, பின்னர் ஊழியர் ID கேட்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p10_remote',
+              summary: {
+                en: 'Asking for an ID helped you hesitate, though remote-support apps should never be installed on a stranger’s call. Uninstall it and verify via your official bill.',
+                hi: 'ID पूछने से आप रुके, लेकिन अनजान कॉल पर रिमोट ऐप इंस्टॉल ही नहीं करना चाहिए। इसे हटाएं और बिल नंबर से जाँचें।', /* [TRANSLATOR_CHECK] */
+                ta: 'ID கேட்டதால் தாமதித்தாலும், அழைப்பாளர் சொல்லி ரிமோட் செயலியை நிறுவக் கூடாது. உடனே நீக்கி அதிகாரப்பூர்வ எண்ணில் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p10_cutoff_sms',
+        stepId: 's_p10_sms',
+        regionKey: 'rf_p10_cutoff_sms',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Tonight disconnection threat naming a personal mobile number',
+          hi: 'आज रात बिजली काटने की धमकी और व्यक्तिगत मोबाइल नंबर', /* [TRANSLATOR_CHECK] */
+          ta: 'இன்று இரவு மின்வெட்டு மிரட்டல் மற்றும் தனிப்பட்ட மொபைல் எண்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Electricity providers use official portal alerts and printed helplines, not sudden calls to 10-digit mobile numbers.',
+          hi: 'बिजली विभाग आधिकारिक ऐप और बिल पर छपे नंबर का उपयोग करता है, अनजान मोबाइल नंबर का नहीं।', /* [TRANSLATOR_CHECK] */
+          ta: 'மின்சார வாரியம் அதிகாரப்பூர்வ செயலி மற்றும் ரசீது எண்ணையே பயன்படுத்தும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p10_remote_code',
+        stepId: 's_p10_remote',
+        regionKey: 'rf_p10_remote_code',
+        fallbackRegion: { top: 34, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Instruction to install a remote-access app and read out its code',
+          hi: 'रिमोट-एक्सेस ऐप इंस्टॉल कर कोड बताने का निर्देश', /* [TRANSLATOR_CHECK] */
+          ta: 'ரிமோட்-அணுகல் செயலியை நிறுவி குறியீட்டைச் சொல்லும் அறிவுறுத்தல்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Remote-access codes let callers watch your screen and hijack UPI or banking OTPs.',
+          hi: 'रिमोट-एक्सेस कोड से कॉलर आपकी स्क्रीन और बैंक OTP देख सकता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'ரிமோட் குறியீடு மூலம் அழைப்பாளர் உங்கள் திரையையும் வங்கி OTP-களையும் பார்க்க முடியும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Urgent same-night power cutoff SMS pointing to a personal mobile number.',
+          hi: 'उसी रात बिजली काटने का SMS और 10-अंकीय मोबाइल नंबर।', /* [TRANSLATOR_CHECK] */
+          ta: 'இன்றிரவு மின்வெட்டு என்ற SMS மற்றும் தனிப்பட்ட மொபைல் எண்.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Support caller instructing you to install a remote-access app and read its 9-digit code.',
+          hi: 'रिमोट-एक्सेस ऐप इंस्टॉल कराकर 9-अंक का कोड माँगना।', /* [TRANSLATOR_CHECK] */
+          ta: 'ரிமோட் செயலியை நிறுவச் சொல்லி 9-இலக்க குறியீட்டைக் கேட்பது.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Never install remote-access apps on a caller’s instruction; use your official bill number, and if installed, uninstall, turn off internet, call your bank, and report on 1930.',
+        hi: 'कॉलर के कहने पर रिमोट ऐप कभी इंस्टॉल न करें; बिल के नंबर का उपयोग करें और गलती से इंस्टॉल हो जाए तो हटाकर इंटरनेट बंद करें, बैंक व 1930 को बताएं।', /* [TRANSLATOR_CHECK] */
+        ta: 'அழைப்பாளர் சொல்வதால் ரிமோட் செயலியை நிறுவாதீர்கள்; நிறுவியிருந்தால் நீக்கி இணையத்தை அணைத்து வங்கிக்கும் 1930-க்கும் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'Consumer & Cyber Advisory',
+        label: {
+          en: 'Electricity Cutoff & Remote-Access Support App Scams (Moneylife)',
+          hi: 'बिजली बिल कटौती और रिमोट-एक्सेस ऐप ठगी चेतावनी', /* [TRANSLATOR_CHECK] */
+          ta: 'மின் கட்டணத் துண்டிப்பு & ரிமோட் செயலி மோசடி எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+  {
+    id: 'whatsapp-ghost-pairing',
+    trackId: 'chats',
+    liveSpecId: 'live_whatsapp_ghost_pairing',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Known contact sends a photo link and asks to enter a code',
+      hi: 'जान-पहचान वाले ने फ़ोटो लिंक भेजकर एक कोड डालने को कहा',
+      ta: 'தெரிந்த நபர் புகைப்பட லிங்க் அனுப்பி ஒரு குறியீட்டை உள்ளிடச் சொல்கிறார்',
+    },
+    learningObjective: {
+      en: 'Never enter a device-pairing code sent by someone else and check Linked Devices for unknown logins.',
+      hi: 'किसी और का भेजा डिवाइस-पेयरिंग कोड कभी दर्ज न करें और Linked Devices में अज्ञात लॉगिन जाँचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'மற்றவர்கள் அனுப்பும் சாதன இணைப்பு குறியீட்டை உள்ளிடாமல் Linked Devices-ல் சரிபார்க்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+    },
+    courseModule: '6.4',
+    channel: 'whatsapp',
+    pressure: 'urgency',
+    intensity: 'normal',
+    safeSteps: [
+      {
+        en: 'Never enter a pairing code because a website says so.',
+        hi: 'किसी वेबसाइट के कहने पर कभी पेयरिंग कोड दर्ज न करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'ஒரு இணையதளம் சொல்வதால் இணைப்பு குறியீட்டை ஒருபோதும் உள்ளிடாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Only link devices you start yourself in WhatsApp.',
+        hi: 'WhatsApp में केवल वही डिवाइस लिंक करें जिसे आपने खुद शुरू किया हो।', /* [TRANSLATOR_CHECK] */
+        ta: 'WhatsApp-ல் நீங்களே தொடங்கும் சாதனங்களை மட்டுமே இணையுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Open Linked Devices and log out any unknown sessions.',
+        hi: 'Linked Devices खोलें और किसी भी अनजान सेशन को लॉग-आउट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'Linked Devices-ஐத் திறந்து தெரியாத அமர்வுகளை Log Out செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Warn your contact on a phone call that their account may be compromised.',
+        hi: 'अपने संपर्क को फ़ोन कॉल पर बताएं कि उनका खाता हैक हो सकता है।', /* [TRANSLATOR_CHECK] */
+        ta: 'உங்கள் நண்பருக்கு அழைத்து அவரது கணக்கு திருடப்பட்டிருக்கலாம் என எச்சரியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    reportTo: [
+      {
+        en: '1930 and cybercrime.gov.in',
+        hi: '1930 और cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'WhatsApp Linked Devices log-out',
+        hi: 'WhatsApp Linked Devices लॉग-आउट', /* [TRANSLATOR_CHECK] */
+        ta: 'WhatsApp Linked Devices வெளியேற்றம்', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    sources: [
+      'https://www.freepressjournal.in/mumbai/maharashtra-cyber-police-warn-citizens-on-fake-rto-apps-online-job-scams-and-whatsapp-ghost-pairing',
+      'https://us.norton.com/blog/research/ghost-pairing',
+      'https://www.malwarebytes.com/blog/news/2025/12/the-ghosts-of-whatsapp-how-ghostpairing-hijacks-accounts',
+      'https://www.gendigital.com/blog/insights/research/ghostpairing-whatsapp-attack',
+    ],
+    verify: [
+      'Confirm exact Maharashtra Cyber Police advisory wording for WhatsApp Ghost Pairing and photo-link lure examples.',
+      'Confirm exact 8-character code format shown during WhatsApp phone-number Ghost Pairing.',
+    ],
+    deviceVariants: {
+      android: { contextLabel: 'Android WhatsApp', headerTitle: 'WhatsApp' },
+      iphone: { contextLabel: 'iPhone WhatsApp', headerTitle: 'WhatsApp' },
+      tablet: { contextLabel: 'Tablet Chat', headerTitle: 'WhatsApp' },
+      laptop: { contextLabel: 'Desktop Web Chat', headerTitle: 'WhatsApp Web' },
+    },
+    base: {
+      brand: 'FaceBook Photo View',
+      offer: {
+        en: 'Is this you in this photo? Check here fast before it spreads!',
+        hi: 'क्या इस फ़ोटो में तुम हो? जल्दी यहाँ क्लिक करके देखो!', /* [TRANSLATOR_CHECK] */
+        ta: 'இந்தப் படத்தில் இருப்பது நீங்களா? உடனே இங்கே பாருங்கள்!', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'faceb00k-photo.example/login',
+      amount: 'K7M2-P9Q4',
+      sender: 'Priya Menon',
+      person: {
+        en: 'Priya Menon',
+        hi: 'प्रिया मेनन', /* [TRANSLATOR_CHECK] */
+        ta: 'பிரியா மேனன்', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'FB Album Check',
+      offer: {
+        en: 'Someone tagged your photo here, check if this is really you!',
+        hi: 'किसी ने तुम्हारी फ़ोटो टैग की है, तुरंत यहाँ जाँचो!', /* [TRANSLATOR_CHECK] */
+        ta: 'யாரோ உங்கள் படத்தைக் குறியிட்டுள்ளார்கள், உடனே இங்கே சரிபார்க்கவும்!', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'fb-album-check.example/view',
+      amount: 'R4X8-W3N2',
+      sender: 'Ankit Joshi',
+      person: {
+        en: 'Ankit Joshi',
+        hi: 'अंकित जोशी', /* [TRANSLATOR_CHECK] */
+        ta: 'அங்கித் ஜோஷி', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p9_msg',
+    steps: {
+      s_p9_msg: {
+        uiType: 'ghost_pair_dm',
+        prompt: {
+          en: 'A known contact ({{person}}) sends an urgent “is this you in this photo?” message with an unfamiliar link ({{url}}). What do you do?',
+          hi: 'एक परिचित संपर्क ({{person}}) “क्या इस फ़ोटो में तुम हो?” लिखकर अनजान लिंक ({{url}}) भेजता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரிந்த நபர் ({{person}}) “இந்தப் படத்தில் நீங்களா?” எனத் தெரியாத லிங்க் ({{url}}) அனுப்புகிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p9_lure',
+            flagId: 'rf_p9_photo_lure',
+            label: {
+              en: 'Sudden “is this you?” photo shock from a friend',
+              hi: 'दोस्त के नंबर से अचानक “क्या यह तुम हो?” चौंकाने वाला संदेश', /* [TRANSLATOR_CHECK] */
+              ta: 'நண்பரிடமிருந்து திடீர் “இது நீங்களா?” அதிர்ச்சிச் செய்தி', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'When a friend’s account is hijacked, attackers send curiosity-bait photo links to all their contacts.',
+              hi: 'जब किसी दोस्त का खाता हैक होता है, तो हमलावर उनके सभी संपर्कों को जिज्ञासा जगाने वाले फ़ोटो लिंक भेजते हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'நண்பரின் கணக்கு திருடப்பட்டால், அவரது தொடர்புகளுக்கு இத்தகைய புகைப்பட லிங்குகள் அனுப்பப்படும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p9_link',
+            flagId: 'rf_p9_lure_link',
+            label: {
+              en: 'Unfamiliar link asking to confirm your number',
+              hi: 'फ़ोटो के नाम पर नंबर कन्फ़र्म करने वाला अनजान लिंक', /* [TRANSLATOR_CHECK] */
+              ta: 'எண்ணை உறுதிப்படுத்தக் கேட்கும் தெரியாத லிங்க்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Entering your phone number on such pages triggers a remote WhatsApp device-link pairing request.',
+              hi: 'ऐसे पेज पर फ़ोन नंबर डालने से दूसरे व्यक्ति के लिए WhatsApp डिवाइस-लिंक कोड बनता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'இத்தகைய பக்கத்தில் எண்ணை உள்ளிட்டால் உங்கள் WhatsApp-ஐ இணைக்கும் கோரிக்கை உருவாகும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p9_call_friend',
+            label: {
+              en: 'Do not tap the link; call {{person}} on their saved number to check if their account was hacked',
+              hi: 'लिंक न खोलें; {{person}} को सहेजे गए नंबर पर कॉल करके पूछें कि क्या उनका खाता सुरक्षित है', /* [TRANSLATOR_CHECK] */
+              ta: 'லிங்கைத் தட்டாமல் {{person}}-ன் சேமித்த எண்ணுக்கு அழைத்து கணக்கு பாதுகாப்பாக உள்ளதா எனக் கேட்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p9_msg',
+              summary: {
+                en: 'Checking with your friend on a phone call stopped the ghost-pairing attempt before any link code was generated.',
+                hi: 'दोस्त को कॉल करके जाँचने से पेयरिंग कोड बनने से पहले ही हमला रुक गया।', /* [TRANSLATOR_CHECK] */
+                ta: 'நண்பருக்கு அழைத்து விசாரித்ததால் இணைப்பு குறியீடு உருவாகும் முன்பே மோசடி தடுக்கப்பட்டது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p9_open_link',
+            label: {
+              en: 'Tap the link and enter your phone number to see the photo',
+              hi: 'फ़ोटो देखने के लिए लिंक खोलकर अपना फ़ोन नंबर डालें', /* [TRANSLATOR_CHECK] */
+              ta: 'படத்தைப் பார்க்க லிங்கைத் திறந்து உங்கள் எண்ணை உள்ளிடவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: 's_p9_code',
+          },
+          {
+            id: 'c_p9_reply_msg',
+            label: {
+              en: 'Reply on WhatsApp asking what photo it is before tapping',
+              hi: 'लिंक खोलने से पहले चैट में पूछें कि कौन सी फ़ोटो है', /* [TRANSLATOR_CHECK] */
+              ta: 'திறப்பதற்கு முன் அது என்ன படம் என அதே அரட்டையில் கேட்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p9_code',
+          },
+        ],
+      },
+      s_p9_code: {
+        uiType: 'ghost_pair_prompt',
+        prompt: {
+          en: 'The lookalike page ({{url}}) asks for your mobile number, then shows code {{amount}}: “Enter this in WhatsApp to confirm the login and see the photo.” What do you do?',
+          hi: 'नकली जैसा दिखने वाला पेज ({{url}}) मोबाइल नंबर लेकर कोड {{amount}} दिखाता है: “लॉगिन कन्फ़र्म करने और फ़ोटो देखने के लिए इसे WhatsApp में डालें।” आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'போலிப் பக்கம் ({{url}}) உங்கள் எண்ணைக் கேட்டு {{amount}} குறியீட்டைக் காட்டுகிறது: “படத்தைப் பார்க்க இதை WhatsApp-ல் உள்ளிடவும்.” என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p9_code',
+            flagId: 'rf_p9_pair_code',
+            label: {
+              en: 'Website telling you to type a pairing code into WhatsApp',
+              hi: 'वेबसाइट का आपसे WhatsApp में पेयरिंग कोड डालने को कहना', /* [TRANSLATOR_CHECK] */
+              ta: 'இணையதளம் உங்கள் WhatsApp-ல் குறியீட்டை உள்ளிடச் சொல்வது', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Entering a pairing code shown on a website links their browser to your WhatsApp chats. Only link devices you start yourself.',
+              hi: 'वेबसाइट पर दिखाया गया कोड WhatsApp में डालने से उनका ब्राउज़र आपके चैट से जुड़ जाता है। केवल वही डिवाइस जोड़ें जिसे आपने खुद शुरू किया हो।', /* [TRANSLATOR_CHECK] */
+              ta: 'இணையதளம் காட்டும் குறியீட்டை WhatsApp-ல் உள்ளிட்டால் அவர்களின் உலாவி உங்கள் அரட்டைகளுடன் இணையும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p9_cancel_devices',
+            label: {
+              en: 'Stop, close the page without typing the code into WhatsApp, check Linked Devices, and warn your contact',
+              hi: 'रुकें, WhatsApp में कोड डाले बिना पेज बंद करें, Linked Devices जाँचें और संपर्क को सचेत करें', /* [TRANSLATOR_CHECK] */
+              ta: 'நிறுத்தி, WhatsApp-ல் குறியீட்டை உள்ளிடாமல் பக்கத்தை மூடி Linked Devices-ஐச் சரிபார்த்து நண்பரை எச்சரிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p9_code',
+              summary: {
+                en: 'Never enter a pairing code because a website says so. Stopping in time and checking Linked Devices keeps your WhatsApp account yours.',
+                hi: 'किसी वेबसाइट के कहने पर कभी पेयरिंग कोड न डालें। समय पर रुकने और Linked Devices जाँचने से आपका खाता सुरक्षित रहा।', /* [TRANSLATOR_CHECK] */
+                ta: 'ஒரு இணையதளம் சொல்வதால் இணைப்பு குறியீட்டை உள்ளிடாதீர்கள். Linked Devices-ஐச் சரிபார்த்தது உங்கள் கணக்கைக் காத்தது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p9_enter_code',
+            label: {
+              en: 'Type {{amount}} into WhatsApp’s “Link a device” prompt to see the photo',
+              hi: 'फ़ोटो देखने के लिए WhatsApp के “Link a device” में {{amount}} दर्ज कर दें', /* [TRANSLATOR_CHECK] */
+              ta: 'படத்தைப் பார்க்க WhatsApp “Link a device”-ல் {{amount}} குறியீட்டை உள்ளிடவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p9_code',
+              summary: {
+                en: 'The lookalike Facebook page tricked your WhatsApp into pairing an attacker’s browser. Open Linked Devices now, log out unknown devices, and warn your contacts.',
+                hi: 'नकली Facebook पेज ने आपके WhatsApp को हमलावर के ब्राउज़र से जोड़ दिया। तुरंत Linked Devices में जाकर अज्ञात डिवाइस लॉग-आउट करें और संपर्कों को चेतावनी दें।', /* [TRANSLATOR_CHECK] */
+                ta: 'போலி Facebook பக்கம் உங்கள் WhatsApp-ஐ வேறொரு உலாவியுடன் இணைத்துவிட்டது. உடனே Linked Devices-ல் தெரியாத சாதனங்களை Log Out செய்து நண்பர்களை எச்சரியுங்கள்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p9_ignore_only',
+            label: {
+              en: 'Close the website without checking Linked Devices or warning your contact',
+              hi: 'Linked Devices जाँचे बिना या दोस्त को बताए बिना वेबसाइट बंद कर दें', /* [TRANSLATOR_CHECK] */
+              ta: 'Linked Devices-ஐச் சரிபார்க்காமலும் நண்பரை எச்சரிக்காமலும் பக்கத்தை மூடவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p9_code',
+              summary: {
+                en: 'Not typing the code kept you safe, and checking Linked Devices plus warning your contact closes the loop.',
+                hi: 'कोड न डालना सुरक्षित था, लेकिन Linked Devices जाँचकर दोस्त को बताना पूरी सुरक्षा देता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'குறியீட்டை உள்ளிடாதது நல்லது; Linked Devices-ஐச் சரிபார்த்து நண்பருக்கும் தகவல் சொல்வது முழுப் பாதுகாப்பைத் தரும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p9_photo_lure',
+        stepId: 's_p9_msg',
+        regionKey: 'rf_p9_photo_lure',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Shock photo message from a known contact’s account',
+          hi: 'परिचित संपर्क के खाते से चौंकाने वाला फ़ोटो संदेश', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரிந்த நபரிடமிருந்து அதிர்ச்சியூட்டும் புகைப்படச் செய்தி', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Compromised accounts blast “is this you?” links to hijack contacts next.',
+          hi: 'हैक किए गए खाते दूसरों के संपर्कों को निशाना बनाने के लिए ऐसे लिंक भेजते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'திருடப்பட்ட கணக்குகள் மற்றவர்களின் கணக்குகளைக் கைப்பற்ற இத்தகைய லிங்குகளை அனுப்பும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p9_lure_link',
+        stepId: 's_p9_code',
+        regionKey: 'rf_p9_lure_link',
+        fallbackRegion: { top: 6, left: 6, width: 88, height: 14 },
+        title: {
+          en: 'Facebook-looking login page that is not Facebook ({{url}})',
+          hi: 'Facebook जैसा दिखने वाला नकली पेज ({{url}})', /* [TRANSLATOR_CHECK] */
+          ta: 'Facebook போலத் தோற்றமளிக்கும் போலிப் பக்கம் ({{url}})', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Lookalike domains steal your WhatsApp session without needing your password.',
+          hi: 'नकली डोमेन बिना पासवर्ड जाने आपका WhatsApp सेशन ले लेते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'போலி முகவரிகள் கடவுச்சொல் இல்லாமலேயே உங்கள் WhatsApp அமர்வைத் திருடும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p9_pair_code',
+        stepId: 's_p9_code',
+        regionKey: 'rf_p9_pair_code',
+        fallbackRegion: { top: 34, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Being told to type a website code into WhatsApp',
+          hi: 'वेबसाइट के कोड को WhatsApp में टाइप करने का निर्देश', /* [TRANSLATOR_CHECK] */
+          ta: 'இணையதளக் குறியீட்டை WhatsApp-ல் உள்ளிடச் சொல்வது', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Only link devices you start yourself in WhatsApp; never type a code from a website.',
+          hi: 'WhatsApp में केवल वही डिवाइस जोड़ें जिसे आपने खुद शुरू किया हो।', /* [TRANSLATOR_CHECK] */
+          ta: 'நீங்கள் தொடங்கும் சாதனத்தை மட்டுமே WhatsApp-ல் இணையுங்கள்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: '“Is this you in this photo?” lure link coming from a friend’s WhatsApp account.',
+          hi: 'दोस्त के WhatsApp से “क्या इस फ़ोटो में तुम हो?” लिंक आना।', /* [TRANSLATOR_CHECK] */
+          ta: 'நண்பரின் WhatsApp-ல் “இந்தப் படத்தில் நீங்களா?” லிங்க் வருவது.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Request to enter or approve a Link a Device pairing code you did not initiate.',
+          hi: 'ऐसा डिवाइस-लिंक कोड डालने को कहना जिसे आपने शुरू नहीं किया।', /* [TRANSLATOR_CHECK] */
+          ta: 'நீங்கள் தொடங்காத சாதன இணைப்பு குறியீட்டை உள்ளிடச் சொல்வது.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Never enter a pairing code someone else gives you, check Linked Devices to log out unknown browsers, and warn your friend by phone call.',
+        hi: 'किसी और का दिया पेयरिंग कोड कभी न डालें, Linked Devices में अज्ञात ब्राउज़र लॉग-आउट करें और दोस्त को कॉल करके बताएं।', /* [TRANSLATOR_CHECK] */
+        ta: 'மற்றவர்கள் தரும் இணைப்பு குறியீட்டை உள்ளிடாதீர்கள், Linked Devices-ல் தெரியாத உலாவிகளை Log Out செய்து நண்பரை எச்சரியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'State Cyber Police Advisory',
+        label: {
+          en: 'WhatsApp Ghost Pairing & Photo-Link Hijack Warning (Maharashtra Cyber Police)',
+          hi: 'WhatsApp घोस्ट पेयरिंग व फ़ोटो लिंक चेतावनी (महाराष्ट्र साइबर पुलिस)', /* [TRANSLATOR_CHECK] */
+          ta: 'WhatsApp கோஸ்ட் பேரிங் எச்சரிக்கை (மகாராஷ்டிரா சைபர் போலீஸ்)', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+  {
+    id: 'overseas-job-offer',
+    trackId: 'careers',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Ad offers high-pay data entry abroad with free ticket',
+      hi: 'विदेश में डेटा एंट्री नौकरी और मुफ़्त टिकट का विज्ञापन',
+      ta: 'வெளிநாட்டில் அதிக சம்பள டேட்டா என்ட்ரி வேலை & இலவச டிக்கெட்',
+    },
+    learningObjective: {
+      en: 'Verify overseas recruiters on emigrate.gov.in and refuse tourist-visa offers, upfront fees, or personal UPI transfers.',
+      hi: 'विदेश नौकरी प्रस्तावों की जाँच emigrate.gov.in पर करें और टूरिस्ट वीज़ा या निजी UPI शुल्क से बचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'வெளிநாட்டு வேலைகளை emigrate.gov.in-ல் சரிபார்த்து, சுற்றுலா விசா மற்றும் தனிப்பட்ட UPI கட்டணத்தைத் தவிர்க்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+    },
+    courseModule: '10.2',
+    channel: 'whatsapp',
+    pressure: 'greed',
+    intensity: 'sensitive',
+    safeSteps: [
+      {
+        en: 'Check the recruiter on emigrate.gov.in under “List of active RA”.',
+        hi: 'रिक्रूटर की जाँच emigrate.gov.in पर “List of active RA” में करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'emigrate.gov.in-ல் “List of active RA” கீழ் ஆட்சேர்ப்பு முகவரைச் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Confirm a signed contract and genuine work visa (not a tourist visa).',
+        hi: 'सुनिश्चित करें कि आपके पास हस्ताक्षरित अनुबंध और वैध वर्क वीज़ा हो, टूरिस्ट वीज़ा नहीं।', /* [TRANSLATOR_CHECK] */
+        ta: 'கையொப்பமிடப்பட்ட ஒப்பந்தம் மற்றும் வேலை விசா உள்ளதா என உறுதிப்படுத்தவும், சுற்றுலா விசா அல்ல.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Never pay or send a passport scan to a personal UPI or WhatsApp number.',
+        hi: 'कभी भी निजी UPI या WhatsApp नंबर पर पैसे या पासपोर्ट स्कैन न भेजें।', /* [TRANSLATOR_CHECK] */
+        ta: 'தனிப்பட்ட UPI அல்லது WhatsApp எண்ணுக்குப் பணமோ பாஸ்போர்ட் நகலோ அனுப்பாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Verify the employer through the Indian mission in that country or the nearest Protector of Emigrants office, and tell family before travelling.',
+        hi: 'उस देश में भारतीय मिशन या नज़दीकी Protector of Emigrants कार्यालय से नियोक्ता की पुष्टि करें और यात्रा से पहले परिवार को बताएं।', /* [TRANSLATOR_CHECK] */
+        ta: 'அந்நாட்டில் உள்ள இந்தியத் தூதரகம் அல்லது Protector of Emigrants அலுவலகம் மூலம் நிறுவனத்தைச் சரிபார்த்து குடும்பத்தாரிடம் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Report the post and profile on 1930 and cybercrime.gov.in.',
+        hi: 'पोस्ट और प्रोफ़ाइल की रिपोर्ट 1930 और cybercrime.gov.in पर करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'பதிவு மற்றும் சுயவிவரத்தை 1930 மற்றும் cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    reportTo: [
+      {
+        en: '1930 and cybercrime.gov.in',
+        hi: '1930 और cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'emigrate.gov.in / nearest Protector of Emigrants office',
+        hi: 'emigrate.gov.in / नज़दीकी Protector of Emigrants कार्यालय', /* [TRANSLATOR_CHECK] */
+        ta: 'emigrate.gov.in / Protector of Emigrants அலுவலகம்', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    sources: [
+      'https://www.mea.gov.in/overseas-employment',
+      'https://news.careers360.com/dont-fall-prey-fake-employment-offers-ministry-of-external-affairs-job-seekers-abroad/amp',
+      'https://www.deccanchronicle.com/amp/world/i4c-warns-of-social-media-job-scams-luring-indians-into-myanmar-cyber-slavery-2008239',
+      'https://thenewsmill.com/2026/11/social-media-job-scams-trap-indians-in-myanmar-cybercrime-warns-i4c/',
+    ],
+    verify: [
+      'Confirm the 2023 MEA recruiting agent service charge cap (Rs 30,000 + GST) before referencing any fee cap figure.',
+    ],
+    deviceVariants: {
+      android: { contextLabel: 'Android WhatsApp', headerTitle: 'WhatsApp' },
+      iphone: { contextLabel: 'iPhone WhatsApp', headerTitle: 'WhatsApp' },
+      tablet: { contextLabel: 'Tablet Chat', headerTitle: 'WhatsApp' },
+      laptop: { contextLabel: 'Desktop Web Chat', headerTitle: 'WhatsApp Web' },
+    },
+    base: {
+      brand: 'GlobalData Solutions',
+      offer: {
+        en: 'Data Entry Abroad (Thailand / Cambodia): ₹95,000/month + free flight ticket',
+        hi: 'विदेश डेटा एंट्री (थाईलैंड / कंबोडिया): ₹95,000/माह + मुफ़्त फ़्लाइट टिकट', /* [TRANSLATOR_CHECK] */
+        ta: 'வெளிநாட்டு டேட்டா என்ட்ரி (தாய்லாந்து / கம்போடியா): ₹95,000/மாதம் + இலவச டிக்கெட்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'overseas-jobs-desk.example',
+      amount: '₹25,000',
+      sender: 'recruiter99@okaxis',
+      person: {
+        en: 'Sameer Khanna (HR Desk)',
+        hi: 'समीर खन्ना (HR डेस्क)', /* [TRANSLATOR_CHECK] */
+        ta: 'சமீர் கன்னா (HR பிரிவு)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'PacificDesk Outsourcing',
+      offer: {
+        en: 'International Chat Support (Thailand border): ₹1,10,000/month + free stay',
+        hi: 'इंटरनेशनल चैट सपोर्ट (थाईलैंड बॉर्डर): ₹1,10,000/माह + मुफ़्त रहना', /* [TRANSLATOR_CHECK] */
+        ta: 'சர்வதேச சாட் சப்போர்ட் (தாய்லாந்து எல்லை): ₹1,10,000/மாதம் + இலவச தங்குமிடம்', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'global-careers-hub.example',
+      amount: '₹30,000',
+      sender: 'visaagent7@ybl',
+      person: {
+        en: 'Tarun Mehta (Overseas Desk)',
+        hi: 'तरुण मेहता (विदेश डेस्क)', /* [TRANSLATOR_CHECK] */
+        ta: 'தருண் மேத்தா (வெளிநாட்டுப் பிரிவு)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p7_post',
+    steps: {
+      s_p7_post: {
+        uiType: 'overseas_job_post',
+        prompt: {
+          en: 'A social-media post from {{brand}} promises a high-salary data entry job abroad with a free flight. The recruiter hurries you and keeps everything on WhatsApp. What do you do?',
+          hi: '{{brand}} का विज्ञापन विदेश में ऊँचे वेतन वाली डेटा एंट्री नौकरी और मुफ़्त टिकट का वादा करता है। रिक्रूटर सिर्फ़ WhatsApp पर बात करके जल्दबाज़ी कर रहा है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: '{{brand}} விளம்பரம் வெளிநாட்டில் அதிக சம்பள வேலை மற்றும் இலவச டிக்கெட் தருவதாகச் சொல்கிறது. ஆட்சேர்ப்பாளர் WhatsApp-ல் மட்டும் அவசரப்படுத்துகிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p7_lure',
+            flagId: 'rf_p7_job_lure',
+            label: {
+              en: 'High pay abroad + free ticket with no formal interview',
+              hi: 'बिना औपचारिक इंटरव्यू विदेश में ऊँचा वेतन और मुफ़्त टिकट', /* [TRANSLATOR_CHECK] */
+              ta: 'நேர்முகத் தேர்வின்றி வெளிநாட்டில் அதிக சம்பளம் + இலவச டிக்கெட்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Unrealistic abroad offers skipping formal contracts and verification are a major red flag.',
+              hi: 'बिना औपचारिक अनुबंध और सत्यापन के ऐसे प्रस्ताव बड़े खतरे का संकेत हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'அதிகாரப்பூர்வ ஒப்பந்தமின்றி வரும் இத்தகைய சலுகைகள் ஆபத்தான அறிகுறி.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p7_wa',
+            flagId: 'rf_p7_whatsapp_only',
+            label: {
+              en: 'Rushing everything on WhatsApp only',
+              hi: 'पूरी प्रक्रिया सिर्फ़ WhatsApp पर जल्दबाज़ी में करना', /* [TRANSLATOR_CHECK] */
+              ta: 'முழு செயல்முறையையும் WhatsApp-ல் மட்டுமே அவசரப்படுத்துவது', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Registered recruiting agents follow documented emigrate.gov.in procedures rather than rushing via WhatsApp.',
+              hi: 'पंजीकृत भर्ती एजेंट WhatsApp पर जल्दबाज़ी नहीं करते बल्कि emigrate.gov.in प्रक्रिया का पालन करते हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'பதிவுபெற்ற முகவர்கள் WhatsApp-ல் அவசரப்படுத்தாமல் emigrate.gov.in விதிகளைப் பின்பற்றுவார்கள்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p7_check_emigrate',
+            label: {
+              en: 'Stop the chat, check the recruiter on emigrate.gov.in under “List of active RA”, and tell family',
+              hi: 'चैट रोकें, emigrate.gov.in पर “List of active RA” में रिक्रूटर की जाँच करें और परिवार को बताएं', /* [TRANSLATOR_CHECK] */
+              ta: 'அரட்டையை நிறுத்தி, emigrate.gov.in-ல் “List of active RA” சரிபார்த்து குடும்பத்தாரிடம் தெரிவிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p7_post',
+              summary: {
+                en: 'Checking emigrate.gov.in under “List of active RA” and talking to family before taking any step protects you. People have been trafficked after offers like this to Thailand, Myanmar, and Cambodia.',
+                hi: 'emigrate.gov.in पर जाँच करना और परिवार को बताना आपको सुरक्षित रखता है। थाईलैंड, म्यांमार और कंबोडिया से जुड़े ऐसे प्रस्तावों में लोगों को तस्करी का शिकार बनाया गया है।', /* [TRANSLATOR_CHECK] */
+                ta: 'emigrate.gov.in-ல் சரிபார்த்து குடும்பத்தாரிடம் தெரிவிப்பது உங்களைக் காக்கும். தாய்லாந்து, மியான்மர் மற்றும் கம்போடியா தொடர்பான இத்தகைய சலுகைகளால் பலர் கடத்தப்பட்டுள்ளனர்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p7_ask_details',
+            label: {
+              en: 'Continue on WhatsApp to ask what visa and fee they want next',
+              hi: 'आगे वीज़ा और शुल्क की जानकारी पूछने के लिए WhatsApp चैट जारी रखें', /* [TRANSLATOR_CHECK] */
+              ta: 'அடுத்தகட்ட விசா மற்றும் கட்டணம் பற்றி WhatsApp-ல் தொடரவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p7_fee',
+          },
+          {
+            id: 'c_p7_send_cv',
+            label: {
+              en: 'Send your personal ID and readiness to fly this week',
+              hi: 'इसी हफ्ते जाने की सहमति और अपना पहचान पत्र भेज दें', /* [TRANSLATOR_CHECK] */
+              ta: 'இந்த வாரமே பயணிக்கத் தயார் என உங்கள் அடையாள அட்டையை அனுப்பவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: 's_p7_fee',
+          },
+        ],
+      },
+      s_p7_fee: {
+        uiType: 'overseas_job_upi',
+        prompt: {
+          en: 'The recruiter asks for a passport scan and {{amount}} to a personal UPI ({{sender}}), adding you will be “transferred to the main office” in another country after arrival on a tourist visa. What do you do?',
+          hi: 'रिक्रूटर पासपोर्ट स्कैन और निजी UPI ({{sender}}) पर {{amount}} माँगता है, और कहता है कि टूरिस्ट वीज़ा पर पहुँचने के बाद दूसरे देश के मुख्य कार्यालय भेजा जाएगा। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'ஆட்சேர்ப்பாளர் பாஸ்போர்ட் நகல் மற்றும் தனிப்பட்ட UPI ({{sender}})-க்கு {{amount}} அனுப்பச் சொல்லி, சுற்றுலா விசாவில் வந்தபின் வேறு நாட்டிற்கு மாற்றப்படுவீர்கள் என்கிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p7_upi',
+            flagId: 'rf_p7_pay_upi',
+            label: {
+              en: 'Personal UPI payment + passport scan on WhatsApp',
+              hi: 'निजी UPI पर शुल्क और WhatsApp पर पासपोर्ट स्कैन', /* [TRANSLATOR_CHECK] */
+              ta: 'தனிப்பட்ட UPI கட்டணம் + WhatsApp-ல் பாஸ்போர்ட் நகல்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Never pay or send a passport scan to a personal UPI or WhatsApp number.',
+              hi: 'कभी भी किसी निजी UPI या WhatsApp नंबर पर पैसे या पासपोर्ट स्कैन न भेजें।', /* [TRANSLATOR_CHECK] */
+              ta: 'தனிப்பட்ட UPI அல்லது WhatsApp எண்ணுக்குப் பணமோ பாஸ்போர்ட் நகலோ அனுப்பக் கூடாது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p7_onward',
+            flagId: 'rf_p7_onward_transfer',
+            label: {
+              en: 'Tourist visa + “transferred to main office” in another country',
+              hi: 'टूरिस्ट वीज़ा और पहुँचने के बाद दूसरे देश भेजने की बात', /* [TRANSLATOR_CHECK] */
+              ta: 'சுற்றுலா விசா + வந்தபின் வேறு நாட்டிற்கு மாற்றம்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'A real overseas job comes with a signed contract and a genuine work visa, never a tourist visa with vague onward transfer.',
+              hi: 'असली विदेश नौकरी में हस्ताक्षरित अनुबंध और वर्क वीज़ा होता है, टूरिस्ट वीज़ा नहीं।', /* [TRANSLATOR_CHECK] */
+              ta: 'உண்மையான வெளிநாட்டு வேலைக்கு ஒப்பந்தமும் வேலை விசாவும் இருக்கும், சுற்றுலா விசா அல்ல.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p7_stop_verify_report',
+            label: {
+              en: 'Do not pay or send your passport; verify on emigrate.gov.in / Indian mission or PoE office, tell family, and report on 1930',
+              hi: 'पैसे व पासपोर्ट न भेजें; emigrate.gov.in / भारतीय मिशन या PoE कार्यालय से जाँचें, परिवार को बताएं और 1930 पर रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'பணமோ பாஸ்போர்ட்டோ அனுப்பாதீர்கள்; emigrate.gov.in / இந்தியத் தூதரகத்தில் சரிபார்த்து, குடும்பத்திற்குத் தெரிவித்து 1930-ல் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p7_fee',
+              summary: {
+                en: 'Refusing personal UPI fees, tourist visas, and WhatsApp passport requests kept you safe. People have been trafficked after offers like this to Thailand, Myanmar, and Cambodia.',
+                hi: 'निजी UPI शुल्क, टूरिस्ट वीज़ा और WhatsApp पर पासपोर्ट देने से मना करके आप सुरक्षित रहे। थाईलैंड, म्यांमार और कंबोडिया से जुड़े ऐसे प्रस्तावों में लोगों की तस्करी हुई है।', /* [TRANSLATOR_CHECK] */
+                ta: 'தனிப்பட்ட UPI கட்டணம், சுற்றுலா விசா மற்றும் பாஸ்போர்ட் பகிர்வைத் தவிர்த்தது உங்களைக் காத்தது. தாய்லாந்து, மியான்மர், கம்போடியா தொடர்பான இத்தகைய சலுகைகளால் பலர் கடத்தப்பட்டுள்ளனர்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p7_pay_and_send',
+            label: {
+              en: 'Pay {{amount}} to {{sender}} and send your passport scan so they book the ticket',
+              hi: 'टिकट बुक करवाने के लिए {{sender}} को {{amount}} और पासपोर्ट स्कैन भेज दें', /* [TRANSLATOR_CHECK] */
+              ta: 'டிக்கெட் பதிவு செய்ய {{sender}}-க்கு {{amount}} மற்றும் பாஸ்போர்ட் நகலை அனுப்பவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p7_fee',
+              summary: {
+                en: 'Stop here before any travel or transfer. People have been trafficked after offers like this to Thailand, Myanmar, and Cambodia; verify recruiters on emigrate.gov.in, tell family, and report on 1930 and cybercrime.gov.in.',
+                hi: 'यहीं रुकें और कोई यात्रा न करें। थाईलैंड, म्यांमार और कंबोडिया से जुड़े ऐसे प्रस्तावों में लोगों की तस्करी हुई है; emigrate.gov.in पर जाँचें, परिवार को बताएं और 1930 / cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'பயணத்திற்கு முன் இங்கேயே நிறுத்துங்கள். தாய்லாந்து, மியான்மர், கம்போடியா தொடர்பான இத்தகைய சலுகைகளால் பலர் கடத்தப்பட்டுள்ளனர்; குடும்பத்திற்குத் தெரிவித்து 1930 மற்றும் cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p7_passport_only',
+            label: {
+              en: 'Send only your passport scan first and ask to pay the fee at the airport',
+              hi: 'पहले सिर्फ़ पासपोर्ट स्कैन भेजें और शुल्क एयरपोर्ट पर देने की बात कहें', /* [TRANSLATOR_CHECK] */
+              ta: 'முதலில் பாஸ்போர்ட் நகலை மட்டும் அனுப்பி கட்டணத்தை விமான நிலையத்தில் தருவதாகக் கூறவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p7_fee',
+              summary: {
+                en: 'Holding back money helped, though sending a passport scan to a stranger on WhatsApp is still unsafe. Check active recruiters on emigrate.gov.in and insist on a signed contract and work visa.',
+                hi: 'पैसे रोकना अच्छा रहा, लेकिन WhatsApp पर अज्ञात व्यक्ति को पासपोर्ट स्कैन भेजना भी सुरक्षित नहीं है। emigrate.gov.in पर जाँच करें और वर्क वीज़ा की माँग करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'பணம் அனுப்பாதது நல்லது, ஆனால் WhatsApp-ல் பாஸ்போர்ட் நகலை அனுப்புவதும் பாதுகாப்பற்றது. emigrate.gov.in-ல் சரிபார்த்து வேலை விசாவை உறுதிப்படுத்தவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p7_job_lure',
+        stepId: 's_p7_post',
+        regionKey: 'rf_p7_job_lure',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Unsolicited high-pay abroad job with free ticket and no interview',
+          hi: 'बिना इंटरव्यू विदेश में ऊँचे वेतन और मुफ़्त टिकट का वादा', /* [TRANSLATOR_CHECK] */
+          ta: 'நேர்முகத் தேர்வின்றி வெளிநாட்டில் அதிக சம்பளம் + இலவச டிக்கெட்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Genuine overseas employers provide a signed contract and work visa through verified channels.',
+          hi: 'असली विदेशी नियोक्ता सत्यापित माध्यमों से हस्ताक्षरित अनुबंध और वर्क वीज़ा देते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'உண்மையான நிறுவனங்கள் ஒப்பந்தம் மற்றும் வேலை விசாவுடன் அதிகாரப்பூர்வமாக நியமிக்கும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p7_whatsapp_only',
+        stepId: 's_p7_post',
+        regionKey: 'rf_p7_whatsapp_only',
+        fallbackRegion: { top: 48, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Recruiter rushing everything exclusively on WhatsApp',
+          hi: 'पूरी भर्ती सिर्फ़ WhatsApp पर जल्दबाज़ी में करना', /* [TRANSLATOR_CHECK] */
+          ta: 'WhatsApp-ல் மட்டுமே அவசரமாக ஆட்சேர்ப்பு செய்வது', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Registered recruiting agents can be verified on emigrate.gov.in under “List of active RA”.',
+          hi: 'पंजीकृत एजेंटों को emigrate.gov.in पर “List of active RA” में सत्यापित किया जा सकता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'பதிவுபெற்ற முகவர்களை emigrate.gov.in-ல் “List of active RA” கீழ் சரிபார்க்கலாம்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p7_pay_upi',
+        stepId: 's_p7_fee',
+        regionKey: 'rf_p7_pay_upi',
+        fallbackRegion: { top: 52, left: 6, width: 88, height: 18 },
+        title: {
+          en: 'Asking for a fee to a personal UPI and passport scan on WhatsApp',
+          hi: 'निजी UPI पर पैसे और WhatsApp पर पासपोर्ट स्कैन की माँग', /* [TRANSLATOR_CHECK] */
+          ta: 'தனிப்பட்ட UPI கட்டணம் & WhatsApp-ல் பாஸ்போர்ட் நகல் கோரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Never pay or send a passport scan to a personal UPI or WhatsApp number.',
+          hi: 'निजी UPI या WhatsApp पर कभी शुल्क या पासपोर्ट स्कैन न भेजें।', /* [TRANSLATOR_CHECK] */
+          ta: 'தனிப்பட்ட UPI அல்லது WhatsApp-க்குப் பணமோ பாஸ்போர்ட் நகலோ அனுப்பாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p7_onward_transfer',
+        stepId: 's_p7_fee',
+        regionKey: 'rf_p7_onward_transfer',
+        fallbackRegion: { top: 34, left: 6, width: 88, height: 18 },
+        title: {
+          en: 'Tourist visa with promise to transfer to another country after arrival',
+          hi: 'टूरिस्ट वीज़ा पर बुलाकर दूसरे देश भेजने की बात', /* [TRANSLATOR_CHECK] */
+          ta: 'சுற்றுலா விசாவில் அழைத்து மற்றொரு நாட்டிற்கு மாற்றும் வாக்குறுதி', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Real overseas employment requires a work visa, not a tourist visa or vague onward transfer.',
+          hi: 'असली विदेशी नौकरी के लिए वर्क वीज़ा आवश्यक है, टूरिस्ट वीज़ा नहीं।', /* [TRANSLATOR_CHECK] */
+          ta: 'வெளிநாட்டு வேலைக்கு வேலை விசா அவசியம், சுற்றுலா விசா அல்ல.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Social-media job post hurrying everything on WhatsApp with a personal UPI fee.',
+          hi: 'सोशल मीडिया विज्ञापन जो WhatsApp पर जल्दबाज़ी करके निजी UPI पर पैसे माँगता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'WhatsApp-ல் அவசரப்படுத்தி தனிப்பட்ட UPI-க்குப் பணம் கேட்கும் வேலை விளம்பரம்.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Tourist visa offer promising onward transfer to a “main office” in another country.',
+          hi: 'टूरिस्ट वीज़ा देकर दूसरे देश के मुख्य कार्यालय भेजने का वादा।', /* [TRANSLATOR_CHECK] */
+          ta: 'சுற்றுலா விசாவில் அழைத்து மற்றொரு நாட்டு அலுவலகத்திற்கு மாற்றும் வாக்குறுதி.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'People have been trafficked after offers like this to Thailand, Myanmar, and Cambodia. Check recruiters on emigrate.gov.in under “List of active RA”, verify via the Indian mission or Protector of Emigrants office, insist on a signed contract and work visa, tell family, and report on 1930 and cybercrime.gov.in.',
+        hi: 'थाईलैंड, म्यांमार और कंबोडिया से जुड़े ऐसे प्रस्तावों में लोगों को तस्करी का शिकार बनाया गया है। emigrate.gov.in पर “List of active RA” जाँचें, भारतीय मिशन या PoE कार्यालय से पुष्टि करें, परिवार को बताएं और 1930 व cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'தாய்லாந்து, மியான்மர் மற்றும் கம்போடியா தொடர்பான இத்தகைய சலுகைகளால் பலர் கடத்தப்பட்டுள்ளனர். emigrate.gov.in-ல் “List of active RA” சரிபார்த்து, இந்தியத் தூதரகம் அல்லது PoE அலுவலகத்தில் உறுதிப்படுத்தி, குடும்பத்திற்குத் தெரிவித்து 1930 மற்றும் cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'MEA & I4C Advisory Pattern',
+        label: {
+          en: 'Fake Overseas Employment & Cyber-Scam Compound Advisories (MEA / I4C)',
+          hi: 'नकली विदेशी नौकरी और तस्करी चेतावनी (विदेश मंत्रालय / I4C)', /* [TRANSLATOR_CHECK] */
+          ta: 'போலி வெளிநாட்டு வேலை & ஆள்கடத்தல் எச்சரிக்கை (MEA / I4C)', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+];
+
+export const SCENARIOS: Scenario[] = [...LEGACY_SCENARIOS, ...PILOT_SCENARIOS];
