@@ -8271,9 +8271,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
       ta: 'WhatsApp-ல் போக்குவரத்து அபராதக் கோப்பு வந்துள்ளது',
     },
     learningObjective: {
-      en: 'Never install APK files sent for traffic fines and verify challans only on the official government transport portal.',
-      hi: 'WhatsApp पर आए ई-चालान APK कभी इंस्टॉल न करें और केवल आधिकारिक सरकारी परिवहन पोर्टल पर चालान जाँचें।', /* [TRANSLATOR_CHECK] */
-      ta: 'WhatsApp-ல் வரும் ஈ-சலான் APK-ஐ நிறுவாமல் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் மட்டுமே சரிபார்க்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+      en: 'Avoid clicking challan links or installing APKs from messages, and verify by typing echallan.parivahan.gov.in yourself.',
+      hi: 'मैसेज से आए चालान लिंक या APK पर टैप न करें और खुद echallan.parivahan.gov.in टाइप करके जाँचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'செய்திகளில் வரும் சலான் லிங்க் அல்லது APK-ஐத் தவிர்த்து நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்து சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
     },
     courseModule: '8.4',
     channel: 'whatsapp',
@@ -8281,14 +8281,14 @@ export const PILOT_SCENARIOS: Scenario[] = [
     intensity: 'normal',
     safeSteps: [
       {
-        en: 'Do not open or install APK files sent over WhatsApp or SMS.',
-        hi: 'WhatsApp या SMS पर भेजी गई APK फ़ाइलें न खोलें और न इंस्टॉल करें।', /* [TRANSLATOR_CHECK] */
-        ta: 'WhatsApp அல்லது SMS-ல் வரும் APK கோப்புகளை நிறுவாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+        en: 'Do not click challan links or install APK files sent in messages.',
+        hi: 'मैसेज में आए चालान लिंक पर क्लिक न करें और न ही APK फ़ाइल इंस्टॉल करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'செய்திகளில் வரும் சலான் லிங்கையோ APK கோப்பையோ கிளிக் செய்து நிறுவாதீர்கள்.', /* [TRANSLATOR_CHECK] */
       },
       {
-        en: 'Verify traffic fines only by typing the official government transport portal address yourself.',
-        hi: 'चालान की जाँच केवल खुद आधिकारिक सरकारी परिवहन पोर्टल का पता टाइप करके करें।', /* [TRANSLATOR_CHECK] */
-        ta: 'அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் நீங்களே முகவரியை உள்ளிட்டுச் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+        en: 'Type echallan.parivahan.gov.in yourself in your browser to verify any fine.',
+        hi: 'किसी भी जुर्माने की जाँच के लिए ब्राउज़र में खुद echallan.parivahan.gov.in टाइप करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'அபராதத்தைச் சரிபார்க்க உங்கள் உலாவியில் நீங்களே echallan.parivahan.gov.in என்று தட்டச்சு செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
       },
       {
         en: 'If installed, uninstall immediately, switch off data, alert your bank, and call 1930.',
@@ -8303,17 +8303,16 @@ export const PILOT_SCENARIOS: Scenario[] = [
         ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
       },
       {
-        en: 'Official government transport portal',
-        hi: 'आधिकारिक सरकारी परिवहन पोर्टल', /* [TRANSLATOR_CHECK] */
-        ta: 'அதிகாரப்பூர்வ அரசு போக்குவரத்து தளம்', /* [TRANSLATOR_CHECK] */
+        en: 'echallan.parivahan.gov.in',
+        hi: 'echallan.parivahan.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: 'echallan.parivahan.gov.in', /* [TRANSLATOR_CHECK] */
       },
     ],
     sources: [
       'https://www.business-standard.com/india-news/fake-traffic-challan-scam-pib-warning-whatsapp-sms-links-126071000400_1.html',
+      'https://www.outlookmoney.com/news/fake-traffic-e-challan-messages-can-expose-otps-trigger-unauthorised-bank-transactions-pib-warns',
     ],
-    verify: [
-      'Confirm the official e-challan portal address and exact wording ("a real challan is never sent as an APK or PDF on WhatsApp") against official Parivahan/state transport sources before showing it to users.',
-    ],
+    verify: [],
     deviceVariants: {
       android: { contextLabel: 'Android WhatsApp', headerTitle: 'WhatsApp Message' },
       iphone: { contextLabel: 'iPhone WhatsApp', headerTitle: 'WhatsApp Message' },
@@ -8371,9 +8370,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               ta: 'தெரியாத தனிப்பட்ட எண்ணிலிருந்து அபராத அறிவிப்பு', /* [TRANSLATOR_CHECK] */
             },
             detail: {
-              en: 'Real traffic challans appear only on official government transport portals, never on WhatsApp from a random number.',
-              hi: 'असली चालान केवल आधिकारिक सरकारी परिवहन पोर्टल पर दिखता है, अज्ञात नंबर से WhatsApp पर नहीं।', /* [TRANSLATOR_CHECK] */
-              ta: 'உண்மையான சலான் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் மட்டுமே இருக்கும், WhatsApp-ல் வராது.', /* [TRANSLATOR_CHECK] */
+              en: 'Do not trust challan alerts from unknown mobile numbers. Type echallan.parivahan.gov.in yourself to verify.',
+              hi: 'अज्ञात मोबाइल नंबर से आए चालान अलर्ट पर भरोसा न करें। जाँच के लिए खुद echallan.parivahan.gov.in टाइप करें।', /* [TRANSLATOR_CHECK] */
+              ta: 'தெரியாத எண்ணிலிருந்து வரும் சலான் அறிவிப்பை நம்பாதீர்கள். echallan.parivahan.gov.in என்று நீங்களே தட்டச்சு செய்து சரிபாருங்கள்.', /* [TRANSLATOR_CHECK] */
             },
           },
           {
@@ -8385,9 +8384,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               ta: 'சலான் ரசீதாக .apk செயலி கோப்பு', /* [TRANSLATOR_CHECK] */
             },
             detail: {
-              en: 'Traffic fines are never PDF/APK downloads on WhatsApp. An .apk file installs an Android app on your phone.',
-              hi: 'ट्रैफिक चालान WhatsApp पर .apk ऐप के रूप में नहीं आते; यह फ़ोन में ऐप इंस्टॉल करता है।', /* [TRANSLATOR_CHECK] */
-              ta: 'போக்குவரத்து அபராதம் .apk செயலியாக வராது; இது உங்கள் போனில் செயலியை நிறுவும்.', /* [TRANSLATOR_CHECK] */
+              en: 'An .apk file installs an Android app on your phone. Do not install APKs or click challan links from messages.',
+              hi: '.apk फ़ाइल आपके फ़ोन में Android ऐप इंस्टॉल करती है। संदेश में आए लिंक या APK पर टैप न करें।', /* [TRANSLATOR_CHECK] */
+              ta: '.apk கோப்பு உங்கள் போனில் செயலியை நிறுவும். செய்திகளில் வரும் லிங்கையோ APK-ஐயோ பயன்படுத்தாதீர்கள்.', /* [TRANSLATOR_CHECK] */
             },
           },
         ],
@@ -8395,9 +8394,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
           {
             id: 'c_p11_check_official',
             label: {
-              en: 'Do not open the file; check your vehicle number directly on the official transport portal',
-              hi: 'फ़ाइल न खोलें; सीधे आधिकारिक सरकारी परिवहन पोर्टल पर खुद वाहन नंबर जाँचें', /* [TRANSLATOR_CHECK] */
-              ta: 'கோப்பைத் திறக்காமல் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் நீங்களே சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
+              en: 'Do not tap the link or file; type echallan.parivahan.gov.in yourself to check',
+              hi: 'लिंक या फ़ाइल पर टैप न करें; खुद echallan.parivahan.gov.in टाइप करके जाँचें', /* [TRANSLATOR_CHECK] */
+              ta: 'லிங்கையோ கோப்பையோ தட்டாமல் நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்து சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
             },
             actionType: 'safe',
             nextStep: null,
@@ -8405,9 +8404,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 2,
               freezeStep: 's_p11_wa',
               summary: {
-                en: 'Traffic fines are checked on the official government transport portal, not via an APK sent on WhatsApp. Checking there directly kept your phone safe.',
-                hi: 'ट्रैफिक जुर्माने की जाँच आधिकारिक सरकारी परिवहन पोर्टल पर होती है, WhatsApp पर भेजे गए APK से नहीं।', /* [TRANSLATOR_CHECK] */
-                ta: 'போக்குவரத்து அபராதம் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் மட்டுமே சரிபார்க்கப்படும், WhatsApp கோப்பாக அல்ல.', /* [TRANSLATOR_CHECK] */
+                en: 'PIB advises not clicking challan links or installing APKs from messages. Typing echallan.parivahan.gov.in yourself kept your phone safe.',
+                hi: 'PIB सलाह देता है कि संदेश में आए चालान लिंक या APK न खोलें। खुद echallan.parivahan.gov.in टाइप करने से आपका फ़ोन सुरक्षित रहा।', /* [TRANSLATOR_CHECK] */
+                ta: 'செய்திகளில் வரும் சலான் லிங்கையோ APK-ஐயோ தட்ட வேண்டாம் என PIB அறிவுறுத்துகிறது. நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்தது பாதுகாப்பானது.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
@@ -8460,9 +8459,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
           {
             id: 'c_p11_cancel_portals',
             label: {
-              en: 'Tap Cancel, delete the WhatsApp file, check the official transport portal, and report on 1930',
-              hi: 'Cancel दबाएं, WhatsApp फ़ाइल हटाएं, आधिकारिक सरकारी परिवहन पोर्टल जाँचें और 1930 पर रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
-              ta: 'Cancel அழுத்தி கோப்பை நீக்கவும்; அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் சரிபார்த்து 1930-ல் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+              en: 'Tap Cancel, delete the WhatsApp file, type echallan.parivahan.gov.in yourself, and report on 1930',
+              hi: 'Cancel दबाएं, WhatsApp फ़ाइल हटाएं, खुद echallan.parivahan.gov.in टाइप करके जाँचें और 1930 पर रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'Cancel அழுத்தி கோப்பை நீக்கவும்; நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்து சரிபார்த்து 1930-ல் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
             },
             actionType: 'safe',
             nextStep: null,
@@ -8470,9 +8469,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 2,
               freezeStep: 's_p11_install',
               summary: {
-                en: 'Cancelling the install stopped SMS and screen-control permissions in time. Real challans appear only on official government transport portals.',
-                hi: 'इंस्टॉल रद्द करने से SMS और स्क्रीन नियंत्रण की अनुमति रुक गई। असली चालान केवल आधिकारिक सरकारी परिवहन पोर्टल पर होते हैं।', /* [TRANSLATOR_CHECK] */
-                ta: 'நிறுவலை ரத்து செய்ததால் SMS மற்றும் திரை அணுகல் தடுக்கப்பட்டது. உண்மையான சலான் அதிகாரப்பூர்வ அரசு தளத்தில் மட்டுமே இருக்கும்.', /* [TRANSLATOR_CHECK] */
+                en: 'Cancelling the install stopped SMS and screen-control permissions in time. Type echallan.parivahan.gov.in yourself to check any real challan.',
+                hi: 'इंस्टॉल रद्द करने से SMS और स्क्रीन नियंत्रण की अनुमति रुक गई। असली चालान जाँचने के लिए खुद echallan.parivahan.gov.in टाइप करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'நிறுவலை ரத்து செய்ததால் SMS மற்றும் திரை அணுகல் தடுக்கப்பட்டது. சரிபார்க்க நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
@@ -8508,9 +8507,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 1,
               freezeStep: 's_p11_install',
               summary: {
-                en: 'Cancelling kept you safe, though forwarding the APK risks another person tapping it. Always verify fines directly on the official transport portal.',
-                hi: 'इंस्टॉल रद्द करना सही था, पर APK फ़ाइल आगे भेजने से दूसरे को खतरा हो सकता है। हमेशा आधिकारिक सरकारी परिवहन पोर्टल पर ही जाँच करें।', /* [TRANSLATOR_CHECK] */
-                ta: 'நிறுவலைத் தவிர்த்தது நல்லது, ஆனால் APK கோப்பைப் பகிருவது மற்றவர்களுக்கும் ஆபத்தானது. அதிகாரப்பூர்வ அரசு தளத்தில் மட்டுமே சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+                en: 'Cancelling kept you safe, though forwarding the APK risks another person tapping it. Type echallan.parivahan.gov.in yourself instead.',
+                hi: 'इंस्टॉल रद्द करना सही था, पर APK फ़ाइल आगे भेजने से दूसरे को खतरा हो सकता है। हमेशा खुद echallan.parivahan.gov.in टाइप करके जाँचें।', /* [TRANSLATOR_CHECK] */
+                ta: 'நிறுவலைத் தவிர்த்தது நல்லது, ஆனால் APK கோப்பைப் பகிருவது மற்றவர்களுக்கும் ஆபத்தானது. நீங்களே echallan.parivahan.gov.in தட்டச்சு செய்து சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
@@ -8529,9 +8528,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
           ta: 'தெரியாத WhatsApp எண்ணிலிருந்து வந்த அபராதச் செய்தி', /* [TRANSLATOR_CHECK] */
         },
         explanation: {
-          en: 'Real traffic challans are checked on official government transport portals, never as a WhatsApp file.',
-          hi: 'असली चालान केवल आधिकारिक सरकारी परिवहन पोर्टल पर होता है।', /* [TRANSLATOR_CHECK] */
-          ta: 'உண்மையான சலான் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் மட்டுமே இருக்கும்.', /* [TRANSLATOR_CHECK] */
+          en: 'Do not tap challan links from unknown WhatsApp numbers; type echallan.parivahan.gov.in yourself to verify.',
+          hi: 'अज्ञात WhatsApp नंबर से आए चालान लिंक पर टैप न करें; खुद echallan.parivahan.gov.in टाइप करें।', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரியாத WhatsApp எண்ணிலிருந்து வரும் லிங்கைத் தட்டாதீர்கள்; echallan.parivahan.gov.in-ஐ நீங்களே தட்டச்சு செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
         },
       },
       {
@@ -8581,9 +8580,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
         },
       ],
       nextTime: {
-        en: 'Do not install WhatsApp APK or PDF files; verify fines directly on the official government transport portal and report on 1930.',
-        hi: 'WhatsApp पर आई APK या PDF फ़ाइल इंस्टॉल न करें; आधिकारिक सरकारी परिवहन पोर्टल पर जाँचें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
-        ta: 'WhatsApp APK கோப்புகளை நிறுவாமல் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் சரிபார்த்து 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+        en: 'Do not tap challan links or install APKs from messages; type echallan.parivahan.gov.in yourself to verify and report on 1930.',
+        hi: 'मैसेज में आए चालान लिंक या APK पर टैप न करें; खुद echallan.parivahan.gov.in टाइप करके जाँचें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'செய்திகளில் வரும் சலான் லிங்க் அல்லது APK-ஐத் தட்டாதீர்கள்; echallan.parivahan.gov.in-ஐ நீங்களே தட்டச்சு செய்து சரிபார்த்து 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
       },
       source: {
         type: 'PIB / Cyber Advisory',
@@ -8591,6 +8590,649 @@ export const PILOT_SCENARIOS: Scenario[] = [
           en: 'Fake Traffic E-Challan WhatsApp APK Warning (PIB Fact Check)',
           hi: 'नकली ट्रैफिक ई-चालान WhatsApp APK चेतावनी (PIB)', /* [TRANSLATOR_CHECK] */
           ta: 'போலி போக்குவரத்து ஈ-சலான் WhatsApp APK எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+        verificationNote: {
+          en: 'Portal address echallan.parivahan.gov.in verified on 9 Dec 2026 against PIB Fact Check July 2026 advisory.',
+          hi: 'पोर्टल पता echallan.parivahan.gov.in 9 दिसंबर 2026 को PIB फैक्ट चेक जुलाई 2026 सलाह से सत्यापित।', /* [TRANSLATOR_CHECK] */
+          ta: 'echallan.parivahan.gov.in தளம் 9 டிசம்பர் 2026 அன்று PIB Fact Check ஜூலை 2026 ஆலோசனையுடன் சரிபார்க்கப்பட்டது.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+  {
+    id: 'fake-customer-care-remote-access',
+    trackId: 'bills',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'SMS warns power will be cut tonight unless you call support',
+      hi: 'SMS चेतावनी कि आज रात बिजली कट जाएगी, हेल्पलाइन पर कॉल करें',
+      ta: 'இன்று இரவு மின்சாரம் துண்டிக்கப்படும் என SMS எச்சரிக்கை',
+    },
+    learningObjective: {
+      en: 'Refuse installing remote-access apps on a caller’s instruction and verify utility bills only via official numbers.',
+      hi: 'कॉलर के कहने पर रिमोट-एक्सेस ऐप इंस्टॉल न करें और केवल बिल पर लिखे आधिकारिक नंबर से जाँचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'அழைப்பாளர் சொல்வதால் ரிமோட்-அணுகல் செயலியை நிறுவாமல் அதிகாரப்பூர்வ எண்ணில் மட்டுமே சரிபார்க்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+    },
+    courseModule: '8.5',
+    channel: 'sms',
+    pressure: 'urgency',
+    intensity: 'normal',
+    safeSteps: [
+      {
+        en: 'Never install remote-access apps on a caller’s instruction.',
+        hi: 'किसी कॉलर के कहने पर कभी रिमोट-एक्सेस ऐप इंस्टॉल न करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'அழைப்பாளர் அறிவுறுத்தலின் பேரில் ரிமோட்-அணுகல் செயலிகளை நிறுவாதீர்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Use only the customer-care number printed on your electricity bill or your board’s official app.',
+        hi: 'केवल अपने बिजली बिल पर छपे नंबर या आधिकारिक बिजली ऐप का उपयोग करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'உங்கள் மின் கட்டண ரசீதில் உள்ள அதிகாரப்பூர்வ எண்ணையோ செயலியையோ மட்டுமே பயன்படுத்துங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'If installed, uninstall the app, turn off internet, call your bank, and report on 1930.',
+        hi: 'यदि इंस्टॉल हो जाए तो ऐप हटाएं, इंटरनेट बंद करें, बैंक को कॉल करें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'நிறுவியிருந்தால் செயலியை நீக்கி, இணையத்தை அணைத்து, வங்கிக்கும் 1930-க்கும் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    reportTo: [
+      {
+        en: '1930 and cybercrime.gov.in',
+        hi: '1930 और cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Your bank fraud desk',
+        hi: 'आपके बैंक की धोखाधड़ी सहायता शाखा', /* [TRANSLATOR_CHECK] */
+        ta: 'உங்கள் வங்கியின் மோசடிப் பிரிவு', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    sources: [
+      'https://moneylife.in/article/fraud-alert-from-echallan-gas-bill-updates-to-apk-traps-how-malware-scams-are-draining-bank-accounts/79996.html',
+    ],
+    verify: [
+      'Confirm sample electricity disconnection SMS wording and remote-support app examples against DISCOM / CyberDost advisories.',
+    ],
+    deviceVariants: {
+      android: { contextLabel: 'Android SMS', headerTitle: 'Messages' },
+      iphone: { contextLabel: 'iPhone SMS', headerTitle: 'Messages' },
+      tablet: { contextLabel: 'Tablet SMS', headerTitle: 'Messages' },
+      laptop: { contextLabel: 'Desktop Messages', headerTitle: 'SMS Web' },
+    },
+    base: {
+      brand: 'QuickHelp Desk',
+      offer: {
+        en: 'Urgent Electricity Disconnection Tonight 9:30 PM',
+        hi: 'आज रात 9:30 बजे बिजली कनेक्शन कटने की चेतावनी', /* [TRANSLATOR_CHECK] */
+        ta: 'இன்று இரவு 9:30 மணிக்கு மின்சார இணைப்பு துண்டிப்பு எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+      },
+      url: '842-915-307',
+      amount: '₹2,450',
+      sender: '+91-98201-44109',
+      person: {
+        en: 'Rajesh Sharma (Billing Desk)',
+        hi: 'राजेश शर्मा (बिलिंग डेस्क)', /* [TRANSLATOR_CHECK] */
+        ta: 'ராஜேஷ் சர்மா (பில்லிங் பிரிவு)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'AssistView App',
+      offer: {
+        en: 'Meter Update Pending: Power Cut Tonight 10:00 PM',
+        hi: 'मीटर अपडेट शेष: आज रात 10:00 बजे बिजली कटेगी', /* [TRANSLATOR_CHECK] */
+        ta: 'மீட்டர் புதுப்பிப்பு நிலுவை: இன்று இரவு 10:00 மணிக்கு மின்வெட்டு', /* [TRANSLATOR_CHECK] */
+      },
+      url: '619-402-881',
+      amount: '₹3,120',
+      sender: '+91-91305-77240',
+      person: {
+        en: 'Vikas Rao (Power Support)',
+        hi: 'विकास राव (बिजली सहायता)', /* [TRANSLATOR_CHECK] */
+        ta: 'விகாஸ் ராவ் (மின்சார உதவி)', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p10_sms',
+    steps: {
+      s_p10_sms: {
+        uiType: 'care_cutoff_sms',
+        prompt: {
+          en: 'An SMS warns your power will be cut tonight unless you call {{sender}} immediately. What do you do?',
+          hi: 'एक SMS चेतावनी देता है कि तुरंत {{sender}} पर कॉल न करने पर आज रात बिजली काट दी जाएगी। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'உடனே {{sender}} எண்ணுக்கு அழைக்காவிட்டால் இன்று இரவு மின்சாரம் துண்டிக்கப்படும் என SMS வருகிறது. என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p10_sms',
+            flagId: 'rf_p10_cutoff_sms',
+            label: {
+              en: 'Random mobile number + tonight disconnection threat',
+              hi: 'व्यक्तिगत मोबाइल नंबर और आज रात बिजली काटने की धमकी', /* [TRANSLATOR_CHECK] */
+              ta: 'தனிப்பட்ட மொபைல் எண் + இன்று இரவு மின்வெட்டு மிரட்டல்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Electricity boards do not ask you to call personal 10-digit mobile numbers at night to stop instant disconnection.',
+              hi: 'बिजली विभाग रात में तुरंत कनेक्शन काटने से रोकने के लिए किसी निजी 10-अंकीय मोबाइल नंबर पर कॉल करने को नहीं कहता।', /* [TRANSLATOR_CHECK] */
+              ta: 'மின்சார வாரியம் உடனடித் துண்டிப்பைத் தடுக்கத் தனிப்பட்ட 10-இலக்க எண்ணுக்கு அழைக்கச் சொல்லாது.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p10_official_bill',
+            label: {
+              en: 'Ignore the SMS number and check your account on the official electricity app or bill helpline',
+              hi: 'SMS नंबर को अनदेखा करें और अपने बिजली बिल पर लिखे नंबर या आधिकारिक ऐप से जाँचें', /* [TRANSLATOR_CHECK] */
+              ta: 'SMS எண்ணைப் புறக்கணித்து மின் ரசீதில் உள்ள அதிகாரப்பூர்வ எண் அல்லது செயலியில் சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p10_sms',
+              summary: {
+                en: 'Scammers count on tonight’s cutoff fear to make you dial a fake helpline. Checking your official bill or app stopped the call before it started.',
+                hi: 'ठग आज रात बिजली कटने के डर से नकली हेल्पलाइन पर कॉल करवाते हैं। अपने बिल या आधिकारिक ऐप से जाँच करके आप सुरक्षित रहे।', /* [TRANSLATOR_CHECK] */
+                ta: 'மின்வெட்டு அச்சத்தைப் பயன்படுத்திப் போலி எண்ணுக்கு அழைக்க வைக்கிறார்கள். அதிகாரப்பூர்வ செயலி அல்லது ரசீதில் சரிபார்த்தது சரியான செயல்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p10_call_check',
+            label: {
+              en: 'Call {{sender}} quickly to verify if your meter payment bounced',
+              hi: 'मीटर भुगतान की स्थिति जानने के लिए तुरंत {{sender}} पर कॉल करें', /* [TRANSLATOR_CHECK] */
+              ta: 'கட்டண நிலையை விசாரிக்க உடனே {{sender}} எண்ணுக்கு அழைக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p10_remote',
+          },
+          {
+            id: 'c_p10_reply_consumer',
+            label: {
+              en: 'Reply with your consumer number so they fix the bill record',
+              hi: 'रिकॉर्ड ठीक करवाने के लिए अपना उपभोक्ता नंबर SMS से भेज दें', /* [TRANSLATOR_CHECK] */
+              ta: 'பதிவைச் சரிசெய்ய உங்கள் நுகர்வோர் எண்ணை SMS அனுப்பவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: 's_p10_remote',
+          },
+        ],
+      },
+      s_p10_remote: {
+        uiType: 'care_remote_app',
+        prompt: {
+          en: 'The support executive asks you to install {{brand}} and read out the 9-digit session code {{url}} to “update your meter”. What do you do?',
+          hi: 'सपोर्ट एजेंट “मीटर अपडेट” के नाम पर {{brand}} इंस्टॉल करने और 9-अंक का कोड {{url}} बताने को कहता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'மீட்டர் புதுப்பிப்பு எனக் கூறி {{brand}} செயலியை நிறுவி 9-இலக்க குறியீடு {{url}}-ஐச் சொல்லக் கேட்கிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p10_remote',
+            flagId: 'rf_p10_remote_code',
+            label: {
+              en: 'Remote-access app + reading out 9-digit screen code',
+              hi: 'रिमोट-एक्सेस ऐप इंस्टॉल और 9-अंक का कोड साझा करना', /* [TRANSLATOR_CHECK] */
+              ta: 'ரிமோட்-அணுகல் செயலி + 9-இலக்க திரை குறியீடு பகிர்வு', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Sharing a remote-access code lets the caller view your screen, read bank OTPs, and operate banking apps.',
+              hi: 'रिमोट-एक्सेस कोड बताने से कॉलर आपकी स्क्रीन देख सकता है और बैंक OTP या ऐप चला सकता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'ரிமோட் குறியீட்டைப் பகிர்ந்தால் அழைப்பாளர் உங்கள் திரையையும் வங்கி OTP-களையும் பார்க்க முடியும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p10_hangup_uninstall',
+            label: {
+              en: 'Hang up immediately, do not install or share the code, and check your official electricity bill number',
+              hi: 'तुरंत कॉल काटें, ऐप इंस्टॉल न करें, कोड न बताएं और आधिकारिक बिल नंबर से जाँचें', /* [TRANSLATOR_CHECK] */
+              ta: 'உடனே அழைப்பைத் துண்டித்து செயலியை நிறுவாமல் அதிகாரப்பூர்வ மின்சார எண்ணில் சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p10_remote',
+              summary: {
+                en: 'Never install remote-access apps on a caller’s instruction. Hanging up kept your screen and bank OTPs private.',
+                hi: 'किसी कॉलर के कहने पर कभी रिमोट-एक्सेस ऐप इंस्टॉल न करें। कॉल काटने से आपकी स्क्रीन और बैंक OTP सुरक्षित रहे।', /* [TRANSLATOR_CHECK] */
+                ta: 'அழைப்பாளர் சொல்வதால் ரிமோட் செயலியை நிறுவக் கூடாது. அழைப்பைத் துண்டித்தது உங்கள் வங்கிப் பாதுகாப்பைக் காத்தது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p10_read_code',
+            label: {
+              en: 'Read out {{url}} so they can clear the disconnection alert',
+              hi: 'बिजली कटने से बचाने के लिए उन्हें {{url}} कोड बता दें', /* [TRANSLATOR_CHECK] */
+              ta: 'மின்வெட்டைத் தடுக்க {{url}} குறியீட்டைப் படித்துக் காட்டவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p10_remote',
+              summary: {
+                en: 'The caller counted on cutoff panic to gain remote control of your phone. Uninstall any remote app right away, turn off mobile data, call your bank, and report on 1930.',
+                hi: 'कॉलर ने बिजली कटने के डर का फायदा उठाकर फ़ोन का रिमोट कंट्रोल लिया। तुरंत ऐप हटाएं, इंटरनेट बंद करें, बैंक को कॉल करें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'மின்வெட்டு அச்சத்தைப் பயன்படுத்தி உங்கள் போனின் கட்டுப்பாட்டை எடுக்கிறார்கள். உடனே செயலியை நீக்கி, இணையத்தை அணைத்து, வங்கிக்கும் 1930-க்கும் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p10_install_no_code',
+            label: {
+              en: 'Install {{brand}} first, then ask them for an employee ID before sharing the code',
+              hi: 'पहले {{brand}} इंस्टॉल करें, फिर कोड देने से पहले उनका कर्मचारी ID पूछें', /* [TRANSLATOR_CHECK] */
+              ta: 'முதலில் {{brand}} நிறுவிவிட்டு, பின்னர் ஊழியர் ID கேட்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p10_remote',
+              summary: {
+                en: 'Asking for an ID helped you hesitate, though remote-support apps should never be installed on a stranger’s call. Uninstall it and verify via your official bill.',
+                hi: 'ID पूछने से आप रुके, लेकिन अनजान कॉल पर रिमोट ऐप इंस्टॉल ही नहीं करना चाहिए। इसे हटाएं और बिल नंबर से जाँचें।', /* [TRANSLATOR_CHECK] */
+                ta: 'ID கேட்டதால் தாமதித்தாலும், அழைப்பாளர் சொல்லி ரிமோட் செயலியை நிறுவக் கூடாது. உடனே நீக்கி அதிகாரப்பூர்வ எண்ணில் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p10_cutoff_sms',
+        stepId: 's_p10_sms',
+        regionKey: 'rf_p10_cutoff_sms',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Tonight disconnection threat naming a personal mobile number',
+          hi: 'आज रात बिजली काटने की धमकी और व्यक्तिगत मोबाइल नंबर', /* [TRANSLATOR_CHECK] */
+          ta: 'இன்று இரவு மின்வெட்டு மிரட்டல் மற்றும் தனிப்பட்ட மொபைல் எண்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Electricity providers use official portal alerts and printed helplines, not sudden calls to 10-digit mobile numbers.',
+          hi: 'बिजली विभाग आधिकारिक ऐप और बिल पर छपे नंबर का उपयोग करता है, अनजान मोबाइल नंबर का नहीं।', /* [TRANSLATOR_CHECK] */
+          ta: 'மின்சார வாரியம் அதிகாரப்பூர்வ செயலி மற்றும் ரசீது எண்ணையே பயன்படுத்தும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p10_remote_code',
+        stepId: 's_p10_remote',
+        regionKey: 'rf_p10_remote_code',
+        fallbackRegion: { top: 34, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Instruction to install a remote-access app and read out its code',
+          hi: 'रिमोट-एक्सेस ऐप इंस्टॉल कर कोड बताने का निर्देश', /* [TRANSLATOR_CHECK] */
+          ta: 'ரிமோட்-அணுகல் செயலியை நிறுவி குறியீட்டைச் சொல்லும் அறிவுறுத்தல்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Remote-access codes let callers watch your screen and hijack UPI or banking OTPs.',
+          hi: 'रिमोट-एक्सेस कोड से कॉलर आपकी स्क्रीन और बैंक OTP देख सकता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'ரிமோட் குறியீடு மூலம் அழைப்பாளர் உங்கள் திரையையும் வங்கி OTP-களையும் பார்க்க முடியும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: 'Urgent same-night power cutoff SMS pointing to a personal mobile number.',
+          hi: 'उसी रात बिजली काटने का SMS और 10-अंकीय मोबाइल नंबर।', /* [TRANSLATOR_CHECK] */
+          ta: 'இன்றிரவு மின்வெட்டு என்ற SMS மற்றும் தனிப்பட்ட மொபைல் எண்.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Support caller instructing you to install a remote-access app and read its 9-digit code.',
+          hi: 'रिमोट-एक्सेस ऐप इंस्टॉल कराकर 9-अंक का कोड माँगना।', /* [TRANSLATOR_CHECK] */
+          ta: 'ரிமோட் செயலியை நிறுவச் சொல்லி 9-இலக்க குறியீட்டைக் கேட்பது.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Never install remote-access apps on a caller’s instruction; use your official bill number, and if installed, uninstall, turn off internet, call your bank, and report on 1930.',
+        hi: 'कॉलर के कहने पर रिमोट ऐप कभी इंस्टॉल न करें; बिल के नंबर का उपयोग करें और गलती से इंस्टॉल हो जाए तो हटाकर इंटरनेट बंद करें, बैंक व 1930 को बताएं।', /* [TRANSLATOR_CHECK] */
+        ta: 'அழைப்பாளர் சொல்வதால் ரிமோட் செயலியை நிறுவாதீர்கள்; நிறுவியிருந்தால் நீக்கி இணையத்தை அணைத்து வங்கிக்கும் 1930-க்கும் தெரிவியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'Consumer & Cyber Advisory',
+        label: {
+          en: 'Electricity Cutoff & Remote-Access Support App Scams (Moneylife)',
+          hi: 'बिजली बिल कटौती और रिमोट-एक्सेस ऐप ठगी चेतावनी', /* [TRANSLATOR_CHECK] */
+          ta: 'மின் கட்டணத் துண்டிப்பு & ரிமோட் செயலி மோசடி எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    },
+  },
+  {
+    id: 'whatsapp-ghost-pairing',
+    trackId: 'chats',
+    translationStatus: { hi: 'draft', ta: 'draft' },
+    teaser: {
+      en: 'Known contact sends a photo link and asks to enter a code',
+      hi: 'जान-पहचान वाले ने फ़ोटो लिंक भेजकर एक कोड डालने को कहा',
+      ta: 'தெரிந்த நபர் புகைப்பட லிங்க் அனுப்பி ஒரு குறியீட்டை உள்ளிடச் சொல்கிறார்',
+    },
+    learningObjective: {
+      en: 'Never enter a device-pairing code sent by someone else and check Linked Devices for unknown logins.',
+      hi: 'किसी और का भेजा डिवाइस-पेयरिंग कोड कभी दर्ज न करें और Linked Devices में अज्ञात लॉगिन जाँचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'மற்றவர்கள் அனுப்பும் சாதன இணைப்பு குறியீட்டை உள்ளிடாமல் Linked Devices-ல் சரிபார்க்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+    },
+    courseModule: '6.4',
+    channel: 'whatsapp',
+    pressure: 'urgency',
+    intensity: 'normal',
+    safeSteps: [
+      {
+        en: 'Never enter or approve a WhatsApp pairing code that someone else gives you.',
+        hi: 'किसी और के द्वारा दिया गया पेयरिंग कोड कभी दर्ज या मंज़ूर न करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'மற்றவர்கள் தரும் சாதன இணைப்பு குறியீட்டை ஒருபோதும் உள்ளிடவோ அனுமதிக்கவோ வேண்டாம்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Open Linked Devices in your app settings and log out any unfamiliar sessions.',
+        hi: 'अपने ऐप की Linked Devices सेटिंग खोलें और किसी भी अनजान डिवाइस को लॉग-आउट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'Linked Devices அமைப்பைத் திறந்து தெரியாத சாதனங்களை உடனே Log Out செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'Call the friend on their saved phone number to alert them their account was hijacked.',
+        hi: 'अपने दोस्त को उनके सहेजे गए नंबर पर कॉल करके बताएं कि उनका खाता हैक हो सकता है।', /* [TRANSLATOR_CHECK] */
+        ta: 'நண்பரின் சேமித்த எண்ணுக்கு அழைத்து அவரது கணக்கு திருடப்பட்டிருக்கலாம் என எச்சரியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    reportTo: [
+      {
+        en: '1930 and cybercrime.gov.in',
+        hi: '1930 और cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+        ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
+      },
+      {
+        en: 'WhatsApp Linked Devices log-out',
+        hi: 'WhatsApp Linked Devices लॉग-आउट', /* [TRANSLATOR_CHECK] */
+        ta: 'WhatsApp Linked Devices வெளியேற்றம்', /* [TRANSLATOR_CHECK] */
+      },
+    ],
+    sources: [
+      'https://www.freepressjournal.in/mumbai/maharashtra-cyber-police-warn-citizens-on-fake-rto-apps-online-job-scams-and-whatsapp-ghost-pairing',
+    ],
+    verify: [
+      'Confirm exact Maharashtra Cyber Police advisory wording for WhatsApp Ghost Pairing and photo-link lure examples.',
+    ],
+    deviceVariants: {
+      android: { contextLabel: 'Android WhatsApp', headerTitle: 'WhatsApp' },
+      iphone: { contextLabel: 'iPhone WhatsApp', headerTitle: 'WhatsApp' },
+      tablet: { contextLabel: 'Tablet Chat', headerTitle: 'WhatsApp' },
+      laptop: { contextLabel: 'Desktop Web Chat', headerTitle: 'WhatsApp Web' },
+    },
+    base: {
+      brand: 'CloudPhoto View',
+      offer: {
+        en: 'Is this you in this photo? Check here fast before it spreads!',
+        hi: 'क्या इस फ़ोटो में तुम हो? जल्दी यहाँ क्लिक करके देखो!', /* [TRANSLATOR_CHECK] */
+        ta: 'இந்தப் படத்தில் இருப்பது நீங்களா? உடனே இங்கே பாருங்கள்!', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'photo-view.example/check',
+      amount: 'K7M2-P9Q4',
+      sender: 'Priya Menon',
+      person: {
+        en: 'Priya Menon',
+        hi: 'प्रिया मेनन', /* [TRANSLATOR_CHECK] */
+        ta: 'பிரியா மேனன்', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    variant: {
+      brand: 'EventSnap Share',
+      offer: {
+        en: 'Someone tagged your photo here, check if this is really you!',
+        hi: 'किसी ने तुम्हारी फ़ोटो टैग की है, तुरंत यहाँ जाँचो!', /* [TRANSLATOR_CHECK] */
+        ta: 'யாரோ உங்கள் படத்தைக் குறியிட்டுள்ளார்கள், உடனே இங்கே சரிபார்க்கவும்!', /* [TRANSLATOR_CHECK] */
+      },
+      url: 'album-share.example/view',
+      amount: 'R4X8-W3N2',
+      sender: 'Ankit Joshi',
+      person: {
+        en: 'Ankit Joshi',
+        hi: 'अंकित जोशी', /* [TRANSLATOR_CHECK] */
+        ta: 'அங்கித் ஜோஷி', /* [TRANSLATOR_CHECK] */
+      },
+    },
+    startStep: 's_p9_msg',
+    steps: {
+      s_p9_msg: {
+        uiType: 'ghost_pair_dm',
+        prompt: {
+          en: 'A known contact ({{person}}) sends an urgent “is this you in this photo?” message with an unfamiliar link ({{url}}). What do you do?',
+          hi: 'एक परिचित संपर्क ({{person}}) “क्या इस फ़ोटो में तुम हो?” लिखकर अनजान लिंक ({{url}}) भेजता है। आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரிந்த நபர் ({{person}}) “இந்தப் படத்தில் நீங்களா?” எனத் தெரியாத லிங்க் ({{url}}) அனுப்புகிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p9_lure',
+            flagId: 'rf_p9_photo_lure',
+            label: {
+              en: 'Sudden “is this you?” photo shock from a friend',
+              hi: 'दोस्त के नंबर से अचानक “क्या यह तुम हो?” चौंकाने वाला संदेश', /* [TRANSLATOR_CHECK] */
+              ta: 'நண்பரிடமிருந்து திடீர் “இது நீங்களா?” அதிர்ச்சிச் செய்தி', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'When a friend’s account is hijacked, attackers send curiosity-bait photo links to all their contacts.',
+              hi: 'जब किसी दोस्त का खाता हैक होता है, तो हमलावर उनके सभी संपर्कों को जिज्ञासा जगाने वाले फ़ोटो लिंक भेजते हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'நண்பரின் கணக்கு திருடப்பட்டால், அவரது தொடர்புகளுக்கு இத்தகைய புகைப்பட லிங்குகள் அனுப்பப்படும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+          {
+            id: 'insp_p9_link',
+            flagId: 'rf_p9_lure_link',
+            label: {
+              en: 'Unfamiliar link asking to confirm your number',
+              hi: 'फ़ोटो के नाम पर नंबर कन्फ़र्म करने वाला अनजान लिंक', /* [TRANSLATOR_CHECK] */
+              ta: 'எண்ணை உறுதிப்படுத்தக் கேட்கும் தெரியாத லிங்க்', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Entering your phone number on such pages triggers a remote WhatsApp device-link pairing request.',
+              hi: 'ऐसे पेज पर फ़ोन नंबर डालने से दूसरे व्यक्ति के लिए WhatsApp डिवाइस-लिंक कोड बनता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'இத்தகைய பக்கத்தில் எண்ணை உள்ளிட்டால் உங்கள் WhatsApp-ஐ இணைக்கும் கோரிக்கை உருவாகும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p9_call_friend',
+            label: {
+              en: 'Do not tap the link; call {{person}} on their saved number to check if their account was hacked',
+              hi: 'लिंक न खोलें; {{person}} को सहेजे गए नंबर पर कॉल करके पूछें कि क्या उनका खाता सुरक्षित है', /* [TRANSLATOR_CHECK] */
+              ta: 'லிங்கைத் தட்டாமல் {{person}}-ன் சேமித்த எண்ணுக்கு அழைத்து கணக்கு பாதுகாப்பாக உள்ளதா எனக் கேட்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p9_msg',
+              summary: {
+                en: 'Checking with your friend on a phone call stopped the ghost-pairing attempt before any link code was generated.',
+                hi: 'दोस्त को कॉल करके जाँचने से पेयरिंग कोड बनने से पहले ही हमला रुक गया।', /* [TRANSLATOR_CHECK] */
+                ta: 'நண்பருக்கு அழைத்து விசாரித்ததால் இணைப்பு குறியீடு உருவாகும் முன்பே மோசடி தடுக்கப்பட்டது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p9_open_link',
+            label: {
+              en: 'Tap the link and enter your phone number to see the photo',
+              hi: 'फ़ोटो देखने के लिए लिंक खोलकर अपना फ़ोन नंबर डालें', /* [TRANSLATOR_CHECK] */
+              ta: 'படத்தைப் பார்க்க லிங்கைத் திறந்து உங்கள் எண்ணை உள்ளிடவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: 's_p9_code',
+          },
+          {
+            id: 'c_p9_reply_msg',
+            label: {
+              en: 'Reply on WhatsApp asking what photo it is before tapping',
+              hi: 'लिंक खोलने से पहले चैट में पूछें कि कौन सी फ़ोटो है', /* [TRANSLATOR_CHECK] */
+              ta: 'திறப்பதற்கு முன் அது என்ன படம் என அதே அரட்டையில் கேட்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'risky',
+            nextStep: 's_p9_code',
+          },
+        ],
+      },
+      s_p9_code: {
+        uiType: 'ghost_pair_prompt',
+        prompt: {
+          en: 'Your phone shows a “Link a device” prompt and {{person}} tells you to enter code {{amount}} to verify. What do you do?',
+          hi: 'आपके फ़ोन पर “Link a device” दिखता है और {{person}} आपसे {{amount}} कोड दर्ज करने को कहते हैं। अब आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          ta: 'உங்கள் போனில் “Link a device” தோன்றுகிறது; {{person}} {{amount}} குறியீட்டை உள்ளிடச் சொல்கிறார். என்ன செய்வீர்கள்?', /* [TRANSLATOR_CHECK] */
+        },
+        inspectables: [
+          {
+            id: 'insp_p9_code',
+            flagId: 'rf_p9_pair_code',
+            label: {
+              en: 'Approving a Link a Device code you did not start',
+              hi: 'ऐसा डिवाइस-लिंक कोड मंज़ूर करना जो आपने शुरू नहीं किया', /* [TRANSLATOR_CHECK] */
+              ta: 'நீங்கள் தொடங்காத சாதன இணைப்பு குறியீட்டை அனுமதிப்பது', /* [TRANSLATOR_CHECK] */
+            },
+            detail: {
+              en: 'Entering a pairing code given by someone else secretly links their browser to your live WhatsApp chats.',
+              hi: 'किसी और का दिया पेयरिंग कोड डालने से उनके ब्राउज़र में आपका पूरा WhatsApp जुड़ जाता है।', /* [TRANSLATOR_CHECK] */
+              ta: 'மற்றவர்கள் தரும் இணைப்பு குறியீட்டை உள்ளிட்டால் அவர்களின் உலாவியில் உங்கள் WhatsApp இணைக்கப்படும்.', /* [TRANSLATOR_CHECK] */
+            },
+          },
+        ],
+        choices: [
+          {
+            id: 'c_p9_cancel_devices',
+            label: {
+              en: 'Dismiss the prompt, open Linked Devices to check/log out unknown sessions, and warn your friend',
+              hi: 'प्रॉम्प्ट रद्द करें, Linked Devices में अज्ञात सेशन लॉग-आउट करें और दोस्त को सचेत करें', /* [TRANSLATOR_CHECK] */
+              ta: 'அனுமதியை ரத்து செய்து Linked Devices-ல் தெரியாத சாதனங்களை Log Out செய்து நண்பரை எச்சரிக்கவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'safe',
+            nextStep: null,
+            outcome: {
+              score: 2,
+              freezeStep: 's_p9_code',
+              summary: {
+                en: 'Never approve a device link you did not start yourself. Dismissing the code and checking Linked Devices keeps your WhatsApp chats under your control.',
+                hi: 'जो डिवाइस लिंक आपने खुद शुरू न किया हो उसे कभी मंज़ूर न करें। कोड रद्द करके और Linked Devices जाँचकर आपने अपना खाता बचाया।', /* [TRANSLATOR_CHECK] */
+                ta: 'நீங்கள் தொடங்காத சாதன இணைப்பை ஒருபோதும் அனுமதிக்காதீர்கள். Linked Devices-ஐச் சரிபார்த்தது உங்கள் கணக்கைக் காத்தது.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p9_enter_code',
+            label: {
+              en: 'Enter {{amount}} so you can finally view the photo',
+              hi: 'फ़ोटो देखने के लिए {{amount}} कोड दर्ज कर दें', /* [TRANSLATOR_CHECK] */
+              ta: 'படத்தைப் பார்க்க {{amount}} குறியீட்டை உள்ளிடவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'trap',
+            nextStep: null,
+            outcome: {
+              score: 0,
+              freezeStep: 's_p9_code',
+              summary: {
+                en: 'The attacker counted on photo curiosity to make you pair their browser via ghost pairing. Open Linked Devices right away, log out unknown browsers, and report on 1930 if misused.',
+                hi: 'हमलावर ने फ़ोटो की जिज्ञासा का फायदा उठाकर घोस्ट पेयरिंग से आपका WhatsApp जोड़ा। तुरंत Linked Devices खोलकर अज्ञात ब्राउज़र लॉग-आउट करें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'புகைப்பட ஆர்வத்தைப் பயன்படுத்தி உங்கள் WhatsApp-ஐ இணைத்துவிட்டார்கள். உடனே Linked Devices-ல் தெரியாத உலாவிகளை Log Out செய்து 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+          {
+            id: 'c_p9_ignore_only',
+            label: {
+              en: 'Ignore the prompt without checking Linked Devices',
+              hi: 'प्रॉम्प्ट अनदेखा कर दें और Linked Devices न जाँचें', /* [TRANSLATOR_CHECK] */
+              ta: 'Linked Devices-ஐச் சரிபார்க்காமல் சாதாரணமாக விட்டுவிடவும்', /* [TRANSLATOR_CHECK] */
+            },
+            actionType: 'cautious',
+            nextStep: null,
+            outcome: {
+              score: 1,
+              freezeStep: 's_p9_code',
+              summary: {
+                en: 'Not entering the code kept you safe, and checking Linked Devices plus warning your friend closes the loop.',
+                hi: 'कोड न डालना सुरक्षित था, लेकिन Linked Devices जाँचकर दोस्त को बताना पूरी सुरक्षा देता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'குறியீட்டை உள்ளிடாதது நல்லது; Linked Devices-ஐச் சரிபார்த்து நண்பருக்கும் தகவல் சொல்வது முழுப் பாதுகாப்பைத் தரும்.', /* [TRANSLATOR_CHECK] */
+              },
+            },
+          },
+        ],
+      },
+    },
+    redFlags: [
+      {
+        id: 'rf_p9_photo_lure',
+        stepId: 's_p9_msg',
+        regionKey: 'rf_p9_photo_lure',
+        fallbackRegion: { top: 20, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'Shock photo message from a known contact’s account',
+          hi: 'परिचित संपर्क के खाते से चौंकाने वाला फ़ोटो संदेश', /* [TRANSLATOR_CHECK] */
+          ta: 'தெரிந்த நபரிடமிருந்து அதிர்ச்சியூட்டும் புகைப்படச் செய்தி', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Compromised accounts blast “is this you?” links to hijack contacts next.',
+          hi: 'हैक किए गए खाते दूसरों के संपर्कों को निशाना बनाने के लिए ऐसे लिंक भेजते हैं।', /* [TRANSLATOR_CHECK] */
+          ta: 'திருடப்பட்ட கணக்குகள் மற்றவர்களின் கணக்குகளைக் கைப்பற்ற இத்தகைய லிங்குகளை அனுப்பும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p9_lure_link',
+        stepId: 's_p9_msg',
+        regionKey: 'rf_p9_lure_link',
+        fallbackRegion: { top: 48, left: 6, width: 88, height: 22 },
+        title: {
+          en: 'External link asking to confirm your WhatsApp number',
+          hi: 'फ़ोटो के लिए फ़ोन नंबर माँगने वाला बाहरी लिंक', /* [TRANSLATOR_CHECK] */
+          ta: 'எண்ணை உறுதிப்படுத்தக் கேட்கும் வெளிப்புற லிங்க்', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Real photos do not ask for your phone number to initiate device linking.',
+          hi: 'असली फ़ोटो देखने के लिए डिवाइस-लिंक हेतु फ़ोन नंबर नहीं माँगा जाता।', /* [TRANSLATOR_CHECK] */
+          ta: 'புகைப்படத்தைப் பார்க்க உங்கள் எண்ணைக் கொடுத்து சாதனத்தை இணைக்கத் தேவையில்லை.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+      {
+        id: 'rf_p9_pair_code',
+        stepId: 's_p9_code',
+        regionKey: 'rf_p9_pair_code',
+        fallbackRegion: { top: 34, left: 6, width: 88, height: 34 },
+        title: {
+          en: 'Link a Device pairing code sent by someone else',
+          hi: 'किसी दूसरे द्वारा भेजा गया डिवाइस-लिंक पेयरिंग कोड', /* [TRANSLATOR_CHECK] */
+          ta: 'மற்றவர்கள் அனுப்பும் சாதன இணைப்பு குறியீடு', /* [TRANSLATOR_CHECK] */
+        },
+        explanation: {
+          en: 'Approving a pairing code you did not start hands over live chat access.',
+          hi: 'ऐसा कोड मंज़ूर करने से सामने वाले को आपके चैट का पूरा एक्सेस मिल जाता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'நீங்கள் தொடங்காத இணைப்பு குறியீட்டை அனுமதித்தால் உங்கள் அரட்டைகள் பிறருக்குத் திறக்கும்.', /* [TRANSLATOR_CHECK] */
+        },
+      },
+    ],
+    reveal: {
+      giveaways: [
+        {
+          en: '“Is this you in this photo?” lure link coming from a friend’s WhatsApp account.',
+          hi: 'दोस्त के WhatsApp से “क्या इस फ़ोटो में तुम हो?” लिंक आना।', /* [TRANSLATOR_CHECK] */
+          ta: 'நண்பரின் WhatsApp-ல் “இந்தப் படத்தில் நீங்களா?” லிங்க் வருவது.', /* [TRANSLATOR_CHECK] */
+        },
+        {
+          en: 'Request to enter or approve a Link a Device pairing code you did not initiate.',
+          hi: 'ऐसा डिवाइस-लिंक कोड डालने को कहना जिसे आपने शुरू नहीं किया।', /* [TRANSLATOR_CHECK] */
+          ta: 'நீங்கள் தொடங்காத சாதன இணைப்பு குறியீட்டை உள்ளிடச் சொல்வது.', /* [TRANSLATOR_CHECK] */
+        },
+      ],
+      nextTime: {
+        en: 'Never enter a pairing code someone else gives you, check Linked Devices to log out unknown browsers, and warn your friend by phone call.',
+        hi: 'किसी और का दिया पेयरिंग कोड कभी न डालें, Linked Devices में अज्ञात ब्राउज़र लॉग-आउट करें और दोस्त को कॉल करके बताएं।', /* [TRANSLATOR_CHECK] */
+        ta: 'மற்றவர்கள் தரும் இணைப்பு குறியீட்டை உள்ளிடாதீர்கள், Linked Devices-ல் தெரியாத உலாவிகளை Log Out செய்து நண்பரை எச்சரியுங்கள்.', /* [TRANSLATOR_CHECK] */
+      },
+      source: {
+        type: 'State Cyber Police Advisory',
+        label: {
+          en: 'WhatsApp Ghost Pairing & Photo-Link Hijack Warning (Maharashtra Cyber Police)',
+          hi: 'WhatsApp घोस्ट पेयरिंग व फ़ोटो लिंक चेतावनी (महाराष्ट्र साइबर पुलिस)', /* [TRANSLATOR_CHECK] */
+          ta: 'WhatsApp கோஸ்ட் பேரிங் எச்சரிக்கை (மகாராஷ்டிரா சைபர் போலீஸ்)', /* [TRANSLATOR_CHECK] */
         },
       },
     },

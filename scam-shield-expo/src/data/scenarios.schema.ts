@@ -96,7 +96,11 @@ export type ScreenUIType =
   | 'mule_rental_dm'
   | 'mule_rental_credit_alert'
   | 'echallan_wa_apk'
-  | 'echallan_apk_install';
+  | 'echallan_apk_install'
+  | 'care_cutoff_sms'
+  | 'care_remote_app'
+  | 'ghost_pair_dm'
+  | 'ghost_pair_prompt';
 
 export interface LocalizedText {
   en: string;
@@ -255,9 +259,9 @@ export function validateScenarios(list: Scenario[]): true {
     '3.1', '3.2', '3.3',
     '4.1', '4.2', '4.3',
     '5.1', '5.2', '5.3',
-    '6.1', '6.2', '6.3',
+    '6.1', '6.2', '6.3', '6.4',
     '7.1', '7.2', '7.3',
-    '8.1', '8.2', '8.3', '8.4',
+    '8.1', '8.2', '8.3', '8.4', '8.5',
     '10.1', '11.1', '12.1', '12.2', '13.1', '14.1', '14.2',
   ]);
   const seenIds = new Set<string>();

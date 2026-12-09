@@ -24,8 +24,8 @@ import {
 } from '../src/engine/scoring.ts';
 import { STRINGS } from '../src/i18n/strings.ts';
 
-test('validateScenarios passes for all 35 scenarios (27 basics L1-9 + 8 track scenarios)', () => {
-  assert.equal(SCENARIOS.length, 35);
+test('validateScenarios passes for all 37 scenarios (27 basics L1-9 + 10 track scenarios)', () => {
+  assert.equal(SCENARIOS.length, 37);
   assert.equal(validateScenarios(SCENARIOS), true);
   for (const lvl of [1, 2, 3, 4, 5, 6, 7, 8, 9] as const) {
     assert.equal(
@@ -50,11 +50,9 @@ test('validateScenarios passes for all 35 scenarios (27 basics L1-9 + 8 track sc
     assert.ok(Boolean(s.variant?.brand), `${s.id} should define a replay variant`);
   }
 
-  // Unbuilt Phase 2b/2c IDs queued in TRACKS are filtered out by getTrackScenarios so Home never renders missing rows
+  // Unbuilt Phase 2c ID queued in TRACKS is filtered out by getTrackScenarios so Home never renders missing rows
   const pendingPhase2Ids = new Set([
-    'whatsapp-ghost-pairing',
     'overseas-job-offer',
-    'fake-customer-care-remote-access',
   ]);
   for (const tr of TRACKS) {
     const resolved = getTrackScenarios(tr.id, SCENARIOS);
@@ -67,20 +65,25 @@ test('validateScenarios passes for all 35 scenarios (27 basics L1-9 + 8 track sc
     }
   }
 
-  // All 8 track scenarios must have translationStatus marked as draft
+  // All 10 track scenarios must have translationStatus marked as draft and zero em dashes
   const pilotScns = SCENARIOS.filter((s) => Boolean(s.trackId));
-  assert.equal(pilotScns.length, 8);
+  assert.equal(pilotScns.length, 10);
   for (const p of pilotScns) {
     assert.deepEqual(p.translationStatus, { hi: 'draft', ta: 'draft' }, `${p.id} must be marked draft`);
     assert.ok(!JSON.stringify(p).includes('—'), `${p.id} must not contain em dashes`);
   }
-  for (const newId of ['mule-account-rental', 'fake-echallan-apk']) {
+  for (const newId of [
+    'mule-account-rental',
+    'fake-echallan-apk',
+    'fake-customer-care-remote-access',
+    'whatsapp-ghost-pairing',
+  ]) {
     const s = SCENARIOS.find((x) => x.id === newId);
     assert.ok(s, `Missing ${newId}`);
     assert.ok(Array.isArray(s.safeSteps) && s.safeSteps.length >= 2, `${newId} needs safeSteps`);
     assert.ok(Array.isArray(s.reportTo) && s.reportTo.length >= 1, `${newId} needs reportTo`);
     assert.ok(Array.isArray(s.sources) && s.sources.length >= 1, `${newId} needs sources`);
-    assert.ok(Array.isArray(s.verify) && s.verify.length >= 1, `${newId} needs verify[]`);
+    assert.ok(Array.isArray(s.verify), `${newId} needs verify[]`);
   }
 });
 

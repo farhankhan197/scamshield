@@ -14,11 +14,11 @@ All Hindi (`hi`) and Tamil (`ta`) strings for new track UI copy (`src/i18n/strin
 | `scn_p6_predatory_journal` | `campus` | `draft` | `draft` |
 | `mule-account-rental` | `campus` | `draft` | `draft` |
 | `fake-echallan-apk` | `bills` | `draft` | `draft` |
+| `fake-customer-care-remote-access` | `bills` | `draft` | `draft` |
+| `whatsapp-ghost-pairing` | `chats` | `draft` | `draft` |
 
 ## Pending Phase 2 Scenarios (Will Enter as `draft`)
 
-- `fake-customer-care-remote-access` (`bills`)
-- `whatsapp-ghost-pairing` (`chats`)
 - `overseas-job-offer` (`careers`, `sensitive`)
 
 ## UI Strings (`src/i18n/strings.ts`)

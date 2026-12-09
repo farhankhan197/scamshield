@@ -10,7 +10,7 @@ import {
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import { DeviceFrame } from '@/components/DeviceFrame';
-import { AnimatedXPBar, ArcadeButton, GameCard, MiniLabel } from '@/components/GameUI';
+import { AnimatedXPBar, ArcadeButton, GameCard } from '@/components/GameUI';
 import { ClockIcon, MagnifierIcon } from '@/components/Icons';
 import {
   interpolate,
@@ -216,7 +216,7 @@ export default function ScenarioStageScreen() {
     }, 1000);
 
     return () => clearInterval(id);
-  }, [effectiveTimedSeconds, isPaused, scenarioKey, timerLeft]);
+  }, [activeScenario?.timedSeconds, effectiveTimedSeconds, isPaused, scenarioKey, timerLeft]);
 
   useEffect(() => {
     if (!activeScenario || !effectiveTimedSeconds || completedRef.current || !scenarioKey) return;
@@ -228,7 +228,7 @@ export default function ScenarioStageScreen() {
         summary: t.timeoutSummary,
       });
     }
-  }, [activeScenario, effectiveStepId, finishWithOutcome, scenarioKey, t.timeoutSummary, timerState.key, timerState.left]);
+  }, [activeScenario, effectiveStepId, effectiveTimedSeconds, finishWithOutcome, scenarioKey, t.timeoutSummary, timerState.key, timerState.left]);
 
   const handleChoose = React.useCallback(
     (choice: ScenarioChoice) => {

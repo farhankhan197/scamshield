@@ -2445,6 +2445,136 @@ export function FakeScreenRenderer(props: FakeScreenProps) {
           installLabel={tr(lang, 'Install anyway', 'इंस्टॉल करें', 'நிறுவு')}
         />
       );
+
+    case 'care_cutoff_sms':
+      return (
+        <View style={[styles.sceneFillLight, { padding: 12, gap: 10 }]}>
+          <SimNoticeAlert
+            WrapRegion={InspectableRegion}
+            sharedProps={sharedInspect}
+            lang={lang}
+            severity="danger"
+            regionKey="rf_p10_cutoff_sms"
+            badgeText={tr(lang, `SMS · ${tSender}`, `SMS · ${tSender}`, `SMS · ${tSender}`)}
+            title={tOffer}
+            body={`${tr(
+              lang,
+              `Your electricity power will be disconnected tonight at 9:30 PM because your last bill is marked unpaid (${tAmount}). Call our helpdesk immediately:`,
+              `पिछला बिल बकाया (${tAmount}) होने से आज रात 9:30 बजे बिजली काट दी जाएगी। तुरंत हमारे हेल्पडेस्क नंबर पर कॉल करें:`,
+              `கடந்த மின் கட்டணம் (${tAmount}) நிலுவையில் உள்ளதால் இன்று இரவு 9:30 மணிக்கு மின்சாரம் துண்டிக்கப்படும். உடனே அழைக்கவும்:`
+            )} ${tSender} (${tUrl})`}
+          />
+        </View>
+      );
+
+    case 'care_remote_app':
+      return (
+        <SimInstallPrompt
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          warningTitle={tr(
+            lang,
+            'Caller instructs: Install Support App & Share Code',
+            'कॉलर का निर्देश: सहायता ऐप इंस्टॉल करें और कोड बताएं',
+            'அழைப்பாளர் அறிவுறுத்தல்: உதவிச் செயலியை நிறுவி குறியீட்டைப் பகிரவும்'
+          )}
+          appName={tBrand}
+          sourceNote={`${tr(lang, '9-digit session code:', '9-अंक का सेशन कोड:', '9-இலக்க அமர்வு குறியீடு:')} ${tUrl}`}
+          regionKey="rf_p10_remote_code"
+          permissionsHeading={tr(
+            lang,
+            'Permissions this app requests:',
+            'यह ऐप निम्न अनुमतियाँ माँगता है:',
+            'இந்தச் செயலி கோரும் அனுமதிகள்:'
+          )}
+          permissions={[
+            tr(
+              lang,
+              'Full screen view & remote tap control while session code is active',
+              'सेशन कोड सक्रिय रहने तक पूरी स्क्रीन देखना और दूर से फ़ोन चलाना',
+              'அமர்வு குறியீடு செயலில் இருக்கும்போது முழுத் திரையையும் கட்டுப்படுத்தல்'
+            ),
+            tr(
+              lang,
+              'Read notifications & OTP popups shown on your display',
+              'स्क्रीन पर दिखने वाले सभी नोटिफिकेशन और बैंक OTP पढ़ना',
+              'திரையில் வரும் அறிவிப்புகள் மற்றும் வங்கி OTP-களைப் படிக்க'
+            ),
+          ]}
+          cancelLabel={tr(lang, 'Decline & Uninstall', 'मना करें', 'மறுத்து நீக்கவும்')}
+          installLabel={tr(lang, 'Allow & Share Code', 'कोड साझा करें', 'குறியீட்டைப் பகிர்')}
+        />
+      );
+
+    case 'ghost_pair_dm':
+      return (
+        <SimChatThread
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          themeTone="linkedin"
+          platformName="WhatsApp"
+          contactName={tPerson}
+          contactSub={tr(lang, 'Saved Contact · Last seen 10m ago', 'सहेजा गया संपर्क', 'சேமிக்கப்பட்ட தொடர்பு')}
+          statusPill={tr(lang, 'Message', 'संदेश', 'செய்தி')}
+          bubbles={[
+            {
+              regionKey: 'rf_p9_photo_lure',
+              text: `${tOffer}`,
+              time: '4:18 PM',
+            },
+          ]}
+          embedCard={{
+            regionKey: 'rf_p9_lure_link',
+            danger: true,
+            title: tBrand,
+            subtitle: tr(
+              lang,
+              'Tap to open shared album & confirm your number',
+              'फ़ोटो देखने और अपना नंबर कन्फ़र्म करने के लिए खोलें',
+              'பகிரப்பட்ட புகைப்படத்தைப் பார்க்கத் திறக்கவும்'
+            ),
+            linkText: tUrl,
+          }}
+        />
+      );
+
+    case 'ghost_pair_prompt':
+      return (
+        <SimPermissionPrompt
+          WrapRegion={InspectableRegion}
+          sharedProps={sharedInspect}
+          lang={lang}
+          appTitle="WhatsApp"
+          originUrl={tUrl}
+          heading={tr(
+            lang,
+            'Link a Device: Enter Pairing Code?',
+            'डिवाइस लिंक करें: पेयरिंग कोड दर्ज करें?',
+            'சாதனத்தை இணைக்கவும்: இணைப்பு குறியீடு?'
+          )}
+          warningText={tr(
+            lang,
+            `${tPerson} sent code ${tAmount} and asked you to type or approve it here to view the photo.`,
+            `${tPerson} ने कोड ${tAmount} भेजा और फ़ोटो देखने के लिए इसे यहाँ दर्ज करने को कहा।`,
+            `புகைப்படத்தைப் பார்க்க ${tPerson} அனுப்பிய குறியீடு ${tAmount}-ஐ உள்ளிடச் சொல்கிறார்.`
+          )}
+          rows={[
+            {
+              regionKey: 'rf_p9_pair_code',
+              danger: true,
+              label: tr(
+                lang,
+                `Enter 8-character pairing code (${tAmount}) to link "Web Browser Session"`,
+                `वेब ब्राउज़र सेशन जोड़ने के लिए 8-अक्षर कोड (${tAmount}) दर्ज करें`,
+                `இணைய உலாவியை இணைக்க 8-எழுத்து குறியீடு (${tAmount}) உள்ளிடவும்`
+              ),
+            },
+          ]}
+          actionLabel={tr(lang, 'Approve Link Code', 'लिंक कोड मंज़ूर करें', 'இணைப்பை அனுமதி')}
+        />
+      );
   }
 }
 

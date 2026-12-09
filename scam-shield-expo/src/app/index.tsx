@@ -48,7 +48,6 @@ export default function WelcomeScreen() {
     completedTracks,
     results,
     totalScore,
-    setSelectedPersona,
     prepareLevelQueue,
     prepareTrackQueue,
   } = useGame();

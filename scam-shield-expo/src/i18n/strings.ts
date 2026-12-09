@@ -168,7 +168,7 @@ export const STRINGS = {
     tracks: {
       chats: {
         title: 'Chats, games & dating',
-        desc: 'Friend DM QR requests, game ID UPI trades & specific cafe meetups.',
+        desc: 'Friend DM QR requests, WhatsApp pairing codes, game ID UPI trades & specific cafe meetups.',
         persona: 'Chats, games & dating',
       },
       careers: {
@@ -183,7 +183,7 @@ export const STRINGS = {
       },
       bills: {
         title: 'Bills & fines',
-        desc: 'WhatsApp e-challan APK traps and fake transport fine notices.',
+        desc: 'Fake utility support remote-access apps and WhatsApp e-challan APK traps.',
         persona: 'Bills & fines',
       },
       basics: {
@@ -358,7 +358,7 @@ export const STRINGS = {
     tracks: {
       chats: {
         title: 'चैट, गेम और डेटिंग', /* [TRANSLATOR_CHECK] */
-        desc: 'दोस्त के DM से QR अनुरोध, गेम ID UPI सौदे और खास कैफे मुलाकातें।', /* [TRANSLATOR_CHECK] */
+        desc: 'दोस्त के DM से QR अनुरोध, WhatsApp पेयरिंग कोड, गेम ID UPI सौदे और खास कैफे मुलाकातें।', /* [TRANSLATOR_CHECK] */
         persona: 'चैट, गेम और डेटिंग', /* [TRANSLATOR_CHECK] */
       },
       careers: {
@@ -373,7 +373,7 @@ export const STRINGS = {
       },
       bills: {
         title: 'बिल और जुर्माना', /* [TRANSLATOR_CHECK] */
-        desc: 'WhatsApp ई-चालान APK और नकली ट्रैफिक जुर्माना संदेश।', /* [TRANSLATOR_CHECK] */
+        desc: 'नकली बिजली सहायता रिमोट-एक्सेस ऐप और WhatsApp ई-चालान APK जाल।', /* [TRANSLATOR_CHECK] */
         persona: 'बिल और जुर्माना', /* [TRANSLATOR_CHECK] */
       },
       basics: {
@@ -548,7 +548,7 @@ export const STRINGS = {
     tracks: {
       chats: {
         title: 'அரட்டை, கேம் & டேட்டிங்', /* [TRANSLATOR_CHECK] */
-        desc: 'நண்பர் DM QR கோரிக்கைகள், கேம் ID UPI வர்த்தகம் & குறிப்பிட்ட கஃபே சந்திப்புகள்.', /* [TRANSLATOR_CHECK] */
+        desc: 'நண்பர் DM QR கோரிக்கைகள், WhatsApp இணைப்பு குறியீடு, கேம் ID UPI வர்த்தகம் & குறிப்பிட்ட கஃபே சந்திப்புகள்.', /* [TRANSLATOR_CHECK] */
         persona: 'அரட்டை, கேம் & டேட்டிங்', /* [TRANSLATOR_CHECK] */
       },
       careers: {
@@ -563,7 +563,7 @@ export const STRINGS = {
       },
       bills: {
         title: 'பில் & அபராதம்', /* [TRANSLATOR_CHECK] */
-        desc: 'WhatsApp ஈ-சலான் APK மற்றும் போலி போக்குவரத்து அபராதச் செய்திகள்.', /* [TRANSLATOR_CHECK] */
+        desc: 'போலி மின்சார உதவி ரிமோட் செயலி மற்றும் WhatsApp ஈ-சலான் APK பொறிகள்.', /* [TRANSLATOR_CHECK] */
         persona: 'பில் & அபராதம்', /* [TRANSLATOR_CHECK] */
       },
       basics: {
