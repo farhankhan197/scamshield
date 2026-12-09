@@ -408,8 +408,10 @@ export function SimPaymentSheet({
       {footnote ? <Text style={[styles.payFootnote, fBody('400')]}>{footnote}</Text> : null}
 
       {actionRegionKey ? (
-        <WrapRegion regionKey={actionRegionKey} {...sharedProps} style={styles.payActionBox}>
-          <Text style={[styles.payActionText, fBody('700')]}>{actionLabel}</Text>
+        <WrapRegion regionKey={actionRegionKey} {...sharedProps}>
+          <View style={styles.payActionBox}>
+            <Text style={[styles.payActionText, fBody('700')]}>{actionLabel}</Text>
+          </View>
         </WrapRegion>
       ) : (
         <View style={styles.payActionBox}>
