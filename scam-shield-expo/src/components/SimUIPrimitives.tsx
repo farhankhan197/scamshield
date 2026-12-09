@@ -254,7 +254,7 @@ export function SimPermissionPrompt({
 
         {qrSection ? (
           <WrapRegion regionKey={qrSection.regionKey || ''} {...sharedProps}>
-            <View style={styles.qrAuthCard}>
+            <View style={[styles.qrAuthCard, { borderWidth: 0 }]}>
               <View style={styles.qrFrame}>
                 <QrMockIcon size={58} />
               </View>
@@ -391,7 +391,7 @@ export function SimPaymentSheet({
       <View style={styles.lineItemsWrap}>
         {lineItems.map((it, i) => (
           <View key={i} style={styles.lineItemRow}>
-            <Text style={[styles.lineItemName, fBody('400')]} numberOfLines={1}>
+            <Text style={[styles.lineItemName, fBody('400')]}>
               {it.label}
             </Text>
             <Text style={[styles.lineItemVal, fBody('600')]}>{it.value}</Text>
@@ -466,7 +466,7 @@ export function SimFileViewer({
       <View style={styles.ideFilesCol}>
         {files.map((file) => {
           const codeCard = (
-            <View style={styles.codeBlockBox}>
+            <View style={[styles.codeBlockBox, file.regionKey ? { borderWidth: 0 } : null]}>
               <Text style={[styles.codeFileLabel, fBody('700')]}>{file.filename}</Text>
               {file.lines.map((ln) => (
                 <View
@@ -632,7 +632,7 @@ export function SimInstallPrompt({
           <Text style={[styles.installSourceNote, fBody('400')]}>{sourceNote}</Text>
         ) : null}
         <WrapRegion regionKey={regionKey} {...sharedProps}>
-          <View style={styles.installPermsBox}>
+          <View style={[styles.installPermsBox, { borderWidth: 0 }]}>
             <Text style={[styles.installPermsHead, fBody('700')]}>{permissionsHeading}</Text>
             {permissions.map((perm, idx) => (
               <Text key={idx} style={[styles.installPermItem, fBody('400')]}>
@@ -719,7 +719,7 @@ export function SimMockBrowserPage({
         {noticeText ? (
           noticeRegionKey ? (
             <WrapRegion regionKey={noticeRegionKey} {...sharedProps}>
-              <View style={styles.browserNoticeBox}>
+              <View style={[styles.browserNoticeBox, { borderWidth: 0 }]}>
                 <Text style={[styles.browserNoticeText, fBody('600')]}>{noticeText}</Text>
               </View>
             </WrapRegion>
@@ -1037,6 +1037,7 @@ const styles = StyleSheet.create({
   lineItemRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'flex-start',
     gap: 8,
   },
   lineItemName: {
@@ -1045,6 +1046,9 @@ const styles = StyleSheet.create({
     color: '#334155',
   },
   lineItemVal: {
+    flexShrink: 1,
+    maxWidth: '52%',
+    textAlign: 'right',
     fontSize: 11.5,
     color: '#0F172A',
   },
@@ -1052,7 +1056,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderTopWidth: 1,
+    minHeight: 38,
+    paddingVertical: 4,
     borderTopColor: '#CBD5E1',
     paddingTop: 7,
     marginTop: 2,

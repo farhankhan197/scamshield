@@ -12,7 +12,7 @@ import { useRouter } from 'expo-router';
 import { ConfettiBurst } from '@/components/ConfettiBurst';
 import { AnimatedXPBar, ArcadeButton, GameCard, PulseShieldEmblem } from '@/components/GameUI';
 import { StarIcon } from '@/components/Icons';
-import { loc } from '@/data/scenarios.schema';
+import { interpolate, loc } from '@/data/scenarios.schema';
 import { getTrackScenarios, TRACKS } from '@/data/tracks';
 import { useGame } from '@/engine/gameStore';
 import { computeEffectiveMaxScore, computeLevelScore, computeTrackScore, getBadgeKey, LEVEL_NUMBERS } from '@/engine/scoring';
@@ -64,8 +64,11 @@ export default function FinalSummaryScreen() {
   });
 
   const maxScore = computeEffectiveMaxScore(scenarios, results);
+  const totalSkippedCount = scenarios.filter((s) => Boolean(results[s.id]?.skipped)).length;
   const badgeKey = getBadgeKey(totalScore, maxScore);
-  const badgeTitle = t.badgeTitles[badgeKey];
+  const badgeTitle =
+    t.badgeTitles[badgeKey] +
+    (totalSkippedCount > 0 ? ` (${totalSkippedCount} ${t.skippedLabel})` : '');
 
   const played = Object.values(results).filter((r) => !r.skipped);
   const avgSec = played.length
@@ -124,7 +127,10 @@ export default function FinalSummaryScreen() {
 
             <View style={styles.statsGrid}>
               {[
-                { val: `${totalScore} / ${maxScore}`, label: t.statScore },
+                {
+                  val: `${totalScore} / ${maxScore}${totalSkippedCount > 0 ? interpolate(t.skippedSummaryNote, { count: totalSkippedCount }) : ''}`,
+                  label: t.statScore,
+                },
                 { val: `${avgSec}s`, label: t.statAvgTime },
                 { val: `${inspectedTotal} / ${flagsTotal}`, label: t.statClues },
                 { val: `${masteredRetry}`, label: t.statRetries },
@@ -174,6 +180,7 @@ export default function FinalSummaryScreen() {
                 if (trackScenarios.length === 0) return null;
                 const trackScore = computeTrackScore(trackScenarios, results);
                 const trackMax = computeEffectiveMaxScore(trackScenarios, results);
+                const trackSkipped = trackScenarios.filter((s) => Boolean(results[s.id]?.skipped)).length;
                 const keyStr = tr.id;
                 const isOpen = Boolean(expandedLevels[keyStr]);
 
@@ -195,6 +202,7 @@ export default function FinalSummaryScreen() {
                       </View>
                       <Text style={[styles.levelGroupScore, { fontFamily: getBodyFont(lang, '800') }]}>
                         {trackScore} / {trackMax}
+                        {trackSkipped > 0 ? `, ${trackSkipped} ${t.skippedLabel}` : ''}
                       </Text>
                       <Text style={[styles.levelGroupChevron, { fontFamily: getBodyFont(lang, '800') }]}>
                         {isOpen ? '−' : '+'}
@@ -213,7 +221,7 @@ export default function FinalSummaryScreen() {
                             <View key={s.id} style={styles.rowItem}>
                               <View style={{ flex: 1 }}>
                                 <Text style={[styles.rowTitle, { fontFamily: getBodyFont(lang, '700') }]}>
-                                  {s.courseModule}: {loc(s.learningObjective, lang)}
+                                  {loc(s.learningObjective, lang)}
                                 </Text>
                                 <Text style={[styles.rowMeta, { fontFamily: getBodyFont(lang, '400') }]}>
                                   {isSkipped
@@ -280,7 +288,7 @@ export default function FinalSummaryScreen() {
                             <View key={s.id} style={styles.rowItem}>
                               <View style={{ flex: 1 }}>
                                 <Text style={[styles.rowTitle, { fontFamily: getBodyFont(lang, '700') }]}>
-                                  {s.courseModule}: {loc(s.learningObjective, lang)}
+                                  {loc(s.learningObjective, lang)}
                                 </Text>
                                 <Text style={[styles.rowMeta, { fontFamily: getBodyFont(lang, '400') }]}>
                                   {timeTxt} • {r ? `${r.inspectedCount}/${r.totalFlags}` : '0'}{' '}

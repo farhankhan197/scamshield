@@ -11,7 +11,7 @@ import { useRouter } from 'expo-router';
 
 import { ConfettiBurst } from '@/components/ConfettiBurst';
 import { DeviceFrame } from '@/components/DeviceFrame';
-import { AnimatedStar, ArcadeButton, GameCard, MiniLabel } from '@/components/GameUI';
+import { AnimatedStar, ArcadeButton, GameCard } from '@/components/GameUI';
 import { interpolate, loc, renderScnText } from '@/data/scenarios.schema';
 import { useGame } from '@/engine/gameStore';
 import { SoundFX } from '@/engine/sound';
@@ -135,7 +135,6 @@ export default function RevealScreen() {
             >
               {t.revealHeading}
             </Text>
-            <MiniLabel>{interpolate(t.moduleLabel, { mod: activeScenario.courseModule })}</MiniLabel>
           </View>
           <ArcadeButton
             label={t.pauseExitBtn}

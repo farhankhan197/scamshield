@@ -50,4 +50,6 @@ All 11 track scenarios below remain marked `draft` for Hindi (`hi`) and Tamil (`
 2. **Play & Replay**: Complete at least one scenario in each track and confirm 2 steps + replay variant randomization on retry (`score === 0`).
 3. **Sensitive Guards (`overseas-job-offer`)**: Confirm no timer renders, `1930 (cybercrime.gov.in)` banner is visible on every step, and tapping `Skip / Exit` marks the scenario `"Skipped"` on `level-summary` and `summary` without counting as a fail or `0` against score.
 4. **Trainer View (`ModalsHost`)**: Confirm every scenario's `sources[]` and `verify[]` render accurately inside Trainer view.
-5. **Android Device / Emulator**: Run Expo Go / Android build to verify Noto Sans Devanagari/Tamil font rendering, native shadow elevation, `ScrollView` ergonomics, and sensitive `Skip / Exit` flow on device.
+5. **Android Physical Device (Expo Go & Development Build)**:
+   - Run `npx expo start` inside `scam-shield-expo/` and scan the QR code on a physical Android phone using **Expo Go** to verify Noto Sans Devanagari/Tamil font rendering, native shadow elevation, `ScrollView` ergonomics, and sensitive `Skip / Exit` flow on device.
+   - Note: A **development build** (`npx expo run:android` or EAS dev client) is needed if Expo Go is not sufficient (for example, when custom native modules outside the Expo Go runtime are added).
