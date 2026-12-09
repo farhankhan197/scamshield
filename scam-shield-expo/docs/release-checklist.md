@@ -1,5 +1,15 @@
 # Scam Shield Release Checklist
 
+## Not ready to publish
+- **Draft translations:** All Hindi (`hi`) and Tamil (`ta`) text in the 11 track scenarios and live-mode specs/strings is still marked `draft` and requires native speaker review.
+- **Open `verify[]` items:** Unverified scenario claims remain across `scn_p1_ai_liveness`, `scn_p2_dating_cafe`, `scn_p3_discord_qr`, `scn_p4_bgmi_ncrp`, `scn_p5_dev_repo`, `scn_p6_predatory_journal`, `mule-account-rental`, `fake-customer-care-remote-access`, `whatsapp-ghost-pairing`, and `overseas-job-offer` (details in Section 1 below).
+- **Tele-MANAS `14416` unverified:** Acute-distress helpline `14416`, `112` wording, and HI/TA distress keywords are not yet verified.
+- **Live mode Phase 3 incomplete:** `fake-customer-care-remote-access` and `whatsapp-ghost-pairing` live flows are not yet tested end-to-end against the real API, `scripts/live-eval.ts` is not created, and `docs/live-eval-report.md` is not generated.
+- **Live-mode screenshots missing:** EN (`1280x800` & `360x800` live chat, privacy notice, fallback) and HI (`360x800` live chat) screenshots were blocked by browser tool quota (`429`).
+- **Tamil live mode hidden:** Intentionally hidden (`liveLanguages: ['en', 'hi']`) until native review of real transcripts.
+- **Real Android phone test not done:** Physical device testing via Expo Go / development build is still pending.
+- **Groq Zero Data Retention (ZDR):** Must be switched on in Groq Console Data Controls before any live trial.
+
 ## 1. Open `verify[]` & Source Verification Items by Scenario
 
 ### Live Mode (Distress Support)
