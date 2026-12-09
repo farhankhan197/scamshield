@@ -8,7 +8,7 @@ export function supportsJsonSchema(model: string): boolean {
   const m = model.toLowerCase();
   if (m.includes('gpt-oss')) return true;
   if (m.includes('llama-4') || m.includes('kimi')) return true;
-  // llama-3.3-70b-versatile and llama-3.1-8b-instant use json_object mode reliably
+  // qwen3, llama-3.3-70b-versatile, and llama-3.1-8b-instant use json_object mode
   return false;
 }
 
@@ -20,22 +20,30 @@ export class RealGroqClient implements GroqClient {
   }
 
   async generateTurn(params: GroqGenerateParams): Promise<GroqGenerateResult> {
+    const mLower = params.model.toLowerCase();
+    const isReasoningModel = mLower.includes('gpt-oss') || mLower.includes('qwen3');
+    const body: Record<string, unknown> = {
+      model: params.model,
+      messages: [
+        { role: 'system', content: params.systemPrompt },
+        ...params.messages,
+      ],
+      response_format: params.responseFormat,
+      // Reasoning models spend tokens on internal thought before emitting JSON
+      max_tokens: isReasoningModel ? Math.max(params.maxTokens, 512) : params.maxTokens,
+      temperature: 0.6,
+    };
+    if (isReasoningModel) {
+      body.reasoning_effort = mLower.includes('qwen3') ? 'none' : 'low';
+    }
+
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${this.apiKey}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        model: params.model,
-        messages: [
-          { role: 'system', content: params.systemPrompt },
-          ...params.messages,
-        ],
-        response_format: params.responseFormat,
-        max_tokens: params.maxTokens,
-        temperature: 0.6,
-      }),
+      body: JSON.stringify(body),
       signal: AbortSignal.timeout(params.timeoutMs),
     });
 

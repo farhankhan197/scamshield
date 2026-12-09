@@ -2,6 +2,9 @@
 
 ## 1. Open `verify[]` & Source Verification Items by Scenario
 
+### Live Mode (Distress Support)
+- **Live chat acute-distress screen:** Verify Tele-MANAS national mental-health helpline `14416` and emergency number `112` wording, plus HI/TA distress keywords before public release.
+
 ### Original 6 Pilot Scenarios (`reveal.source.verificationNote`)
 - **`scn_p1_ai_liveness`** (`careers`): Cite exact I4C / CyberDost bulletin date/number prior to public release.
 - **`scn_p2_dating_cafe`** (`chats`): Reference specific Delhi/Mumbai/Bengaluru police press note & bill range figures before shipping.

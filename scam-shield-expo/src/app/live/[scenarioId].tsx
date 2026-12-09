@@ -53,7 +53,7 @@ export default function LiveScenarioScreen() {
   const liveSpec = useMemo(() => getLiveSpecByScriptedId(scenarioId), [scenarioId]);
   const fakeCard = useMemo(() => createFakeIdentityCard(), []);
 
-  const [phase, setPhase] = useState<'notice' | 'chat' | 'fallback' | 'distress'>('notice');
+  const [phase, setPhase] = useState<'notice' | 'chat' | 'fallback' | 'distress_scam' | 'distress_support'>('notice');
   const [sessionInfo, setSessionInfo] = useState<{ sessionId: string; sessionToken: string } | null>(null);
   const [transcript, setTranscript] = useState<LiveTranscriptItem[]>([]);
   const [activeArtifact, setActiveArtifact] = useState<LiveArtifactSpec | null>(null);
@@ -204,7 +204,7 @@ export default function LiveScenarioScreen() {
     }
 
     if (resp.distressTriggered || resp.breakCharacter) {
-      setPhase('distress');
+      setPhase(resp.distressCase === 'real_scam_victim' ? 'distress_scam' : 'distress_support');
       return;
     }
 
@@ -294,13 +294,18 @@ export default function LiveScenarioScreen() {
     );
   }
 
-  if (phase === 'distress') {
+  if (phase === 'distress_scam' || phase === 'distress_support') {
+    const isSupport = phase === 'distress_support';
     return (
       <ScrollView contentContainerStyle={styles.container}>
         <GameCard bgColor={TOKENS.surface} reducedMotion={reducedMotion}>
           <View style={styles.cardBody}>
-            <Text style={[styles.heading, { fontFamily: getDisplayFont(lang, '700') }]}>{t.liveDistressTitle}</Text>
-            <Text style={[styles.bodyText, { fontFamily: getBodyFont(lang, '400') }]}>{t.liveDistressBody}</Text>
+            <Text style={[styles.heading, { fontFamily: getDisplayFont(lang, '700') }]}>
+              {isSupport ? t.liveDistressSupportTitle : t.liveDistressTitle}
+            </Text>
+            <Text style={[styles.bodyText, { fontFamily: getBodyFont(lang, '400') }]}>
+              {isSupport ? t.liveDistressSupportBody : t.liveDistressBody}
+            </Text>
             <ArcadeButton label={t.backBtn} variant="primary" lang={lang} reducedMotion={reducedMotion} onPress={() => router.replace('/')} />
           </View>
         </GameCard>

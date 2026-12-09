@@ -37,6 +37,8 @@ export interface LiveTurnRequest {
   playerMessage: string;
 }
 
+export type DistressCase = 'none' | 'real_scam_victim' | 'acute_distress';
+
 export interface LiveTurnResponse {
   reply: string;
   tacticId: string;
@@ -46,6 +48,7 @@ export interface LiveTurnResponse {
   endConversation: boolean;
   breakCharacter: boolean;
   distressTriggered: boolean;
+  distressCase: DistressCase;
   turnsRemaining: number;
   usedFallback: boolean;
 }

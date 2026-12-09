@@ -487,9 +487,10 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   );
 
   const activeScenario = useMemo(() => {
-    if (!activeQueueItem) return null;
-    return scenarios.find((s) => s.id === activeQueueItem.scenarioId) ?? null;
-  }, [activeQueueItem, scenarios]);
+    const targetId = activeQueueItem?.scenarioId ?? lastOutcome?.scenarioId;
+    if (!targetId) return null;
+    return scenarios.find((s) => s.id === targetId) ?? null;
+  }, [activeQueueItem, lastOutcome, scenarios]);
 
   const totalScore = useMemo(
     () => computeTotalScore(scenarios, results),

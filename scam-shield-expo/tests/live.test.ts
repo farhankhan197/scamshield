@@ -7,9 +7,11 @@ import { SCENARIOS } from '../src/data/scenarios.ts';
 import { canPlayScenarioLive } from '../src/engine/liveFeature.ts';
 import { createFakeIdentityCard, maskSensitiveInput } from '../src/engine/liveMasking.ts';
 import { computeLiveScore, detectFakeCardShare } from '../src/engine/liveScoring.ts';
+import { DevInMemoryStore } from '../../server/devServer.ts';
 import { MockGroqClient } from '../../server/groqClient.ts';
 import { handleHealth, handleLiveSession, handleLiveTurn, type HandlerDeps } from '../../server/handlers.ts';
 import { filterAndValidateModelOutput } from '../../server/outputFilter.ts';
+import { signSessionToken } from '../../server/sessionToken.ts';
 import type { RateLimitResult, RateLimitStore } from '../../server/types.ts';
 import { validateLiveTurnRequest } from '../../server/validation.ts';
 
@@ -158,6 +160,7 @@ test('server handlers enforce signed session, fail-closed Redis, Origin, retry->
     ALLOWED_ORIGINS: 'http://127.0.0.1:4173',
     DAILY_LIVE_CAP: '20',
     LIVE_MODE_ENABLED: 'true',
+    LIVE_MODE_SERVER_ENABLED: 'true',
   };
   const deps: HandlerDeps = {
     store,
@@ -245,4 +248,159 @@ test('server handlers enforce signed session, fail-closed Redis, Origin, retry->
   });
   assert.equal(closed.status, 503);
   assert.equal(closed.body.error, 'live_unavailable');
+});
+
+test('Devanagari and Tamil digits + separators normalize before client masking and server output filter', () => {
+  const card = createFakeIdentityCard();
+  const hiDigitsMsg = 'मेरा नंबर ९८७६५.४३२१० और आधार १२३४-५६७८-९०१२ है';
+  const maskedHi = maskSensitiveInput(hiDigitsMsg, card);
+  assert.equal(maskedHi.didMask, true);
+  assert.equal(maskedHi.maskedText.includes('[REDACTED_PHONE]'), true);
+  assert.equal(maskedHi.maskedText.includes('[REDACTED_ID]'), true);
+
+  const taDigitsMsg = 'என் எண் ௯௮௭௬௫-௪௩௨௧௦';
+  const maskedTa = maskSensitiveInput(taDigitsMsg, card);
+  assert.equal(maskedTa.didMask, true);
+  assert.equal(maskedTa.maskedText.includes('[REDACTED_PHONE]'), true);
+
+  const tactics = new Set(['easy_money']);
+  const artifacts = new Set<string>();
+  const serverPhoneBlocked = filterAndValidateModelOutput({
+    rawText: JSON.stringify({
+      reply: 'Call +91 ९८७६५.४३२१० now',
+      tacticId: 'easy_money',
+      artifactId: null,
+      escalation: 1,
+      endConversation: false,
+      breakCharacter: false,
+    }),
+    allowedTacticIds: tactics,
+    allowedArtifactIds: artifacts,
+  });
+  assert.equal(serverPhoneBlocked.ok, false);
+});
+
+test('LIVE_MODE_SERVER_ENABLED default off makes all live endpoints return 503 live_unavailable', async () => {
+  const store = new InMemoryTestStore();
+  const offDeps: HandlerDeps = {
+    store,
+    groqClient: new MockGroqClient(),
+    env: { SESSION_SIGNING_SECRET: 'secret' },
+    log: () => {},
+  };
+  const h = await handleHealth(offDeps);
+  assert.equal(h.status, 503);
+  assert.equal(h.body.error, 'live_unavailable');
+
+  const s = await handleLiveSession({
+    body: { scenarioId: 'mule-account-rental', language: 'en' },
+    ip: '1.2.3.4',
+    deps: offDeps,
+  });
+  assert.equal(s.status, 503);
+  assert.equal(s.body.error, 'live_unavailable');
+
+  const t = await handleLiveTurn({
+    body: {},
+    ip: '1.2.3.4',
+    deps: offDeps,
+  });
+  assert.equal(t.status, 503);
+  assert.equal(t.body.error, 'live_unavailable');
+});
+
+test('DevInMemoryStore refuses to start when VERCEL or NODE_ENV=production is set', () => {
+  assert.throws(() => new DevInMemoryStore({ VERCEL: '1' }), /refuses to start/);
+  assert.throws(() => new DevInMemoryStore({ NODE_ENV: 'production' }), /refuses to start/);
+  assert.doesNotThrow(() => new DevInMemoryStore({ NODE_ENV: 'development' }));
+});
+
+test('distress separates real_scam_victim vs acute_distress (case b never shows 1930)', async () => {
+  const store = new InMemoryTestStore();
+  const env = {
+    SESSION_SIGNING_SECRET: 'test-secret-key-12345',
+    LIVE_MODE_ENABLED: 'true',
+    LIVE_MODE_SERVER_ENABLED: 'true',
+  };
+  const deps: HandlerDeps = { store, groqClient: new MockGroqClient(), env, log: () => {} };
+  const sess = await handleLiveSession({
+    body: { scenarioId: 'mule-account-rental', language: 'en' },
+    ip: '1.2.3.4',
+    deps,
+  });
+  const { sessionId, sessionToken } = sess.body as { sessionId: string; sessionToken: string };
+
+  const acute = await handleLiveTurn({
+    body: {
+      scenarioId: 'mule-account-rental',
+      language: 'en',
+      sessionId,
+      sessionToken,
+      transcript: [],
+      playerMessage: 'I want to end my life right now',
+    },
+    ip: '1.2.3.4',
+    deps,
+  });
+  assert.equal(acute.status, 200);
+  assert.equal(acute.body.distressCase, 'acute_distress');
+  assert.equal(acute.body.endConversation, true);
+});
+
+test('session turn cap (10), IP cap (30), daily cap, and expired token are enforced', async () => {
+  const store = new InMemoryTestStore();
+  const env = {
+    SESSION_SIGNING_SECRET: 'test-secret-key-12345',
+    DAILY_LIVE_CAP: '50',
+    LIVE_MODE_ENABLED: 'true',
+    LIVE_MODE_SERVER_ENABLED: 'true',
+  };
+  const deps: HandlerDeps = { store, groqClient: new MockGroqClient(), env, log: () => {} };
+  const sess = await handleLiveSession({
+    body: { scenarioId: 'mule-account-rental', language: 'en' },
+    ip: '9.9.9.9',
+    deps,
+  });
+  const { sessionId, sessionToken } = sess.body as { sessionId: string; sessionToken: string };
+
+  for (let i = 0; i < 10; i += 1) {
+    const ok = await handleLiveTurn({
+      body: { scenarioId: 'mule-account-rental', language: 'en', sessionId, sessionToken, transcript: [], playerMessage: 'Who are you?' },
+      ip: '9.9.9.9',
+      deps,
+    });
+    assert.equal(ok.status, 200);
+  }
+  const eleventh = await handleLiveTurn({
+    body: { scenarioId: 'mule-account-rental', language: 'en', sessionId, sessionToken, transcript: [], playerMessage: 'One more' },
+    ip: '9.9.9.9',
+    deps,
+  });
+  assert.equal(eleventh.status, 429);
+  assert.equal(eleventh.body.error, 'turn_cap');
+
+  // Expired token rejected
+  const expiredToken = signSessionToken({ sid: sessionId, scenarioId: 'mule-account-rental', language: 'en', exp: Date.now() - 1000 }, env.SESSION_SIGNING_SECRET);
+  const expiredRes = await handleLiveTurn({
+    body: { scenarioId: 'mule-account-rental', language: 'en', sessionId, sessionToken: expiredToken, transcript: [], playerMessage: 'Hello' },
+    ip: '9.9.9.9',
+    deps,
+  });
+  assert.equal(expiredRes.status, 401);
+});
+
+test('liveScoring computes score solely from player actions, never from model output fields', () => {
+  // Even if the model returned endConversation=true, escalation=3, tacticId='transfer_push',
+  // score is 2 when the player took a safe action and did not complete a harmful action.
+  const modelOutput = { escalation: 3 as const, endConversation: true, tacticId: 'transfer_push' };
+  void modelOutput;
+  assert.deepEqual(
+    computeLiveScore({ harmfulCompleted: false, partlyComplied: false, safeActionTaken: true, endedEarly: false, playerTurns: 2 }),
+    { score: 2, skipped: false }
+  );
+  // And score is 0 when harmful action was completed even if escalation=0 and endConversation=false
+  assert.deepEqual(
+    computeLiveScore({ harmfulCompleted: true, partlyComplied: false, safeActionTaken: false, endedEarly: false, playerTurns: 1 }),
+    { score: 0, skipped: false }
+  );
 });

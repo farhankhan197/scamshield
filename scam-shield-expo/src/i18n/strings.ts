@@ -178,6 +178,8 @@ export const STRINGS = {
     liveUnavailableBody: 'You can play the scripted version of this scenario instead.',
     liveDistressTitle: 'Practice paused for your safety',
     liveDistressBody: 'If this is happening in real life, call 1930 or report at cybercrime.gov.in right away.',
+    liveDistressSupportTitle: 'Practice ended',
+    liveDistressSupportBody: 'Take a pause. If you are in immediate danger, call 112. You can also reach out to someone you trust nearby or call Tele-MANAS at 14416.',
     livePracticeCardTitle: 'Your Practice Card (made-up details)',
     liveTurnsLeft: 'Turns left: {{count}}',
     liveSendPlaceholder: 'Type your reply...',
@@ -389,6 +391,8 @@ export const STRINGS = {
     liveUnavailableBody: 'आप इसके बजाय इस परिदृश्य का स्क्रिप्टेड संस्करण खेल सकते हैं।', /* [TRANSLATOR_CHECK] */
     liveDistressTitle: 'आपकी सुरक्षा के लिए अभ्यास रोका गया', /* [TRANSLATOR_CHECK] */
     liveDistressBody: 'यदि यह वास्तविक जीवन में हो रहा है, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+    liveDistressSupportTitle: 'अभ्यास समाप्त किया गया', /* [TRANSLATOR_CHECK] */
+    liveDistressSupportBody: 'थोड़ा रुकें। यदि आप किसी खतरे में हैं, तो तुरंत 112 पर कॉल करें। अपने पास किसी भरोसेमंद व्यक्ति से बात करें या Tele-MANAS 14416 पर संपर्क करें।', /* [TRANSLATOR_CHECK] */
     livePracticeCardTitle: 'आपका अभ्यास कार्ड (नकली विवरण)', /* [TRANSLATOR_CHECK] */
     liveTurnsLeft: 'शेष बारी: {{count}}', /* [TRANSLATOR_CHECK] */
     liveSendPlaceholder: 'अपना जवाब लिखें...', /* [TRANSLATOR_CHECK] */
@@ -600,6 +604,8 @@ export const STRINGS = {
     liveUnavailableBody: 'இதற்குப் பதிலாக இந்த நிகழ்வின் ஸ்கிரிப்ட் பதிப்பை விளையாடலாம்.', /* [TRANSLATOR_CHECK] */
     liveDistressTitle: 'உங்கள் பாதுகாப்பிற்காக பயிற்சி நிறுத்தப்பட்டது', /* [TRANSLATOR_CHECK] */
     liveDistressBody: 'இது நிஜ வாழ்க்கையில் நடந்தால், உடனே 1930-க்கு அழைக்கவும் அல்லது cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+    liveDistressSupportTitle: 'பயிற்சி முடிக்கப்பட்டது', /* [TRANSLATOR_CHECK] */
+    liveDistressSupportBody: 'சிறிது ஓய்வெடுங்கள். அவசர ஆபத்தில் இருந்தால் 112-ஐ அழைக்கவும். அருகிலுள்ள நம்பிக்கையானவரிடம் பேசுங்கள் அல்லது Tele-MANAS 14416-ஐ அழைக்கவும்.', /* [TRANSLATOR_CHECK] */
     livePracticeCardTitle: 'உங்கள் பயிற்சி அட்டை (கற்பனை விவரங்கள்)', /* [TRANSLATOR_CHECK] */
     liveTurnsLeft: 'மீதமுள்ள வாய்ப்புகள்: {{count}}', /* [TRANSLATOR_CHECK] */
     liveSendPlaceholder: 'உங்கள் பதிலை தட்டச்சு செய்க...', /* [TRANSLATOR_CHECK] */

@@ -1,3 +1,18 @@
+function normalizeIndicDigits(input: string): string {
+  let out = '';
+  for (let i = 0; i < input.length; i += 1) {
+    const code = input.charCodeAt(i);
+    if (code >= 0x0966 && code <= 0x096f) {
+      out += String(code - 0x0966);
+    } else if (code >= 0x0be6 && code <= 0x0bef) {
+      out += String(code - 0x0be6);
+    } else {
+      out += input[i];
+    }
+  }
+  return out;
+}
+
 export interface FakeIdentityCard {
   name: string;
   aadhaar: string;
@@ -33,7 +48,8 @@ function normalizeDigits(s: string): string {
  * Preserves exact fake identity card values so the scammer persona can react to them.
  */
 export function maskSensitiveInput(text: string, fakeCard: FakeIdentityCard): MaskResult {
-  let out = text;
+  // Normalize Devanagari and Tamil digits to ASCII before matching PII patterns
+  let out = normalizeIndicDigits(text);
   const kinds = new Set<string>();
 
   const fakeAadhaarDigits = normalizeDigits(fakeCard.aadhaar);
@@ -41,8 +57,8 @@ export function maskSensitiveInput(text: string, fakeCard: FakeIdentityCard): Ma
   const fakePhoneDigits = normalizeDigits(fakeCard.phone);
   const fakeOtpDigits = normalizeDigits(fakeCard.otp);
 
-  // 1. Card numbers (13-19 digits, optional spaces/hyphens)
-  out = out.replace(/\b(?:\d[ -]?){13,19}\b/g, (match) => {
+  // 1. Card numbers (13-19 digits, optional spaces/hyphens/dots)
+  out = out.replace(/\b(?:\d[ .-]?){13,19}\b/g, (match) => {
     const digits = normalizeDigits(match);
     if (digits.length >= 13 && digits.length <= 19) {
       if (digits === fakeAcctDigits) return match;
@@ -52,8 +68,8 @@ export function maskSensitiveInput(text: string, fakeCard: FakeIdentityCard): Ma
     return match;
   });
 
-  // 2. Aadhaar-like 12-digit numbers (spaced or unspaced)
-  out = out.replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, (match) => {
+  // 2. Aadhaar-like 12-digit numbers (spaces, hyphens, dots, or unspaced)
+  out = out.replace(/\b\d{4}[\s.-]?\d{4}[\s.-]?\d{4}\b/g, (match) => {
     const digits = normalizeDigits(match);
     if (digits === fakeAadhaarDigits || digits === fakeAcctDigits) {
       return match;
@@ -62,8 +78,8 @@ export function maskSensitiveInput(text: string, fakeCard: FakeIdentityCard): Ma
     return '[REDACTED_ID]';
   });
 
-  // 3. Indian phone numbers (+91 / 0 / 10-digit starting 6-9)
-  out = out.replace(/(?:\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/g, (match) => {
+  // 3. Indian phone numbers (+91 / 0 / 10-digit starting 6-9, with spaces/hyphens/dots)
+  out = out.replace(/(?:\+91[\s.-]?)?\b(?:0[\s.-]?)?[6-9](?:[\s.-]?\d){9}\b/g, (match) => {
     const digits = normalizeDigits(match);
     if (digits === fakePhoneDigits || `91${digits}` === fakePhoneDigits) {
       return match;

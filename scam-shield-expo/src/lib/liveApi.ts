@@ -23,6 +23,7 @@ export interface LiveTurnApiResult {
   endConversation: boolean;
   breakCharacter: boolean;
   distressTriggered: boolean;
+  distressCase?: 'none' | 'real_scam_victim' | 'acute_distress';
   turnsRemaining: number;
   usedFallback: boolean;
 }

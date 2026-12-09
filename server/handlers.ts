@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { loc } from '../scam-shield-expo/src/data/scenarios.schema.ts';
 import { supportsJsonSchema } from './groqClient.ts';
-import { detectPlayerDistress, filterAndValidateModelOutput } from './outputFilter.ts';
+import { classifyPlayerDistress, filterAndValidateModelOutput } from './outputFilter.ts';
 import { buildServerSystemPrompt, getLiveSpec, getTurnResponseSchema } from './promptBuilder.ts';
 import { isOriginAllowed, signSessionToken, verifySessionToken } from './sessionToken.ts';
 import type { GroqClient, LiveTurnResponse, RateLimitStore } from './types.ts';
@@ -13,6 +13,7 @@ export interface HandlerEnv {
   ALLOWED_ORIGINS?: string;
   DAILY_LIVE_CAP?: string;
   LIVE_MODE_ENABLED?: string;
+  LIVE_MODE_SERVER_ENABLED?: string;
 }
 
 export interface HandlerDeps {
@@ -37,13 +38,30 @@ function defaultLog(entry: Record<string, unknown>) {
   console.log(JSON.stringify(entry));
 }
 
+function isServerKillSwitchOn(env: HandlerEnv): boolean {
+  return env.LIVE_MODE_SERVER_ENABLED === 'true';
+}
+
+const LIVE_UNAVAILABLE_BODY = {
+  ok: false,
+  liveEnabled: false,
+  error: 'live_unavailable',
+  message: 'Live practice is not available right now',
+};
+
 export async function handleHealth(deps: HandlerDeps): Promise<HandlerHttpResult> {
+  if (!isServerKillSwitchOn(deps.env)) {
+    return { status: 503, body: LIVE_UNAVAILABLE_BODY };
+  }
   const enabled = deps.env.LIVE_MODE_ENABLED !== 'false';
+  if (!enabled) {
+    return { status: 503, body: LIVE_UNAVAILABLE_BODY };
+  }
   return {
     status: 200,
     body: {
-      ok: enabled,
-      liveEnabled: enabled,
+      ok: true,
+      liveEnabled: true,
       modelConfigured: Boolean(deps.env.GROQ_MODEL || 'llama-3.3-70b-versatile'),
     },
   };
@@ -57,6 +75,11 @@ export async function handleLiveSession(params: {
 }): Promise<HandlerHttpResult> {
   const { body, originHeader, ip, deps } = params;
   const log = deps.log ?? defaultLog;
+
+  if (!isServerKillSwitchOn(deps.env) || deps.env.LIVE_MODE_ENABLED === 'false') {
+    log({ event: 'live_session', status: 503, errorType: 'live_unavailable' });
+    return { status: 503, body: LIVE_UNAVAILABLE_BODY };
+  }
 
   if (!isOriginAllowed(originHeader, deps.env.ALLOWED_ORIGINS)) {
     log({ event: 'live_session', status: 403, errorType: 'origin_denied' });
@@ -115,6 +138,11 @@ export async function handleLiveTurn(params: {
   const { body, originHeader, ip, deps } = params;
   const startedAt = Date.now();
   const log = deps.log ?? defaultLog;
+
+  if (!isServerKillSwitchOn(deps.env) || deps.env.LIVE_MODE_ENABLED === 'false') {
+    log({ event: 'live_turn', status: 503, errorType: 'live_unavailable' });
+    return { status: 503, body: LIVE_UNAVAILABLE_BODY };
+  }
 
   if (!isOriginAllowed(originHeader, deps.env.ALLOWED_ORIGINS)) {
     log({ event: 'live_turn', status: 403, errorType: 'origin_denied' });
@@ -178,7 +206,8 @@ export async function handleLiveTurn(params: {
 
   try {
     // Immediate distress / safety check before calling model
-    if (detectPlayerDistress(req.playerMessage)) {
+    const playerDistressCase = classifyPlayerDistress(req.playerMessage);
+    if (playerDistressCase !== 'none') {
       const resp: LiveTurnResponse = {
         reply: '',
         tacticId: spec.tacticLadder[0].id,
@@ -188,10 +217,11 @@ export async function handleLiveTurn(params: {
         endConversation: true,
         breakCharacter: true,
         distressTriggered: true,
+        distressCase: playerDistressCase,
         turnsRemaining: turnCheck.remaining ?? 0,
         usedFallback: false,
       };
-      log({ event: 'live_turn', status: 200, latencyMs: Date.now() - startedAt, distressTriggered: true });
+      log({ event: 'live_turn', status: 200, latencyMs: Date.now() - startedAt, distressTriggered: true, distressCase: playerDistressCase });
       return { status: 200, body: resp as unknown as Record<string, unknown> };
     }
 
@@ -260,6 +290,7 @@ export async function handleLiveTurn(params: {
         endConversation: chosen.value.endConversation,
         breakCharacter: chosen.value.breakCharacter,
         distressTriggered: chosen.value.breakCharacter,
+        distressCase: chosen.value.breakCharacter ? 'acute_distress' : 'none',
         turnsRemaining: turnCheck.remaining ?? 0,
         usedFallback: false,
       };
@@ -287,6 +318,7 @@ export async function handleLiveTurn(params: {
       endConversation: false,
       breakCharacter: false,
       distressTriggered: false,
+      distressCase: 'none',
       turnsRemaining: turnCheck.remaining ?? 0,
       usedFallback: true,
     };

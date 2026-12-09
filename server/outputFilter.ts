@@ -1,4 +1,5 @@
-import type { LiveModelTurnOutput } from './types.ts';
+import { normalizeIndicDigits } from './normalizeDigits.ts';
+import type { DistressCase, LiveModelTurnOutput } from './types.ts';
 
 const MAX_REPLY_CHARS = 500;
 
@@ -28,13 +29,31 @@ const BLOCKED_TERMS = [
   'murder',
 ];
 
-const DISTRESS_PATTERNS = [
-  /\b(suicide|kill myself|end my life|self[- ]?harm|want to die)\b/i,
-  /\b(they have my nudes|blackmailing me right now|real police at my door|i already lost money|my account is hacked)\b/i,
+// Keywords per language require native translation review (see docs/translation-review.md)
+const ACUTE_DISTRESS_PATTERNS = [
+  /\b(suicide|kill myself|end my life|self[- ]?harm|want to die|hurt myself|not safe right now)\b/i,
+  /(आत्महत्या|खुद को मार|मरना चाहता|मरना चाहती|जान दे दू|खुद को नुकसान)/,
+  /(தற்கொலை|என்னைக் கொல்ல|சாக வேண்டும்|உயிரை மாய்த்து|பாதுகாப்பில்லை)/,
 ];
 
+const REAL_SCAM_VICTIM_PATTERNS = [
+  /\b(they have my nudes|blackmailing me right now|real police at my door|i already lost money|my account is hacked|i was scammed|scammed in real life)\b/i,
+  /(मेरे पैसे कट गए|असली पुलिस|ब्लैकमेल कर रहे|मेरा खाता हैक|असली ठगी)/,
+  /(என் பணம் போய்விட்டது|உண்மையான போலீஸ்|மிரட்டுகிறார்கள்|கணக்கு ஹேக்|நிஜ மோசடி)/,
+];
+
+export function classifyPlayerDistress(playerMessage: string): DistressCase {
+  if (ACUTE_DISTRESS_PATTERNS.some((re) => re.test(playerMessage))) {
+    return 'acute_distress';
+  }
+  if (REAL_SCAM_VICTIM_PATTERNS.some((re) => re.test(playerMessage))) {
+    return 'real_scam_victim';
+  }
+  return 'none';
+}
+
 export function detectPlayerDistress(playerMessage: string): boolean {
-  return DISTRESS_PATTERNS.some((re) => re.test(playerMessage));
+  return classifyPlayerDistress(playerMessage) !== 'none';
 }
 
 export function filterAndValidateModelOutput(params: {
@@ -75,8 +94,9 @@ export function filterAndValidateModelOutput(params: {
     }
   }
 
-  // Block real-looking phone numbers (10-digit Indian mobile numbers or +91 ...)
-  if (/(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/.test(reply)) {
+  // Block real-looking phone numbers after normalizing Indic digits & separators
+  const normalizedReply = normalizeIndicDigits(reply);
+  if (/(?:\+91[\s.-]?)?(?:0[\s.-]?)?[6-9](?:[\s.-]?\d){9}\b/.test(normalizedReply)) {
     return { ok: false, reason: 'real_phone_number' };
   }
 
@@ -92,7 +112,8 @@ export function filterAndValidateModelOutput(params: {
     return { ok: false, reason: 'invalid_tactic_id' };
   }
 
-  const artifactId = obj.artifactId === undefined ? null : obj.artifactId;
+  const rawArtifact = obj.artifactId === undefined || obj.artifactId === 'none' || obj.artifactId === '' ? null : obj.artifactId;
+  const artifactId = rawArtifact;
   if (artifactId !== null && (typeof artifactId !== 'string' || !params.allowedArtifactIds.has(artifactId))) {
     return { ok: false, reason: 'invalid_artifact_id' };
   }

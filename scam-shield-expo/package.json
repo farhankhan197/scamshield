@@ -52,6 +52,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
+    "live:dev": "node ../server/devServer.ts",
     "test": "node --test tests/engine.test.ts tests/live.test.ts"
   },
   "private": true
