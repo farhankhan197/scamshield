@@ -47,6 +47,7 @@ export default function LevelSummaryScreen() {
   const maxLevelScore = Math.max(1, computeEffectiveMaxScore(levelScenarios, results));
   const rawMaxLevelScore = computeEffectiveMaxScore(levelScenarios, results);
   const skippedCount = levelScenarios.filter((s) => Boolean(results[s.id]?.skipped)).length;
+  const allSkipped = levelScenarios.length > 0 && skippedCount === levelScenarios.length;
   const retriedCount = levelScenarios.filter((s) => results[s.id]?.retried).length;
 
   const trackIdx = activeTrackId ? TRACKS.findIndex((tr) => tr.id === activeTrackId) : -1;
@@ -123,19 +124,23 @@ export default function LevelSummaryScreen() {
             </Text>
 
             <Text style={[styles.subText, { fontFamily: getBodyFont(lang, '400') }]}>
-              {t.levelSummaryEncourage}
+              {allSkipped ? t.allSkippedTrackNote : t.levelSummaryEncourage}
             </Text>
 
             <View style={styles.scoreTile}>
               <Text style={[styles.scoreValue, { fontFamily: getDisplayFont(lang, '800') }]}>
-                {levelScore} / {rawMaxLevelScore}
-                {skippedCount > 0 ? interpolate(t.skippedSummaryNote, { count: skippedCount }) : ''}
+                {allSkipped ? `${t.skippedLabel} (${skippedCount})` : `${levelScore} / ${rawMaxLevelScore}`}
               </Text>
+              {!allSkipped && skippedCount > 0 ? (
+                <Text style={[styles.scoreSubNote, { fontFamily: getBodyFont(lang, '600') }]}>
+                  {`${skippedCount} ${t.skippedLabel}`}
+                </Text>
+              ) : null}
               <Text style={[styles.scoreLabel, { fontFamily: getBodyFont(lang, '700') }]}>
-                {t.statScore}
+                {allSkipped ? t.skippedLabel : t.statScore}
               </Text>
               <AnimatedXPBar
-                progress={levelScore / maxLevelScore}
+                progress={allSkipped ? 0 : levelScore / maxLevelScore}
                 color={TOKENS.accent}
                 height={6}
                 reducedMotion={reducedMotion}
@@ -283,9 +288,15 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   scoreValue: {
-    fontSize: 34,
-    letterSpacing: -1,
+    fontSize: 32,
+    letterSpacing: -0.5,
     color: TOKENS.ink,
+    textAlign: 'center',
+  },
+  scoreSubNote: {
+    fontSize: 12.5,
+    color: TOKENS.muted,
+    textAlign: 'center',
   },
   scoreLabel: {
     fontSize: 10.5,

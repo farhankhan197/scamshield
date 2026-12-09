@@ -340,6 +340,74 @@ test('skipped sensitive scenarios do not count as fail/zero and do not inflate m
   assert.equal(computeEffectiveMaxScore(careersScns, results), 4);
 });
 
+test('all-skipped track yields 0/0 without NaN/Infinity and never awards top badge', () => {
+  const careersScns = getTrackScenarios('careers', SCENARIOS);
+  const allSkippedResults = Object.fromEntries(
+    careersScns.map((s) => [
+      s.id,
+      {
+        firstScore: 0 as const,
+        finalScore: 0 as const,
+        skipped: true,
+        retried: false,
+        masteredOnRetry: false,
+        timeMs: 0,
+        inspectedCount: 0,
+        totalFlags: s.redFlags.length,
+      },
+    ])
+  );
+  const score = computeTrackScore(careersScns, allSkippedResults);
+  const max = computeEffectiveMaxScore(careersScns, allSkippedResults);
+  const ratio = max > 0 ? score / max : 0;
+  assert.equal(score, 0);
+  assert.equal(max, 0);
+  assert.equal(Number.isFinite(ratio), true);
+  assert.equal(Number.isNaN(ratio), false);
+  assert.equal(ratio, 0);
+  assert.equal(getBadgeKey(score, max), 'apprentice');
+  assert.notEqual(getBadgeKey(score, max), 'pro');
+});
+
+test('track with one played-and-wrong scenario plus skips scores 0/2 with apprentice badge', () => {
+  const careersScns = getTrackScenarios('careers', SCENARIOS);
+  const results = Object.fromEntries(
+    careersScns.map((s, idx) => [
+      s.id,
+      idx === 0
+        ? {
+            firstScore: 0 as const,
+            finalScore: 0 as const,
+            retried: false,
+            masteredOnRetry: false,
+            timeMs: 5000,
+            inspectedCount: 0,
+            totalFlags: s.redFlags.length,
+          }
+        : {
+            firstScore: 0 as const,
+            finalScore: 0 as const,
+            skipped: true,
+            retried: false,
+            masteredOnRetry: false,
+            timeMs: 0,
+            inspectedCount: 0,
+            totalFlags: s.redFlags.length,
+          },
+    ])
+  );
+  const score = computeTrackScore(careersScns, results);
+  const max = computeEffectiveMaxScore(careersScns, results);
+  const ratio = max > 0 ? score / max : 0;
+  assert.equal(score, 0);
+  assert.equal(max, 2);
+  assert.equal(Number.isFinite(ratio), true);
+  assert.equal(Number.isNaN(ratio), false);
+  assert.equal(ratio, 0);
+  assert.equal(getBadgeKey(score, max), 'apprentice');
+  assert.notEqual(getBadgeKey(score, max), 'pro');
+});
+
 test('SimUIPrimitives WrapRegion never passes style prop that overrides child surface/CTA backgrounds', () => {
   const src = fs.readFileSync(path.join(process.cwd(), 'src/components/SimUIPrimitives.tsx'), 'utf8');
   const wrapTags = src.match(/<WrapRegion[\s\S]*?>/g) ?? [];

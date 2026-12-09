@@ -166,6 +166,7 @@ export const STRINGS = {
     skipScenarioBtn: 'Skip / Exit',
     skippedLabel: 'Skipped',
     skippedSummaryNote: ', {{count}} skipped',
+    allSkippedTrackNote: 'All scenarios in this track were skipped. You can try them anytime from the track list.',
     sensitiveBannerText: 'Sensitive topic. Take your time or exit anytime. Real helpline: 1930 (cybercrime.gov.in)',
     tracks: {
       chats: {
@@ -358,6 +359,7 @@ export const STRINGS = {
     skipScenarioBtn: 'छोड़ें / बाहर निकलें', /* [TRANSLATOR_CHECK] */
     skippedLabel: 'छोड़ा गया', /* [TRANSLATOR_CHECK] */
     skippedSummaryNote: ', {{count}} छोड़े गए', /* [TRANSLATOR_CHECK] */
+    allSkippedTrackNote: 'इस ट्रैक के सभी परिदृश्य छोड़े गए। आप इन्हें ट्रैक सूची से कभी भी आज़मा सकते हैं।', /* [TRANSLATOR_CHECK] */
     sensitiveBannerText: 'संवेदनशील विषय। आप कभी भी बाहर निकल सकते हैं। वास्तविक हेल्पलाइन: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
     tracks: {
       chats: {
@@ -550,6 +552,7 @@ export const STRINGS = {
     skipScenarioBtn: 'தவிர்க்க / வெளியேறு', /* [TRANSLATOR_CHECK] */
     skippedLabel: 'தவிர்க்கப்பட்டது', /* [TRANSLATOR_CHECK] */
     skippedSummaryNote: ', {{count}} தவிர்க்கப்பட்டது', /* [TRANSLATOR_CHECK] */
+    allSkippedTrackNote: 'இந்தப் பிரிவின் அனைத்து நிகழ்வுகளும் தவிர்க்கப்பட்டன. பட்டியலிலிருந்து எப்போது வேண்டுமானாலும் முயற்சிக்கலாம்.', /* [TRANSLATOR_CHECK] */
     sensitiveBannerText: 'உணர்திறன் மிக்க தலைப்பு. எப்போது வேண்டுமானாலும் வெளியேறலாம். உதவி எண்: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
     tracks: {
       chats: {

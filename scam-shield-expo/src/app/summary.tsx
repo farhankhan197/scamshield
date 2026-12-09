@@ -12,7 +12,7 @@ import { useRouter } from 'expo-router';
 import { ConfettiBurst } from '@/components/ConfettiBurst';
 import { AnimatedXPBar, ArcadeButton, GameCard, PulseShieldEmblem } from '@/components/GameUI';
 import { StarIcon } from '@/components/Icons';
-import { interpolate, loc } from '@/data/scenarios.schema';
+import { loc } from '@/data/scenarios.schema';
 import { getTrackScenarios, TRACKS } from '@/data/tracks';
 import { useGame } from '@/engine/gameStore';
 import { computeEffectiveMaxScore, computeLevelScore, computeTrackScore, getBadgeKey, LEVEL_NUMBERS } from '@/engine/scoring';
@@ -65,10 +65,12 @@ export default function FinalSummaryScreen() {
 
   const maxScore = computeEffectiveMaxScore(scenarios, results);
   const totalSkippedCount = scenarios.filter((s) => Boolean(results[s.id]?.skipped)).length;
+  const allSessionSkipped = maxScore === 0 && totalSkippedCount > 0;
   const badgeKey = getBadgeKey(totalScore, maxScore);
-  const badgeTitle =
-    t.badgeTitles[badgeKey] +
-    (totalSkippedCount > 0 ? ` (${totalSkippedCount} ${t.skippedLabel})` : '');
+  const badgeTitle = allSessionSkipped
+    ? `${t.skippedLabel} (${totalSkippedCount})`
+    : t.badgeTitles[badgeKey] +
+      (totalSkippedCount > 0 ? ` (${totalSkippedCount} ${t.skippedLabel})` : '');
 
   const played = Object.values(results).filter((r) => !r.skipped);
   const avgSec = played.length
@@ -128,7 +130,8 @@ export default function FinalSummaryScreen() {
             <View style={styles.statsGrid}>
               {[
                 {
-                  val: `${totalScore} / ${maxScore}${totalSkippedCount > 0 ? interpolate(t.skippedSummaryNote, { count: totalSkippedCount }) : ''}`,
+                  val: `${totalScore} / ${maxScore}`,
+                  subVal: totalSkippedCount > 0 ? `${totalSkippedCount} ${t.skippedLabel}` : undefined,
                   label: t.statScore,
                 },
                 { val: `${avgSec}s`, label: t.statAvgTime },
@@ -153,6 +156,11 @@ export default function FinalSummaryScreen() {
                   >
                     {st.val}
                   </Text>
+                  {st.subVal ? (
+                    <Text style={[styles.statSubVal, { fontFamily: getBodyFont(lang, '600') }]}>
+                      {st.subVal}
+                    </Text>
+                  ) : null}
                   <Text style={[styles.statLabel, { fontFamily: getBodyFont(lang, '600') }]}>
                     {st.label}
                   </Text>
@@ -201,8 +209,9 @@ export default function FinalSummaryScreen() {
                         </Text>
                       </View>
                       <Text style={[styles.levelGroupScore, { fontFamily: getBodyFont(lang, '800') }]}>
-                        {trackScore} / {trackMax}
-                        {trackSkipped > 0 ? `, ${trackSkipped} ${t.skippedLabel}` : ''}
+                        {trackMax === 0 && trackSkipped > 0
+                          ? `${t.skippedLabel} (${trackSkipped})`
+                          : `${trackScore} / ${trackMax}${trackSkipped > 0 ? `, ${trackSkipped} ${t.skippedLabel}` : ''}`}
                       </Text>
                       <Text style={[styles.levelGroupChevron, { fontFamily: getBodyFont(lang, '800') }]}>
                         {isOpen ? '−' : '+'}
@@ -415,9 +424,15 @@ const styles = StyleSheet.create({
   },
   statVal: {
     fontSize: 26,
+    textAlign: 'center',
     letterSpacing: -0.7,
     ...(Platform.OS === 'web' ? { fontVariantNumeric: 'tabular-nums' as const } : {}),
   } as object,
+  statSubVal: {
+    fontSize: 11.5,
+    color: TOKENS.muted,
+    textAlign: 'center',
+  },
   statLabel: {
     fontSize: 10,
     letterSpacing: 1,
