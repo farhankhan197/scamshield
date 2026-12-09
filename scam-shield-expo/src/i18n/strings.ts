@@ -167,6 +167,24 @@ export const STRINGS = {
     skippedLabel: 'Skipped',
     skippedSummaryNote: ', {{count}} skipped',
     allSkippedTrackNote: 'All scenarios in this track were skipped. You can try them anytime from the track list.',
+    playLiveBtn: 'Play live',
+    liveNoticeTitle: 'Live AI practice notice',
+    liveNoticeBody: 'Your messages in this mode are sent to an AI service to generate the scammer replies. Use only the made-up details on your practice card below. Nothing is saved on our server, and you can switch to the scripted version anytime.',
+    liveStartBtn: 'Start live chat',
+    liveUseScriptedBtn: 'Play scripted version instead',
+    liveFooterText: 'Live practice: replies are AI-generated. Use only practice card details, never real IDs or numbers.',
+    liveMaskedNote: 'Real-looking details were hidden before sending.',
+    liveUnavailableTitle: 'Live practice is not available right now',
+    liveUnavailableBody: 'You can play the scripted version of this scenario instead.',
+    liveDistressTitle: 'Practice paused for your safety',
+    liveDistressBody: 'If this is happening in real life, call 1930 or report at cybercrime.gov.in right away.',
+    livePracticeCardTitle: 'Your Practice Card (made-up details)',
+    liveTurnsLeft: 'Turns left: {{count}}',
+    liveSendPlaceholder: 'Type your reply...',
+    liveSendBtn: 'Send',
+    liveTranscriptTab: 'Chat transcript',
+    liveSafeChecklistTitle: 'Safe steps you took',
+    facLiveToggle: 'Live AI Chat Mode (Session)',
     sensitiveBannerText: 'Sensitive topic. Take your time or exit anytime. Real helpline: 1930 (cybercrime.gov.in)',
     tracks: {
       chats: {
@@ -360,6 +378,24 @@ export const STRINGS = {
     skippedLabel: 'छोड़ा गया', /* [TRANSLATOR_CHECK] */
     skippedSummaryNote: ', {{count}} छोड़े गए', /* [TRANSLATOR_CHECK] */
     allSkippedTrackNote: 'इस ट्रैक के सभी परिदृश्य छोड़े गए। आप इन्हें ट्रैक सूची से कभी भी आज़मा सकते हैं।', /* [TRANSLATOR_CHECK] */
+    playLiveBtn: 'लाइव खेलें', /* [TRANSLATOR_CHECK] */
+    liveNoticeTitle: 'लाइव AI अभ्यास सूचना', /* [TRANSLATOR_CHECK] */
+    liveNoticeBody: 'इस मोड में आपके संदेश AI सेवा को भेजे जाते हैं ताकि जवाब बन सकें। केवल नीचे दिए गए नकली अभ्यास कार्ड का ही उपयोग करें। हमारे सर्वर पर कुछ भी सेव नहीं होता, और आप कभी भी स्क्रिप्टेड संस्करण खेल सकते हैं।', /* [TRANSLATOR_CHECK] */
+    liveStartBtn: 'लाइव चैट शुरू करें', /* [TRANSLATOR_CHECK] */
+    liveUseScriptedBtn: 'स्क्रिप्टेड संस्करण खेलें', /* [TRANSLATOR_CHECK] */
+    liveFooterText: 'लाइव अभ्यास: जवाब AI से बनते हैं। केवल नकली कार्ड का विवरण उपयोग करें, असली नंबर या ID नहीं।', /* [TRANSLATOR_CHECK] */
+    liveMaskedNote: 'असली दिखने वाला विवरण भेजने से पहले छिपाया गया।', /* [TRANSLATOR_CHECK] */
+    liveUnavailableTitle: 'लाइव अभ्यास अभी उपलब्ध नहीं है', /* [TRANSLATOR_CHECK] */
+    liveUnavailableBody: 'आप इसके बजाय इस परिदृश्य का स्क्रिप्टेड संस्करण खेल सकते हैं।', /* [TRANSLATOR_CHECK] */
+    liveDistressTitle: 'आपकी सुरक्षा के लिए अभ्यास रोका गया', /* [TRANSLATOR_CHECK] */
+    liveDistressBody: 'यदि यह वास्तविक जीवन में हो रहा है, तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+    livePracticeCardTitle: 'आपका अभ्यास कार्ड (नकली विवरण)', /* [TRANSLATOR_CHECK] */
+    liveTurnsLeft: 'शेष बारी: {{count}}', /* [TRANSLATOR_CHECK] */
+    liveSendPlaceholder: 'अपना जवाब लिखें...', /* [TRANSLATOR_CHECK] */
+    liveSendBtn: 'भेजें', /* [TRANSLATOR_CHECK] */
+    liveTranscriptTab: 'चैट रिकॉर्ड', /* [TRANSLATOR_CHECK] */
+    liveSafeChecklistTitle: 'आपके सुरक्षित कदम', /* [TRANSLATOR_CHECK] */
+    facLiveToggle: 'लाइव AI चैट मोड (सत्र)', /* [TRANSLATOR_CHECK] */
     sensitiveBannerText: 'संवेदनशील विषय। आप कभी भी बाहर निकल सकते हैं। वास्तविक हेल्पलाइन: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
     tracks: {
       chats: {
@@ -553,6 +589,24 @@ export const STRINGS = {
     skippedLabel: 'தவிர்க்கப்பட்டது', /* [TRANSLATOR_CHECK] */
     skippedSummaryNote: ', {{count}} தவிர்க்கப்பட்டது', /* [TRANSLATOR_CHECK] */
     allSkippedTrackNote: 'இந்தப் பிரிவின் அனைத்து நிகழ்வுகளும் தவிர்க்கப்பட்டன. பட்டியலிலிருந்து எப்போது வேண்டுமானாலும் முயற்சிக்கலாம்.', /* [TRANSLATOR_CHECK] */
+    playLiveBtn: 'நேரலையில் விளையாடு', /* [TRANSLATOR_CHECK] */
+    liveNoticeTitle: 'நேரலை AI பயிற்சி அறிவிப்பு', /* [TRANSLATOR_CHECK] */
+    liveNoticeBody: 'இந்த முறையில் உங்கள் செய்திகள் பதில்களை உருவாக்க AI சேவைக்கு அனுப்பப்படும். கீழே உள்ள கற்பனைப் பயிற்சி அட்டை விவரங்களை மட்டுமே பயன்படுத்தவும். எங்கள் சேவையகத்தில் எதுவும் சேமிக்கப்படாது.', /* [TRANSLATOR_CHECK] */
+    liveStartBtn: 'நேரலை அரட்டை தொடங்கு', /* [TRANSLATOR_CHECK] */
+    liveUseScriptedBtn: 'ஸ்கிரிப்ட் பதிப்பை விளையாடு', /* [TRANSLATOR_CHECK] */
+    liveFooterText: 'நேரலை பயிற்சி: பதில்கள் AI மூலம் உருவாக்கப்படுகின்றன. உண்மையான எண்களைப் பகிர வேண்டாம்.', /* [TRANSLATOR_CHECK] */
+    liveMaskedNote: 'உண்மையானது போன்ற விவரங்கள் அனுப்பும் முன் மறைக்கப்பட்டன.', /* [TRANSLATOR_CHECK] */
+    liveUnavailableTitle: 'நேரலை பயிற்சி இப்போது கிடைக்கவில்லை', /* [TRANSLATOR_CHECK] */
+    liveUnavailableBody: 'இதற்குப் பதிலாக இந்த நிகழ்வின் ஸ்கிரிப்ட் பதிப்பை விளையாடலாம்.', /* [TRANSLATOR_CHECK] */
+    liveDistressTitle: 'உங்கள் பாதுகாப்பிற்காக பயிற்சி நிறுத்தப்பட்டது', /* [TRANSLATOR_CHECK] */
+    liveDistressBody: 'இது நிஜ வாழ்க்கையில் நடந்தால், உடனே 1930-க்கு அழைக்கவும் அல்லது cybercrime.gov.in-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+    livePracticeCardTitle: 'உங்கள் பயிற்சி அட்டை (கற்பனை விவரங்கள்)', /* [TRANSLATOR_CHECK] */
+    liveTurnsLeft: 'மீதமுள்ள வாய்ப்புகள்: {{count}}', /* [TRANSLATOR_CHECK] */
+    liveSendPlaceholder: 'உங்கள் பதிலை தட்டச்சு செய்க...', /* [TRANSLATOR_CHECK] */
+    liveSendBtn: 'அனுப்பு', /* [TRANSLATOR_CHECK] */
+    liveTranscriptTab: 'அரட்டைப் பதிவு', /* [TRANSLATOR_CHECK] */
+    liveSafeChecklistTitle: 'நீங்கள் எடுத்த பாதுகாப்பான படிகள்', /* [TRANSLATOR_CHECK] */
+    facLiveToggle: 'நேரலை AI அரட்டை முறை (அமர்வு)', /* [TRANSLATOR_CHECK] */
     sensitiveBannerText: 'உணர்திறன் மிக்க தலைப்பு. எப்போது வேண்டுமானாலும் வெளியேறலாம். உதவி எண்: 1930 (cybercrime.gov.in)', /* [TRANSLATOR_CHECK] */
     tracks: {
       chats: {

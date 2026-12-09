@@ -7936,6 +7936,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   {
     id: 'mule-account-rental',
     trackId: 'campus',
+    liveSpecId: 'live_mule_account_rental',
     translationStatus: { hi: 'draft', ta: 'draft' },
     teaser: {
       en: 'Message offers fixed pay just to route bank transfers',
@@ -8602,6 +8603,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   {
     id: 'fake-customer-care-remote-access',
     trackId: 'bills',
+    liveSpecId: 'live_fake_customer_care',
     translationStatus: { hi: 'draft', ta: 'draft' },
     teaser: {
       en: 'SMS warns power will be cut tonight unless you call support',
@@ -8907,6 +8909,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
   {
     id: 'whatsapp-ghost-pairing',
     trackId: 'chats',
+    liveSpecId: 'live_whatsapp_ghost_pairing',
     translationStatus: { hi: 'draft', ta: 'draft' },
     teaser: {
       en: 'Known contact sends a photo link and asks to enter a code',

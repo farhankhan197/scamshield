@@ -10,4 +10,8 @@ node_modules/
 dist/
 web-build/
 *.tsbuildinfo
+.env
+.env*
 .env*.local
+.vercel
+.vercel/

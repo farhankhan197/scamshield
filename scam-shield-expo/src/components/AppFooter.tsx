@@ -1,11 +1,14 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { usePathname } from 'expo-router';
 
 import { useGame } from '@/engine/gameStore';
 import { SPACING, TOKENS, getBodyFont } from '@/theme/tokens';
 
 export function AppFooter() {
   const { lang, t, projectorMode } = useGame();
+  const pathname = usePathname();
+  const isLiveRoute = pathname?.startsWith('/live');
   const maxWidth = projectorMode ? 1320 : 1120;
 
   return (
@@ -17,7 +20,7 @@ export function AppFooter() {
             { fontFamily: getBodyFont(lang, '400'), fontSize: projectorMode ? 13.5 : 12.5 },
           ]}
         >
-          {t.footerPrivacy}
+          {isLiveRoute ? t.liveFooterText : t.footerPrivacy}
         </Text>
         <View style={styles.helplineRow}>
           <View style={styles.helplineMark} />

@@ -183,6 +183,7 @@ export interface Scenario {
   id: string;
   level?: LevelNumber;
   trackId?: TrackId;
+  liveSpecId?: string;
   teaser?: LocalizedText;
   learningObjective: LocalizedText;
   courseModule: string;

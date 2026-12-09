@@ -28,9 +28,11 @@ export function ModalsHost({
     projectorMode,
     reducedMotion,
     missedFlagCounts,
+    trainerLiveEnabled,
     closeModal,
     openModal,
     toggleProjector,
+    toggleTrainerLive,
     resetSession,
   } = useGame();
 
@@ -141,6 +143,15 @@ export function ModalsHost({
                   lang={lang}
                   reducedMotion={reducedMotion}
                   onPress={toggleProjector}
+                />
+
+                <ArcadeButton
+                  label={`${t.facLiveToggle}: ${trainerLiveEnabled ? t.onText : t.offText}`}
+                  variant={trainerLiveEnabled ? 'primary' : 'secondary'}
+                  compact
+                  lang={lang}
+                  reducedMotion={reducedMotion}
+                  onPress={toggleTrainerLive}
                 />
 
                 <ArcadeButton

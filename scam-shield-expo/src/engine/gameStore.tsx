@@ -28,6 +28,8 @@ import {
 } from '@/engine/scoring';
 import { SoundFX } from '@/engine/sound';
 import { DEFAULT_PREFS, loadPreferences, savePreferences } from '@/engine/storage';
+import { isLiveFeatureFlagOn } from '@/engine/liveFeature';
+import { checkLiveHealth, type LiveTranscriptItem } from '@/lib/liveApi';
 import { getStrings, type TranslationBundle } from '@/i18n/strings';
 import { fetchScenarios } from '@/lib/api';
 import type { LanguageCode } from '@/theme/tokens';
@@ -39,6 +41,9 @@ export interface RecordedOutcomeState {
   useVariant: boolean;
   isRetry: boolean;
   outcome: ScenarioOutcome;
+  mode?: 'scripted' | 'live';
+  liveTranscript?: LiveTranscriptItem[];
+  liveSafeStepsTaken?: string[];
 }
 
 const INITIAL_COMPLETED_LEVELS: Record<LevelNumber, boolean> = {
@@ -87,6 +92,9 @@ interface GameContextValue {
   totalScore: number;
   modal: ModalKind;
   isPaused: boolean;
+  liveAvailable: boolean;
+  trainerLiveEnabled: boolean;
+  toggleTrainerLive: () => void;
   setLang: (next: LanguageCode) => void;
   setDevice: (next: DeviceType) => void;
   setSelectedPersona: (next: TrackId | null) => void;
@@ -104,6 +112,9 @@ interface GameContextValue {
     useVariant: boolean;
     outcome: ScenarioOutcome;
     elapsedMs: number;
+    mode?: 'scripted' | 'live';
+    liveTranscript?: LiveTranscriptItem[];
+    liveSafeStepsTaken?: string[];
   }) => void;
   advanceQueueAfterReveal: () => 'play' | 'level_summary';
   skipActiveScenario: () => 'play' | 'level_summary';
@@ -165,6 +176,29 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const [missedFlagCounts, setMissedFlagCounts] = useState<Record<string, MissedFlagEntry>>({});
   const [modal, setModal] = useState<ModalKind>('none');
   const [isPaused, setIsPaused] = useState(false);
+  const liveFeatureFlagOn = useMemo(() => isLiveFeatureFlagOn(), []);
+  const [trainerLiveEnabled, setTrainerLiveEnabled] = useState(true);
+  const [liveServerHealthy, setLiveServerHealthy] = useState(false);
+
+  useEffect(() => {
+    if (!liveFeatureFlagOn || !trainerLiveEnabled) {
+      return;
+    }
+    let mounted = true;
+    void checkLiveHealth().then((ok) => {
+      if (mounted) setLiveServerHealthy(ok);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [liveFeatureFlagOn, trainerLiveEnabled]);
+
+  const toggleTrainerLive = useCallback(() => {
+    SoundFX.play('click');
+    setTrainerLiveEnabled((v) => !v);
+  }, []);
+
+  const liveAvailable = liveFeatureFlagOn && trainerLiveEnabled && liveServerHealthy;
 
   useEffect(() => {
     let mounted = true;
@@ -330,6 +364,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       useVariant: boolean;
       outcome: ScenarioOutcome;
       elapsedMs: number;
+      mode?: 'scripted' | 'live';
+      liveTranscript?: LiveTranscriptItem[];
+      liveSafeStepsTaken?: string[];
     }) => {
       const { scenario, isRetry, useVariant, outcome, elapsedMs } = params;
       const applied = applyScenarioOutcome({
@@ -342,7 +379,16 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
         missedFlagCounts,
         levelQueue,
       });
-      setResults(applied.nextResults);
+      const nextResults = params.mode === 'live'
+        ? {
+            ...applied.nextResults,
+            [scenario.id]: {
+              ...applied.nextResults[scenario.id],
+              mode: 'live' as const,
+            },
+          }
+        : applied.nextResults;
+      setResults(nextResults);
       setMissedFlagCounts(applied.nextMissedFlagCounts);
       setLevelQueue(applied.nextQueue);
       setLastOutcome({
@@ -350,6 +396,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
         useVariant,
         isRetry,
         outcome,
+        mode: params.mode,
+        liveTranscript: params.liveTranscript,
+        liveSafeStepsTaken: params.liveSafeStepsTaken,
       });
     },
     [inspectedFlagIds, levelQueue, missedFlagCounts, results]
@@ -476,6 +525,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       totalScore,
       modal,
       isPaused,
+      liveAvailable,
+      trainerLiveEnabled,
+      toggleTrainerLive,
       setLang,
       setDevice,
       setSelectedPersona,
@@ -518,6 +570,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       totalScore,
       modal,
       isPaused,
+      liveAvailable,
+      trainerLiveEnabled,
+      toggleTrainerLive,
       setLang,
       setDevice,
       setSelectedPersona,

@@ -15,6 +15,7 @@ import { StarIcon } from '@/components/Icons';
 import { SCENARIOS } from '@/data/scenarios';
 import { interpolate, loc, type LevelNumber, type TrackId } from '@/data/scenarios.schema';
 import { getTrackScenarios, TRACKS } from '@/data/tracks';
+import { canPlayScenarioLive, isLiveFeatureFlagOn } from '@/engine/liveFeature';
 import { useGame } from '@/engine/gameStore';
 import { computeMaxScore, getBadgeKey, LEVEL_NUMBERS } from '@/engine/scoring';
 import { SoundFX } from '@/engine/sound';
@@ -48,6 +49,8 @@ export default function WelcomeScreen() {
     completedTracks,
     results,
     totalScore,
+    liveAvailable,
+    trainerLiveEnabled,
     prepareLevelQueue,
     prepareTrackQueue,
   } = useGame();
@@ -476,7 +479,31 @@ export default function WelcomeScreen() {
                                 {loc(scn.teaser ?? scn.learningObjective, lang)}
                               </Text>
                             </View>
-                            {sIdx === 0 ? (
+                            {canPlayScenarioLive({
+                              scenario: scn,
+                              featureFlagOn: isLiveFeatureFlagOn(),
+                              trainerLiveEnabled,
+                              serverHealthy: liveAvailable,
+                            }) ? (
+                              <Pressable
+                                onPress={(e) => {
+                                  e?.stopPropagation?.();
+                                  SoundFX.play('click');
+                                  router.push({ pathname: '/live/[scenarioId]', params: { scenarioId: scn.id } });
+                                }}
+                                accessibilityRole="button"
+                                style={styles.recommendedChip}
+                              >
+                                <Text
+                                  style={[
+                                    styles.startHerePillText,
+                                    { fontFamily: getBodyFont(lang, '700') },
+                                  ]}
+                                >
+                                  {t.playLiveBtn}
+                                </Text>
+                              </Pressable>
+                            ) : sIdx === 0 ? (
                               <View style={styles.startHerePill}>
                                 <Text
                                   style={[

@@ -53,7 +53,7 @@ export default function RevealScreen() {
 
   const [flagIdx, setFlagIdx] = useState(0);
   const [showAll, setShowAll] = useState(false);
-  const [debriefTab, setDebriefTab] = useState<'flags' | 'why' | 'next' | 'all'>('flags');
+  const [debriefTab, setDebriefTab] = useState<'flags' | 'why' | 'next' | 'transcript' | 'all'>('flags');
 
   const flags = useMemo(() => activeScenario?.redFlags ?? [], [activeScenario]);
   const activeFlag = flags[flagIdx] ?? flags[0] ?? null;
@@ -202,6 +202,9 @@ export default function RevealScreen() {
                   { id: 'flags', label: interpolate(t.redFlagCounter, { idx: flagIdx + 1, total: flags.length }) },
                   { id: 'why', label: t.whatGaveItAway },
                   { id: 'next', label: t.whatToDoNext },
+                  ...(lastOutcome.mode === 'live' && lastOutcome.liveTranscript?.length
+                    ? [{ id: 'transcript' as const, label: t.liveTranscriptTab }]
+                    : []),
                   { id: 'all', label: t.showAllFlagsBtn },
                 ] as const
               ).map((tab) => {
@@ -416,6 +419,50 @@ export default function RevealScreen() {
                         ({activeScenario.reveal.source.type})
                       </Text>
                     </>
+                  ) : null}
+                </View>
+              </GameCard>
+            ) : null}
+
+            {lastOutcome.mode === 'live' &&
+            lastOutcome.liveTranscript?.length &&
+            (debriefTab === 'transcript' || debriefTab === 'all') ? (
+              <GameCard bgColor={TOKENS.surface} reducedMotion={reducedMotion}>
+                <View style={styles.detailsInner}>
+                  <Text style={[styles.labelCap, { fontFamily: getBodyFont(lang, '800') }]}>
+                    {t.liveTranscriptTab}
+                  </Text>
+                  {lastOutcome.liveTranscript.map((msg, idx) => (
+                    <View
+                      key={idx}
+                      style={{
+                        paddingVertical: 6,
+                        borderBottomWidth: 1,
+                        borderBottomColor: TOKENS.ink,
+                        gap: 3,
+                      }}
+                    >
+                      <Text style={{ fontFamily: getBodyFont(lang, '700'), fontSize: 12, color: TOKENS.muted }}>
+                        {msg.role === 'player'
+                          ? 'You'
+                          : `${activeScenario.id} • ${msg.tacticLabel ?? msg.tacticId ?? 'persona'}`}
+                      </Text>
+                      <Text style={{ fontFamily: getBodyFont(lang, '400'), fontSize: 13.5, color: TOKENS.ink }}>
+                        {msg.text}
+                      </Text>
+                    </View>
+                  ))}
+                  {lastOutcome.liveSafeStepsTaken?.length ? (
+                    <View style={{ marginTop: 8, gap: 4 }}>
+                      <Text style={[styles.labelCap, { fontFamily: getBodyFont(lang, '800') }]}>
+                        {t.liveSafeChecklistTitle}
+                      </Text>
+                      {lastOutcome.liveSafeStepsTaken.map((step, i) => (
+                        <Text key={i} style={{ fontFamily: getBodyFont(lang, '600'), fontSize: 13, color: TOKENS.success }}>
+                          ✓ {step}
+                        </Text>
+                      ))}
+                    </View>
                   ) : null}
                 </View>
               </GameCard>

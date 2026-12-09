@@ -16,6 +16,7 @@ export interface ScenarioResultRecord {
   firstScore: ScoreTier;
   finalScore: ScoreTier;
   skipped?: boolean;
+  mode?: 'scripted' | 'live';
   retried: boolean;
   masteredOnRetry: boolean;
   timeMs: number;
