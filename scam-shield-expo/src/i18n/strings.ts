@@ -14,7 +14,7 @@ export const STRINGS = {
     soundOn: 'Sound On',
     soundOff: 'Muted',
     facilitatorBtn: 'Trainer view',
-    footerPrivacy: 'Practice only — nothing you type here leaves this device.',
+    footerPrivacy: 'Practice only. Nothing you type here leaves this device.',
     footerHelpline: 'Real fraud helpline: 1930 · cybercrime.gov.in',
 
     heroTitle: 'A “courier” just texted you a link. What now?',

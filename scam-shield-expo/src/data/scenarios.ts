@@ -6093,9 +6093,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 1,
               freezeStep: 's_p1_dm',
               summary: {
-                en: 'Good caution — refusing the off-platform link kept you safe. Reporting the profile also protects other students in your batch.',
-                hi: 'अच्छी सावधानी — बाहरी लिंक न खोलने से आप सुरक्षित रहे। प्रोफ़ाइल की रिपोर्ट करना अन्य छात्रों को भी बचाता है।', /* [TRANSLATOR_CHECK] */
-                ta: 'நல்ல கவனம் — வெளிப்புற லிங்கைத் திறக்காதது பாதுகாத்தது. புகாரளிப்பது மற்றவர்களையும் காக்கும்.', /* [TRANSLATOR_CHECK] */
+                en: 'Good caution. Refusing the off-platform link kept you safe, and reporting the profile also protects other students in your batch.',
+                hi: 'अच्छी सावधानी। बाहरी लिंक न खोलने से आप सुरक्षित रहे। प्रोफ़ाइल की रिपोर्ट करना अन्य छात्रों को भी बचाता है।', /* [TRANSLATOR_CHECK] */
+                ta: 'நல்ல கவனம். வெளிப்புற லிங்கைத் திறக்காதது பாதுகாத்தது. புகாரளிப்பது மற்றவர்களையும் காக்கும்.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
@@ -6132,9 +6132,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               ta: 'நேரடி முக அசைவு + ஆதார் காட்டும் கோரிக்கை', /* [TRANSLATOR_CHECK] */
             },
             detail: {
-              en: 'Video-KYC systems use blink and head-turn checks to open bank/loan accounts — attackers can replay your clip to impersonate you.',
-              hi: 'बैंक/फ़िनटेक Video-KYC में पलक झपकाने और सिर घुमाने का उपयोग होता है — ठग इस क्लिप से आपके नाम पर खाता खोल सकते हैं।', /* [TRANSLATOR_CHECK] */
-              ta: 'வங்கி Video-KYC-ல் கண் சிமிட்டல்/தலை அசைவு பயன்படுகிறது — மோசடியாளர்கள் இதைக் கொண்டு உங்கள் பெயரில் கணக்குத் தொடங்கலாம்.', /* [TRANSLATOR_CHECK] */
+              en: 'Video-KYC systems use blink and head-turn checks to open bank or loan accounts. Attackers can replay your clip to impersonate you.',
+              hi: 'बैंक/फ़िनटेक Video-KYC में पलक झपकाने और सिर घुमाने का उपयोग होता है। ठग इस क्लिप से आपके नाम पर खाता खोल सकते हैं।', /* [TRANSLATOR_CHECK] */
+              ta: 'வங்கி Video-KYC-ல் கண் சிமிட்டல்/தலை அசைவு பயன்படுகிறது. மோசடியாளர்கள் இதைக் கொண்டு உங்கள் பெயரில் கணக்குத் தொடங்கலாம்.', /* [TRANSLATOR_CHECK] */
             },
           },
         ],
@@ -6517,8 +6517,8 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 1,
               freezeStep: 's_p2_bill',
               summary: {
-                en: 'Reasonable instinct, though bouncer-backed venues rarely negotiate fairly alone — calling 112 and sharing live location gives immediate protection.',
-                hi: 'तर्क सही है, पर बाउंसर वाली जगह पर अकेले बहस जोखिम भरी होती है — 112 पर कॉल करना तुरंत सुरक्षा देता है।', /* [TRANSLATOR_CHECK] */
+                en: 'Reasonable instinct, though bouncer-backed venues rarely negotiate fairly alone. Calling 112 and sharing live location gives immediate protection.',
+                hi: 'तर्क सही है, पर बाउंसर वाली जगह पर अकेले बहस जोखिम भरी होती है। 112 पर कॉल करना तुरंत सुरक्षा देता है।', /* [TRANSLATOR_CHECK] */
                 ta: 'நியாயமான எண்ணம், ஆனால் மிரட்டல் உள்ள இடத்தில் 112-க்கு அழைப்பதே உடனடிப் பாதுகாப்பு.', /* [TRANSLATOR_CHECK] */
               },
             },
@@ -6788,8 +6788,8 @@ export const PILOT_SCENARIOS: Scenario[] = [
               ta: 'QR உள்நுழைவு எச்சரிக்கை', /* [TRANSLATOR_CHECK] */
             },
             detail: {
-              en: 'Scanning a QR code in your mobile app logs the attacker straight into an active session token — even if you have a strong password and 2FA.',
-              hi: 'मोबाइल ऐप से अनजान QR कोड स्कैन करने पर सामने वाले के ब्राउज़र में आपका लाइव सेशन लॉगिन हो जाता है — पासवर्ड और 2FA के बावजूद।', /* [TRANSLATOR_CHECK] */
+              en: 'Scanning a QR code in your mobile app logs the attacker straight into an active session token, even if you have a strong password and 2FA.',
+              hi: 'मोबाइल ऐप से अनजान QR कोड स्कैन करने पर सामने वाले के ब्राउज़र में आपका लाइव सेशन लॉगिन हो जाता है, पासवर्ड और 2FA के बावजूद।', /* [TRANSLATOR_CHECK] */
               ta: 'QR குறியீட்டை ஸ்கேன் செய்தால் கடவுச்சொல், 2FA இருந்தாலும் எதிராளி உங்கள் கணக்கில் உள்நுழைந்துவிடுவார்.', /* [TRANSLATOR_CHECK] */
             },
           },
@@ -6914,7 +6914,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
         },
         explanation: {
           en: 'Unrecoverable gift cards or wallet top-ups are classic extortion currency.',
-          hi: 'गिफ्ट कार्ड या वॉलेट कोड भेजने के बाद वापस नहीं मिल सकते — यह सीधी ठगी है।', /* [TRANSLATOR_CHECK] */
+          hi: 'गिफ्ट कार्ड या वॉलेट कोड भेजने के बाद वापस नहीं मिल सकते; यह सीधी ठगी है।', /* [TRANSLATOR_CHECK] */
           ta: 'கிஃப்ட் கார்டு அல்லது வாலட் கோட்கள் அனுப்பப்பட்டால் திரும்பப் பெற முடியாது.', /* [TRANSLATOR_CHECK] */
         },
       },
@@ -7101,8 +7101,8 @@ export const PILOT_SCENARIOS: Scenario[] = [
       s_p4_freeze: {
         uiType: 'upi_credit_ncrp_notice',
         prompt: {
-          en: '{{amount}} arrived from an unknown name ({{person}}), and now the trader tells you to "{{url}}". Look at the bank alert below — what should you do?',
-          hi: 'किसी अनजान नाम ({{person}}) से {{amount}} आ गए और अब डीलर "{{url}}" कह रहा है। नीचे बैंक सूचना देखें — आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
+          en: '{{amount}} arrived from an unknown name ({{person}}), and now the trader tells you to "{{url}}". Look at the bank alert below. What should you do?',
+          hi: 'किसी अनजान नाम ({{person}}) से {{amount}} आ गए और अब डीलर "{{url}}" कह रहा है। नीचे बैंक सूचना देखें, अब आप क्या करेंगे?', /* [TRANSLATOR_CHECK] */
           ta: 'தெரியாத நபரிடமிருந்து ({{person}}) {{amount}} வந்துள்ளது, இப்போது "{{url}}" எனக் கேட்கிறார்கள். கீழுள்ள வங்கி எச்சரிக்கையைப் பார்த்து முடிவு செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
         },
         inspectables: [
@@ -7149,7 +7149,7 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 0,
               freezeStep: 's_p4_freeze',
               summary: {
-                en: 'Moving those funds forward completes the laundering hop — leaving your family’s bank account exposed to NCRP liens while the scammer disappears with the cash.',
+                en: 'Moving those funds forward completes the laundering hop, leaving your family’s bank account exposed to NCRP liens while the scammer disappears with the cash.',
                 hi: 'पैसे आगे भेजते ही ठगी की कड़ी पूरी हो जाती है और मूल शिकायत होने पर आपका या परिवार का खाता फ़्रीज़ में फँस सकता है।', /* [TRANSLATOR_CHECK] */
                 ta: 'பணத்தை முன்னோக்கி அனுப்பியதால் புகார் வரும்போது உங்கள் குடும்ப வங்கிக் கணக்கு முடக்கத்தில் சிக்கக்கூடும்.', /* [TRANSLATOR_CHECK] */
               },
@@ -7187,9 +7187,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 1,
               freezeStep: 's_p4_freeze',
               summary: {
-                en: 'Good stop — keeping those disputed rupees untouched avoids acting as a money mule. Reporting the DM + informing your bank prevents sudden surprises.',
-                hi: 'अच्छा बचाव — संदिग्ध रकम को न छूने से आप म्यूल बनने से बचे। बैंक व 1930 को बताना भी ज़रूरी है।', /* [TRANSLATOR_CHECK] */
-                ta: 'நல்ல நிறுத்தம் — பணத்தை அனுப்பாததால் மியூல் ஆவதைத் தவிர்த்தீர்கள். வங்கிக்கும் தகவல் சொல்வது நல்லது.', /* [TRANSLATOR_CHECK] */
+                en: 'Good stop. Keeping those disputed rupees untouched avoids acting as a money mule, and reporting the DM plus informing your bank prevents sudden surprises.',
+                hi: 'अच्छा बचाव। संदिग्ध रकम को न छूने से आप म्यूल बनने से बचे। बैंक व 1930 को बताना भी ज़रूरी है।', /* [TRANSLATOR_CHECK] */
+                ta: 'நல்ல நிறுத்தம். பணத்தை அனுப்பாததால் மியூல் ஆவதைத் தவிர்த்தீர்கள். வங்கிக்கும் தகவல் சொல்வது நல்லது.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
@@ -7417,9 +7417,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 1,
               freezeStep: 's_p5_dm',
               summary: {
-                en: 'Safe choice — avoiding unverified repos kept your laptop clean. Checking scripts or using an isolated VM lets you inspect safely too.',
+                en: 'Safe choice. Avoiding unverified repos kept your laptop clean, and checking scripts or using an isolated VM lets you inspect safely too.',
                 hi: 'सुरक्षित निर्णय। अनजान रिपॉज़िटरी न चलाने से आपका लैपटॉप सुरक्षित रहा।', /* [TRANSLATOR_CHECK] */
-                ta: 'பாதுகாப்பான தேர்வு — சரிபார்க்காத குறியீட்டைத் தவிர்த்ததால் கணினி பாதுகாக்கப்பட்டது.', /* [TRANSLATOR_CHECK] */
+                ta: 'பாதுகாப்பான தேர்வு. சரிபார்க்காத குறியீட்டைத் தவிர்த்ததால் கணினி பாதுகாக்கப்பட்டது.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
@@ -7986,6 +7986,8 @@ export const PILOT_SCENARIOS: Scenario[] = [
     ],
     verify: [
       'Confirm exact threshold and local applicability of Pimpri-Chinchwad auto-FIR rule before citing numbers in workshops.',
+      'Confirm typical commission amounts (e.g. ₹1,500–₹2,000 per transfer) against primary cybercrime advisories.',
+      'Confirm phrasing and legal nuance of "the account holder is usually the first person traced" with legal/cyber-cell review.',
     ],
     deviceVariants: {
       android: { contextLabel: 'Android Messaging', headerTitle: 'Student Group DM' },
@@ -8269,9 +8271,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
       ta: 'WhatsApp-ல் போக்குவரத்து அபராதக் கோப்பு வந்துள்ளது',
     },
     learningObjective: {
-      en: 'Never install APK files sent for traffic fines and verify challans only on the official parivahan portal.',
-      hi: 'WhatsApp पर आए ई-चालान APK कभी इंस्टॉल न करें और केवल आधिकारिक परिवहन पोर्टल पर चालान जाँचें।', /* [TRANSLATOR_CHECK] */
-      ta: 'WhatsApp-ல் வரும் ஈ-சலான் APK-ஐ நிறுவாமல் அதிகாரப்பூர்வ பரிவஹன் தளத்தில் மட்டுமே சரிபார்க்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
+      en: 'Never install APK files sent for traffic fines and verify challans only on the official government transport portal.',
+      hi: 'WhatsApp पर आए ई-चालान APK कभी इंस्टॉल न करें और केवल आधिकारिक सरकारी परिवहन पोर्टल पर चालान जाँचें।', /* [TRANSLATOR_CHECK] */
+      ta: 'WhatsApp-ல் வரும் ஈ-சலான் APK-ஐ நிறுவாமல் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் மட்டுமே சரிபார்க்கப் பழகுதல்.', /* [TRANSLATOR_CHECK] */
     },
     courseModule: '8.4',
     channel: 'whatsapp',
@@ -8284,9 +8286,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
         ta: 'WhatsApp அல்லது SMS-ல் வரும் APK கோப்புகளை நிறுவாதீர்கள்.', /* [TRANSLATOR_CHECK] */
       },
       {
-        en: 'Verify traffic fines only by typing the official parivahan portal or your state transport portal address yourself.',
-        hi: 'चालान की जाँच केवल खुद आधिकारिक परिवहन पोर्टल या राज्य परिवहन पोर्टल का पता टाइप करके करें।', /* [TRANSLATOR_CHECK] */
-        ta: 'அதிகாரப்பூர்வ பரிவஹன் அல்லது மாநில போக்குவரத்து தளத்தில் நீங்களே முகவரியை உள்ளிட்டுச் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+        en: 'Verify traffic fines only by typing the official government transport portal address yourself.',
+        hi: 'चालान की जाँच केवल खुद आधिकारिक सरकारी परिवहन पोर्टल का पता टाइप करके करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் நீங்களே முகவரியை உள்ளிட்டுச் சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
       },
       {
         en: 'If installed, uninstall immediately, switch off data, alert your bank, and call 1930.',
@@ -8301,15 +8303,17 @@ export const PILOT_SCENARIOS: Scenario[] = [
         ta: '1930 மற்றும் cybercrime.gov.in', /* [TRANSLATOR_CHECK] */
       },
       {
-        en: 'Official parivahan or state transport portal',
-        hi: 'आधिकारिक परिवहन या राज्य परिवहन पोर्टल', /* [TRANSLATOR_CHECK] */
-        ta: 'அதிகாரப்பூர்வ பரிவஹன் அல்லது மாநில போக்குவரத்து தளம்', /* [TRANSLATOR_CHECK] */
+        en: 'Official government transport portal',
+        hi: 'आधिकारिक सरकारी परिवहन पोर्टल', /* [TRANSLATOR_CHECK] */
+        ta: 'அதிகாரப்பூர்வ அரசு போக்குவரத்து தளம்', /* [TRANSLATOR_CHECK] */
       },
     ],
     sources: [
       'https://www.business-standard.com/india-news/fake-traffic-challan-scam-pib-warning-whatsapp-sms-links-126071000400_1.html',
     ],
-    verify: [],
+    verify: [
+      'Confirm the official e-challan portal address and exact wording ("a real challan is never sent as an APK or PDF on WhatsApp") against official Parivahan/state transport sources before showing it to users.',
+    ],
     deviceVariants: {
       android: { contextLabel: 'Android WhatsApp', headerTitle: 'WhatsApp Message' },
       iphone: { contextLabel: 'iPhone WhatsApp', headerTitle: 'WhatsApp Message' },
@@ -8367,9 +8371,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               ta: 'தெரியாத தனிப்பட்ட எண்ணிலிருந்து அபராத அறிவிப்பு', /* [TRANSLATOR_CHECK] */
             },
             detail: {
-              en: 'A real challan lives only on the official parivahan portal or your state transport portal, never on WhatsApp from a random number.',
-              hi: 'असली चालान केवल आधिकारिक परिवहन पोर्टल या राज्य परिवहन पोर्टल पर दिखता है, अज्ञात नंबर से WhatsApp पर नहीं।', /* [TRANSLATOR_CHECK] */
-              ta: 'உண்மையான சலான் அதிகாரப்பூர்வ பரிவஹன் தளத்தில் மட்டுமே இருக்கும், WhatsApp-ல் வராது.', /* [TRANSLATOR_CHECK] */
+              en: 'Real traffic challans appear only on official government transport portals, never on WhatsApp from a random number.',
+              hi: 'असली चालान केवल आधिकारिक सरकारी परिवहन पोर्टल पर दिखता है, अज्ञात नंबर से WhatsApp पर नहीं।', /* [TRANSLATOR_CHECK] */
+              ta: 'உண்மையான சலான் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் மட்டுமே இருக்கும், WhatsApp-ல் வராது.', /* [TRANSLATOR_CHECK] */
             },
           },
           {
@@ -8391,9 +8395,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
           {
             id: 'c_p11_check_official',
             label: {
-              en: 'Do not open the file; check your vehicle number directly on the official parivahan portal',
-              hi: 'फ़ाइल न खोलें; सीधे आधिकारिक परिवहन पोर्टल पर खुद वाहन नंबर जाँचें', /* [TRANSLATOR_CHECK] */
-              ta: 'கோப்பைத் திறக்காமல் அதிகாரப்பூர்வ பரிவஹன் தளத்தில் நீங்களே சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
+              en: 'Do not open the file; check your vehicle number directly on the official transport portal',
+              hi: 'फ़ाइल न खोलें; सीधे आधिकारिक सरकारी परिवहन पोर्टल पर खुद वाहन नंबर जाँचें', /* [TRANSLATOR_CHECK] */
+              ta: 'கோப்பைத் திறக்காமல் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் நீங்களே சரிபார்க்கவும்', /* [TRANSLATOR_CHECK] */
             },
             actionType: 'safe',
             nextStep: null,
@@ -8401,9 +8405,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 2,
               freezeStep: 's_p11_wa',
               summary: {
-                en: 'A real challan lives only on the official parivahan portal or your state transport portal, never as a PDF or APK on WhatsApp. Checking there directly kept your phone safe.',
-                hi: 'असली चालान केवल आधिकारिक परिवहन या राज्य परिवहन पोर्टल पर मिलता है, WhatsApp पर APK या PDF के रूप में नहीं।', /* [TRANSLATOR_CHECK] */
-                ta: 'உண்மையான சலான் அதிகாரப்பூர்வ பரிவஹன் அல்லது மாநில போக்குவரத்து தளத்தில் மட்டுமே இருக்கும், WhatsApp கோப்பாக அல்ல.', /* [TRANSLATOR_CHECK] */
+                en: 'Traffic fines are checked on the official government transport portal, not via an APK sent on WhatsApp. Checking there directly kept your phone safe.',
+                hi: 'ट्रैफिक जुर्माने की जाँच आधिकारिक सरकारी परिवहन पोर्टल पर होती है, WhatsApp पर भेजे गए APK से नहीं।', /* [TRANSLATOR_CHECK] */
+                ta: 'போக்குவரத்து அபராதம் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் மட்டுமே சரிபார்க்கப்படும், WhatsApp கோப்பாக அல்ல.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
@@ -8456,9 +8460,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
           {
             id: 'c_p11_cancel_portals',
             label: {
-              en: 'Tap Cancel, delete the WhatsApp file, check the official parivahan portal, and report on 1930',
-              hi: 'Cancel दबाएं, WhatsApp फ़ाइल हटाएं, आधिकारिक परिवहन पोर्टल जाँचें और 1930 पर रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
-              ta: 'Cancel அழுத்தி கோப்பை நீக்கவும்; அதிகாரப்பூர்வ பரிவஹன் தளத்தில் சரிபார்த்து 1930-ல் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
+              en: 'Tap Cancel, delete the WhatsApp file, check the official transport portal, and report on 1930',
+              hi: 'Cancel दबाएं, WhatsApp फ़ाइल हटाएं, आधिकारिक सरकारी परिवहन पोर्टल जाँचें और 1930 पर रिपोर्ट करें', /* [TRANSLATOR_CHECK] */
+              ta: 'Cancel அழுத்தி கோப்பை நீக்கவும்; அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் சரிபார்த்து 1930-ல் புகாரளிக்கவும்', /* [TRANSLATOR_CHECK] */
             },
             actionType: 'safe',
             nextStep: null,
@@ -8466,9 +8470,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 2,
               freezeStep: 's_p11_install',
               summary: {
-                en: 'Cancelling the install stopped SMS and screen-control permissions in time. Real challans appear only on the official parivahan or state transport portal.',
-                hi: 'इंस्टॉल रद्द करने से SMS और स्क्रीन नियंत्रण की अनुमति रुक गई। असली चालान केवल आधिकारिक परिवहन या राज्य परिवहन पोर्टल पर होते हैं।', /* [TRANSLATOR_CHECK] */
-                ta: 'நிறுவலை ரத்து செய்ததால் SMS மற்றும் திரை அணுகல் தடுக்கப்பட்டது. உண்மையான சலான் அதிகாரப்பூர்வ தளத்தில் மட்டுமே இருக்கும்.', /* [TRANSLATOR_CHECK] */
+                en: 'Cancelling the install stopped SMS and screen-control permissions in time. Real challans appear only on official government transport portals.',
+                hi: 'इंस्टॉल रद्द करने से SMS और स्क्रीन नियंत्रण की अनुमति रुक गई। असली चालान केवल आधिकारिक सरकारी परिवहन पोर्टल पर होते हैं।', /* [TRANSLATOR_CHECK] */
+                ta: 'நிறுவலை ரத்து செய்ததால் SMS மற்றும் திரை அணுகல் தடுக்கப்பட்டது. உண்மையான சலான் அதிகாரப்பூர்வ அரசு தளத்தில் மட்டுமே இருக்கும்.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
@@ -8504,9 +8508,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
               score: 1,
               freezeStep: 's_p11_install',
               summary: {
-                en: 'Cancelling kept you safe, though forwarding the APK risks another person tapping it. Always verify fines directly on the official parivahan portal.',
-                hi: 'इंस्टॉल रद्द करना सही था, पर APK फ़ाइल आगे भेजने से दूसरे को खतरा हो सकता है। हमेशा आधिकारिक परिवहन पोर्टल पर ही जाँच करें।', /* [TRANSLATOR_CHECK] */
-                ta: 'நிறுவலைத் தவிர்த்தது நல்லது, ஆனால் APK கோப்பைப் பகிருவது மற்றவர்களுக்கும் ஆபத்தானது. அதிகாரப்பூர்வ தளத்தில் மட்டுமே சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
+                en: 'Cancelling kept you safe, though forwarding the APK risks another person tapping it. Always verify fines directly on the official transport portal.',
+                hi: 'इंस्टॉल रद्द करना सही था, पर APK फ़ाइल आगे भेजने से दूसरे को खतरा हो सकता है। हमेशा आधिकारिक सरकारी परिवहन पोर्टल पर ही जाँच करें।', /* [TRANSLATOR_CHECK] */
+                ta: 'நிறுவலைத் தவிர்த்தது நல்லது, ஆனால் APK கோப்பைப் பகிருவது மற்றவர்களுக்கும் ஆபத்தானது. அதிகாரப்பூர்வ அரசு தளத்தில் மட்டுமே சரிபார்க்கவும்.', /* [TRANSLATOR_CHECK] */
               },
             },
           },
@@ -8525,9 +8529,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
           ta: 'தெரியாத WhatsApp எண்ணிலிருந்து வந்த அபராதச் செய்தி', /* [TRANSLATOR_CHECK] */
         },
         explanation: {
-          en: 'A real challan lives only on the official parivahan portal or your state transport portal, never as a WhatsApp file.',
-          hi: 'असली चालान केवल आधिकारिक परिवहन पोर्टल या राज्य परिवहन पोर्टल पर होता है।', /* [TRANSLATOR_CHECK] */
-          ta: 'உண்மையான சலான் அதிகாரப்பூர்வ பரிவஹன் தளத்தில் மட்டுமே இருக்கும்.', /* [TRANSLATOR_CHECK] */
+          en: 'Real traffic challans are checked on official government transport portals, never as a WhatsApp file.',
+          hi: 'असली चालान केवल आधिकारिक सरकारी परिवहन पोर्टल पर होता है।', /* [TRANSLATOR_CHECK] */
+          ta: 'உண்மையான சலான் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் மட்டுமே இருக்கும்.', /* [TRANSLATOR_CHECK] */
         },
       },
       {
@@ -8577,9 +8581,9 @@ export const PILOT_SCENARIOS: Scenario[] = [
         },
       ],
       nextTime: {
-        en: 'Do not install WhatsApp APK or PDF files; verify fines directly on the official parivahan or state transport portal and report on 1930.',
-        hi: 'WhatsApp पर आई APK या PDF फ़ाइल इंस्टॉल न करें; आधिकारिक परिवहन या राज्य परिवहन पोर्टल पर जाँचें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
-        ta: 'WhatsApp APK கோப்புகளை நிறுவாமல் அதிகாரப்பூர்வ பரிவஹன் தளத்தில் சரிபார்த்து 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
+        en: 'Do not install WhatsApp APK or PDF files; verify fines directly on the official government transport portal and report on 1930.',
+        hi: 'WhatsApp पर आई APK या PDF फ़ाइल इंस्टॉल न करें; आधिकारिक सरकारी परिवहन पोर्टल पर जाँचें और 1930 पर रिपोर्ट करें।', /* [TRANSLATOR_CHECK] */
+        ta: 'WhatsApp APK கோப்புகளை நிறுவாமல் அதிகாரப்பூர்வ அரசு போக்குவரத்து தளத்தில் சரிபார்த்து 1930-ல் புகாரளிக்கவும்.', /* [TRANSLATOR_CHECK] */
       },
       source: {
         type: 'PIB / Cyber Advisory',

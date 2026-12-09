@@ -72,6 +72,7 @@ test('validateScenarios passes for all 35 scenarios (27 basics L1-9 + 8 track sc
   assert.equal(pilotScns.length, 8);
   for (const p of pilotScns) {
     assert.deepEqual(p.translationStatus, { hi: 'draft', ta: 'draft' }, `${p.id} must be marked draft`);
+    assert.ok(!JSON.stringify(p).includes('—'), `${p.id} must not contain em dashes`);
   }
   for (const newId of ['mule-account-rental', 'fake-echallan-apk']) {
     const s = SCENARIOS.find((x) => x.id === newId);
@@ -79,7 +80,7 @@ test('validateScenarios passes for all 35 scenarios (27 basics L1-9 + 8 track sc
     assert.ok(Array.isArray(s.safeSteps) && s.safeSteps.length >= 2, `${newId} needs safeSteps`);
     assert.ok(Array.isArray(s.reportTo) && s.reportTo.length >= 1, `${newId} needs reportTo`);
     assert.ok(Array.isArray(s.sources) && s.sources.length >= 1, `${newId} needs sources`);
-    assert.ok(Array.isArray(s.verify), `${newId} needs verify[]`);
+    assert.ok(Array.isArray(s.verify) && s.verify.length >= 1, `${newId} needs verify[]`);
   }
 });
 
