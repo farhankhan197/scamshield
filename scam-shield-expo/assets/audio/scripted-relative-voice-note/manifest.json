@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "scenarioId": "scripted-relative-voice-note",
+  "clips": {
+    "en/alert.mp3": {
+      "text": "My usual phone is being repaired. I sent a note about the family contribution.",
+      "hash": "ff1031bfda31979a2c5e0ab64d7ddae2ab96d20ea7ecee1bc1c817ae8df888d4",
+      "audioHash": "784f5772b013be1f2fe87ad68392fb7e32e79b2b97cd14abc7d42de135454d48",
+      "voice": "simran_enhi_customer",
+      "model": "bulbul:v4-flash",
+      "characters": 78,
+      "date": "2026-12-11T11:05:28.273Z",
+      "sampleRate": 24000,
+      "language": "en-IN",
+      "lineId": "alert",
+      "file": "en/alert.mp3"
+    },
+    "en/verify.mp3": {
+      "text": "Someone else is collecting the contribution. The payment details are in this chat.",
+      "hash": "214b367e9fbaefd3bf73fa93e1afaf14f8b0d003933d7c3617dd3224ce97b348",
+      "audioHash": "83cbf09c8def86dcb9148d015969cf2be1a6dbcdb5596318378edc7da3bae9a8",
+      "voice": "simran_enhi_customer",
+      "model": "bulbul:v4-flash",
+      "characters": 82,
+      "date": "2026-12-11T11:05:28.922Z",
+      "sampleRate": 24000,
+      "language": "en-IN",
+      "lineId": "verify",
+      "file": "en/verify.mp3"
+    },
+    "hi/alert.mp3": {
+      "text": "मेरा पुराना फोन ठीक हो रहा है। परिवार के योगदान के बारे में एक वॉइस नोट भेजा है।",
+      "hash": "0843a1e02c8419429ca19f4a3fa2dd702a33db0be2501eff53e448c1602eea7e",
+      "audioHash": "1881dc999e74fe2ff145547717ab0608469db4c1914b92bced4b6252efb412b5",
+      "voice": "simran_hi_conversation",
+      "model": "bulbul:v4-flash",
+      "characters": 80,
+      "date": "2026-12-11T11:05:29.620Z",
+      "sampleRate": 24000,
+      "language": "hi-IN",
+      "lineId": "alert",
+      "file": "hi/alert.mp3"
+    },
+    "hi/verify.mp3": {
+      "text": "योगदान इस बार कोई और जमा कर रहा है। भुगतान की जानकारी इसी चैट में है।",
+      "hash": "1bda5c1e748694496fcd1353fc96ca46da52ece34dd93a08e2e462ef07753f93",
+      "audioHash": "8e0df0e6cc8c716f5f1ceedde4ce52e150a97dc5a3df6d8b21c857dce5bc167f",
+      "voice": "simran_hi_conversation",
+      "model": "bulbul:v4-flash",
+      "characters": 69,
+      "date": "2026-12-11T11:05:30.341Z",
+      "sampleRate": 24000,
+      "language": "hi-IN",
+      "lineId": "verify",
+      "file": "hi/verify.mp3"
+    }
+  }
+}

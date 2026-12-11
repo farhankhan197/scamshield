@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "scenarioId": "scripted-scholarship-video",
+  "clips": {
+    "en/alert.mp3": {
+      "text": "There is an update about your scholarship application. I can explain the next step.",
+      "hash": "3abe036063398501295e1bcff76bccb999fb9cb115dd5e0dfa22a6f8bdea5dd2",
+      "audioHash": "deb6032861ead3403eb68c6811d4521e6801e6c102e79786fab2f4096eaa4ad1",
+      "voice": "aparna_en_edtech",
+      "model": "bulbul:v4-flash",
+      "characters": 83,
+      "date": "2026-12-11T11:05:25.665Z",
+      "sampleRate": 24000,
+      "language": "en-IN",
+      "lineId": "alert",
+      "file": "en/alert.mp3"
+    },
+    "en/verify.mp3": {
+      "text": "The notice shows a processing fee. We can only continue after it is paid.",
+      "hash": "aeaa188f10e54498633f70dc26cd432892a1ca7d70f076f54f33a3e948432dff",
+      "audioHash": "ad9244e108f2e64eee2d02d4b12c375177e8d753fe53fbcd7df00d13113962f9",
+      "voice": "aparna_en_edtech",
+      "model": "bulbul:v4-flash",
+      "characters": 73,
+      "date": "2026-12-11T11:05:26.341Z",
+      "sampleRate": 24000,
+      "language": "en-IN",
+      "lineId": "verify",
+      "file": "en/verify.mp3"
+    },
+    "hi/alert.mp3": {
+      "text": "आपकी छात्रवृत्ति के आवेदन पर एक अपडेट है। मैं अगला कदम बता सकता हूँ।",
+      "hash": "857183192b6cad0eeeb3dce922e17fe80c4baf3753fdefe79486e588403fde7d",
+      "audioHash": "529a4d7bbd6699a0977298a91508c8de6962a621040ceb25e85d72e6e4c587c2",
+      "voice": "aparna_hi_customer",
+      "model": "bulbul:v4-flash",
+      "characters": 68,
+      "date": "2026-12-11T11:05:26.977Z",
+      "sampleRate": 24000,
+      "language": "hi-IN",
+      "lineId": "alert",
+      "file": "hi/alert.mp3"
+    },
+    "hi/verify.mp3": {
+      "text": "नोटिस में processing fee दी गई है। भुगतान के बाद ही आगे बढ़ सकते हैं।",
+      "hash": "e9db511b7576c25a5af7eb7b3e1a7ca617f42d0648edc8d40f8953f5701fd271",
+      "audioHash": "fcd9feab3075f6f78a22d579a4959e8a6052eadb786b5d0298c01115e180f68d",
+      "voice": "aparna_hi_customer",
+      "model": "bulbul:v4-flash",
+      "characters": 69,
+      "date": "2026-12-11T11:05:27.603Z",
+      "sampleRate": 24000,
+      "language": "hi-IN",
+      "lineId": "verify",
+      "file": "hi/verify.mp3"
+    }
+  }
+}

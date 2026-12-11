@@ -5,14 +5,47 @@ import { MotionPressable } from '@/components/MotionPressable';
 import { useGame } from '@/engine/gameStore';
 import { RADII, TOKENS, getBodyFont, type LanguageCode } from '@/theme/tokens';
 
-const cardAlertAudio: Partial<Record<string, Partial<Record<LanguageCode, number>>>> = {
-  alert: {
-    en: require('../../assets/audio/ai-caller-card-alert/en/alert.mp3'),
-    hi: require('../../assets/audio/ai-caller-card-alert/hi/alert.mp3'),
+type SceneAudio = Partial<Record<string, Partial<Record<LanguageCode, number>>>>;
+const audioByScenario: Partial<Record<string, SceneAudio>> = {
+  'ai-caller-card-alert': {
+    alert: {
+      en: require('../../assets/audio/ai-caller-card-alert/en/alert.mp3'),
+      hi: require('../../assets/audio/ai-caller-card-alert/hi/alert.mp3'),
+    },
+    verify: {
+      en: require('../../assets/audio/ai-caller-card-alert/en/verify.mp3'),
+      hi: require('../../assets/audio/ai-caller-card-alert/hi/verify.mp3'),
+    },
   },
-  verify: {
-    en: require('../../assets/audio/ai-caller-card-alert/en/verify.mp3'),
-    hi: require('../../assets/audio/ai-caller-card-alert/hi/verify.mp3'),
+  'scripted-policy-refund': {
+    alert: {
+      en: require('../../assets/audio/scripted-policy-refund/en/alert.mp3'),
+      hi: require('../../assets/audio/scripted-policy-refund/hi/alert.mp3'),
+    },
+    verify: {
+      en: require('../../assets/audio/scripted-policy-refund/en/verify.mp3'),
+      hi: require('../../assets/audio/scripted-policy-refund/hi/verify.mp3'),
+    },
+  },
+  'scripted-scholarship-video': {
+    alert: {
+      en: require('../../assets/audio/scripted-scholarship-video/en/alert.mp3'),
+      hi: require('../../assets/audio/scripted-scholarship-video/hi/alert.mp3'),
+    },
+    verify: {
+      en: require('../../assets/audio/scripted-scholarship-video/en/verify.mp3'),
+      hi: require('../../assets/audio/scripted-scholarship-video/hi/verify.mp3'),
+    },
+  },
+  'scripted-relative-voice-note': {
+    alert: {
+      en: require('../../assets/audio/scripted-relative-voice-note/en/alert.mp3'),
+      hi: require('../../assets/audio/scripted-relative-voice-note/hi/alert.mp3'),
+    },
+    verify: {
+      en: require('../../assets/audio/scripted-relative-voice-note/en/verify.mp3'),
+      hi: require('../../assets/audio/scripted-relative-voice-note/hi/verify.mp3'),
+    },
   },
 };
 
@@ -35,7 +68,7 @@ export function CallerAudioPlayer({ call, audioId, scenarioId, voiceNote, answer
   answerLabel?: string;
 }) {
   const { lang, t, muted, isPaused } = useGame();
-  const assets = scenarioId === 'ai-caller-card-alert' ? cardAlertAudio : undefined;
+  const assets = audioByScenario[scenarioId];
   const alert = assets?.alert?.[lang];
   const verify = assets?.verify?.[lang];
   const note = lang === 'ta' ? t.callerCaptionsOnly

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "scenarioId": "scripted-policy-refund",
+  "clips": {
+    "en/alert.mp3": {
+      "text": "This is the policy support desk. There is a refund notice ready for you.",
+      "hash": "c6cf3f98f93f07be50d25135da0fc57e1d552c1a09e0fa4837fa0c04d9685e7f",
+      "audioHash": "55014255cabb4647fbd8d316bfcb15182b620425a00f53a5c945da8cde038b69",
+      "voice": "shubh_enhi_banking",
+      "model": "bulbul:v4-flash",
+      "characters": 72,
+      "date": "2026-12-11T11:05:23.370Z",
+      "sampleRate": 24000,
+      "language": "en-IN",
+      "lineId": "alert",
+      "file": "en/alert.mp3"
+    },
+    "en/verify.mp3": {
+      "text": "We need the security code on your card to finish the refund.",
+      "hash": "bdce9c20ba8880a8d8e91e40d33ef5d6c394e3dd98f01762f1fcffe78a8e0cc0",
+      "audioHash": "95299ccf744810eab9d432d67a209d808850804451789ff23e0a89c96a7db9e0",
+      "voice": "shubh_enhi_banking",
+      "model": "bulbul:v4-flash",
+      "characters": 60,
+      "date": "2026-12-11T11:05:23.854Z",
+      "sampleRate": 24000,
+      "language": "en-IN",
+      "lineId": "verify",
+      "file": "en/verify.mp3"
+    },
+    "hi/alert.mp3": {
+      "text": "यह policy support desk है। आपके लिए रिफंड की सूचना है।",
+      "hash": "a566aae0b32fb129d054113406155e897e3436740692179e5af24ae1700c26e8",
+      "audioHash": "c63b48bff348f5360d666e76d7513bb9e5e90937a0afa3402ba3c93d647ba35b",
+      "voice": "shubh_hi_customer",
+      "model": "bulbul:v4-flash",
+      "characters": 54,
+      "date": "2026-12-11T11:05:24.497Z",
+      "sampleRate": 24000,
+      "language": "hi-IN",
+      "lineId": "alert",
+      "file": "hi/alert.mp3"
+    },
+    "hi/verify.mp3": {
+      "text": "रिफंड पूरा करने के लिए आपके कार्ड का security code चाहिए।",
+      "hash": "89f779ee8d883f0360f705e8ec0771c27ba5c5c19db951f0215f570ae0228ff4",
+      "audioHash": "953bb8b59cc3a8c147967a762673cb789f9704239ba2ee8cf4ad758c06d4d95f",
+      "voice": "shubh_hi_customer",
+      "model": "bulbul:v4-flash",
+      "characters": 57,
+      "date": "2026-12-11T11:05:24.960Z",
+      "sampleRate": 24000,
+      "language": "hi-IN",
+      "lineId": "verify",
+      "file": "hi/verify.mp3"
+    }
+  }
+}

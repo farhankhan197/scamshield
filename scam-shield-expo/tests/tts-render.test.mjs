@@ -194,15 +194,24 @@ test('scripted caller captions, manifest hashes, playback assets and size budget
 
 test('new voice scripts match the localized scenes and omit Tamil audio', () => {
   let characters = 0;
+  const playerSource = readFileSync(new URL('../src/components/CallerAudioPlayer.tsx', import.meta.url), 'utf8');
   for (const scene of scriptedVoiceScenes) {
     const url = new URL(`../assets/audio/${scene.id}/script.json`, import.meta.url);
     const plan = compileScript(JSON.parse(readFileSync(url, 'utf8')));
+    const manifest = JSON.parse(readFileSync(new URL('manifest.json', url), 'utf8'));
     assert.equal(plan.scenarioId, scene.id);
     assert.deepEqual(plan.clips.map(clip => clip.file).sort(), ['en/alert.mp3', 'en/verify.mp3', 'hi/alert.mp3', 'hi/verify.mp3']);
+    assert.deepEqual(Object.keys(manifest.clips).sort(), plan.clips.map(clip => clip.file).sort());
     for (const clip of plan.clips) {
       const captions = scene.steps[clip.lineId].audio.caption;
       assert.equal(clip.request.text, captions[clip.lang]);
       assert.ok(captions.ta.trim());
+      const entry = manifest.clips[clip.file];
+      const data = readFileSync(new URL(clip.file, url));
+      assert.equal(entry.hash, clip.hash);
+      assert.equal(entry.audioHash, createHash('sha256').update(data).digest('hex'));
+      assert(data.length > 0 && data.length < 500 * 1024);
+      assert(playerSource.includes(`require('../../assets/audio/${scene.id}/${clip.file}')`));
       characters += clip.characters;
     }
   }
