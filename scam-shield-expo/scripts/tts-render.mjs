@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, parseEnv } from 'node:util';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { SarvamAIClient } from 'sarvamai';
 
 const APP_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const ENDPOINT = 'https://api.sarvam.ai/text-to-speech';
@@ -120,39 +121,31 @@ function retryDelay(retryAfter, attempt) {
   return Number.isFinite(delay) ? Math.max(1000 * 2 ** attempt, delay) : 1000 * 2 ** attempt;
 }
 
-async function synthesize(request, key, fetchImpl, wait) {
+async function synthesize(request, client, wait) {
   for (let attempt = 0; attempt < 4; attempt++) {
-    let response;
-    try {
-      response = await fetchImpl(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'api-subscription-key': key },
-        body: JSON.stringify(request),
-        redirect: 'error',
-        signal: AbortSignal.timeout(30000),
-      });
-    } catch {
-      fail('Sarvam connection failed. Check the billing dashboard before retrying.');
-    }
-
-    if (response.status === 429) {
-      const delay = retryDelay(response.headers.get('Retry-After'), attempt);
-      if (attempt === 3 || delay > 30000) fail('Sarvam is rate limiting requests. Try again later.');
-      await response.body?.cancel();
-      await wait(delay);
-      continue;
-    }
-    if (!response.ok) fail(`Sarvam returned HTTP ${response.status}. Rendering stopped.`);
     let encoded;
     try {
-      encoded = (await response.json()).audios?.[0];
-    } catch {
-      fail('Sarvam returned an unreadable audio response.');
+      const response = await client.textToSpeech.convert(request);
+      encoded = response?.audios?.[0];
+    } catch (error) {
+      if (error.statusCode === 429) {
+        const retryAfter = error.rawResponse?.headers?.get('Retry-After') ?? null;
+        const delay = retryDelay(retryAfter, attempt);
+        if (attempt === 3 || delay > 30000) fail('Sarvam is rate limiting requests. Try again later.');
+        await wait(delay);
+        continue;
+      }
+      if (Number.isInteger(error.statusCode)) {
+        fail(`Sarvam returned HTTP ${error.statusCode}. Rendering stopped.`);
+      }
+      fail('Sarvam request failed. Check the billing dashboard before retrying.');
     }
     if (typeof encoded !== 'string' || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
       fail('Sarvam returned no usable audio.');
     }
-    return Buffer.from(encoded, 'base64');
+    const audio = Buffer.from(encoded, 'base64');
+    if (!audio.length) fail('Sarvam returned empty audio.');
+    return audio;
   }
 }
 
@@ -200,7 +193,7 @@ function writeAuditionPage(directory, plan, manifest) {
 `);
 }
 
-export async function runRender({ script, maxChars, dryRun = false, audition = false, auditionPage = false }, {
+export async function runRender({ script, maxChars, dryRun = false, audition = false, auditionPage = false, firstClip = false }, {
   root = APP_ROOT, fetchImpl = globalThis.fetch, wait = sleep, log = console.log,
 } = {}) {
   const plan = compileScript(script);
@@ -210,10 +203,11 @@ export async function runRender({ script, maxChars, dryRun = false, audition = f
   if (totalChars > budget) fail(`The script has ${totalChars} characters, above the ${budget}-character budget.`);
   const dir = path.join(root, ...(audition ? ['docs', 'audition'] : ['assets', 'audio']), plan.scenarioId);
   const manifest = readManifest(dir, plan.scenarioId);
-  const pending = plan.clips.filter(clip => !isCurrent(dir, manifest, clip));
+  const selected = firstClip ? plan.clips.slice(0, 1) : plan.clips;
+  const pending = selected.filter(clip => !isCurrent(dir, manifest, clip));
   const pendingChars = pending.reduce((sum, clip) => sum + clip.characters, 0);
   const result = { totalChars, pendingChars, estimatedInr: pendingChars * RATES[plan.model] / 1000 };
-  log(`${plan.clips.length} clips, ${totalChars} characters total. ${pending.length} pending (${pendingChars} characters, estimated ₹${result.estimatedInr.toFixed(3)} at pay-as-you-go rates).`);
+  log(`${selected.length} clip(s) selected. ${pending.length} pending (${pendingChars} characters, estimated ₹${result.estimatedInr.toFixed(3)}). Full script: ${totalChars} characters.`);
   if (dryRun) return result;
   if (auditionPage || pending.length === 0) {
     if (audition) writeAuditionPage(dir, plan, manifest);
@@ -223,6 +217,16 @@ export async function runRender({ script, maxChars, dryRun = false, audition = f
   const envPath = path.join(root, '.env.local');
   const key = existsSync(envPath) ? parseEnv(readFileSync(envPath, 'utf8')).SARVAM_API_KEY?.trim() : undefined;
   if (!key) fail('SARVAM_API_KEY is missing from the app’s .env.local file.');
+  const client = new SarvamAIClient({
+    apiSubscriptionKey: key,
+    maxRetries: 0,
+    timeoutInSeconds: 30,
+    logging: { silent: true },
+    fetch: (url, options) => {
+      if (String(url) !== ENDPOINT) fail('Unexpected Sarvam endpoint.');
+      return fetchImpl(ENDPOINT, { ...options, redirect: 'error' });
+    },
+  });
   mkdirSync(dir, { recursive: true });
   const lock = path.join(dir, '.render-lock');
   try {
@@ -233,9 +237,9 @@ export async function runRender({ script, maxChars, dryRun = false, audition = f
   try {
     // Recheck the cache after taking the lock, in case another process rendered it.
     const latest = readManifest(dir, plan.scenarioId);
-    for (const clip of plan.clips) {
+    for (const clip of selected) {
       if (isCurrent(dir, latest, clip)) continue;
-      const audio = await synthesize(clip.request, key, fetchImpl, wait);
+      const audio = await synthesize(clip.request, client, wait);
       atomicWrite(path.join(dir, clip.file), audio);
       latest.clips[clip.file] = {
         text: clip.request.text, hash: clip.hash, audioHash: hash(audio), voice: clip.voice,
@@ -244,6 +248,7 @@ export async function runRender({ script, maxChars, dryRun = false, audition = f
         lineId: clip.lineId, file: clip.file,
       };
       atomicWrite(path.join(dir, 'manifest.json'), JSON.stringify(latest, null, 2) + '\n');
+      log(`Saved ${path.relative(root, path.join(dir, clip.file))} (${audio.length} bytes).`);
     }
     if (audition) writeAuditionPage(dir, plan, latest);
   } finally {

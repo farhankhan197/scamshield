@@ -11,6 +11,12 @@ node scripts/tts-render.mjs docs/audition/automated-card-alert.json --max-chars 
 The paid render reads the key from the ignored `.env.local` file in the app. The audition has an additional built-in limit of 3,000 characters. Keep the key local.
 
 ```powershell
+node scripts/tts-smoke.mjs
+```
+
+This renders just the first English audition clip using the Sarvam JavaScript SDK. The batch reuses the saved test clip.
+
+```powershell
 node scripts/tts-render.mjs docs/audition/automated-card-alert.json --max-chars 3000 --audition
 ```
 

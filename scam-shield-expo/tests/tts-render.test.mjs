@@ -134,3 +134,23 @@ test('audition page shows captions for pending clips and play controls for rende
   assert.match(html, /<audio controls preload="none"/);
   assert.doesNotMatch(html, /autoplay|Pending audio render/);
 });
+
+test('the one-clip audition saves an MP3 the full batch reuses', async t => {
+  const deps = setup(t, true);
+  const script = JSON.parse(readFileSync(new URL('../docs/audition/automated-card-alert.json', import.meta.url), 'utf8'));
+  const args = { script, maxChars: 3000, audition: true };
+  const result = await runRender({ ...args, firstClip: true }, deps);
+  assert.equal(deps.calls.length, 1);
+  assert.equal(deps.calls[0].model, 'bulbul:v4-flash');
+  assert.equal(deps.calls[0].output_audio_codec, 'mp3');
+  assert.equal(deps.calls[0].language_code, 'en-IN');
+  assert.equal(result.totalChars, 897);
+  assert.equal(result.pendingChars, 76);
+  const htmlPath = path.join(deps.root, 'docs', 'audition', 'index.html');
+  assert.equal(readFileSync(htmlPath, 'utf8').match(/<audio /g)?.length, 1);
+
+  await runRender(args, deps);
+  assert.equal(deps.calls.length, 12);
+  assert.deepEqual([...new Set(deps.calls.map(call => call.language_code))], ['en-IN', 'hi-IN']);
+  assert.equal(readFileSync(htmlPath, 'utf8').match(/<audio /g)?.length, 12);
+});
