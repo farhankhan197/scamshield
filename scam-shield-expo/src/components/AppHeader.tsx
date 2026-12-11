@@ -1,7 +1,6 @@
 import React from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
 import { Platform, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
 import { ShieldLogoIcon, SoundIcon } from '@/components/Icons';
 import { MiniLabel } from '@/components/GameUI';
@@ -26,7 +25,6 @@ const LANG_OPTIONS: { code: 'en' | 'hi' | 'ta'; label: string }[] = [
 export function AppHeader() {
   const {
     lang,
-    reducedMotion,
     t,
     muted,
     projectorMode,
@@ -111,22 +109,12 @@ export function AppHeader() {
                       'hovered' in state ? Boolean((state as { hovered?: boolean }).hovered) : false;
                     return [
                       styles.langOpt,
+                      active && styles.langOptActive,
                       !active && hovered && styles.langOptHover,
                       state.pressed && !active && styles.langOptPressed,
                     ];
                   }}
                 >
-                  {active ? (
-                    <Animated.View
-                      entering={FadeIn.duration(130).reduceMotion(
-                        reducedMotion ? ReduceMotion.Always : ReduceMotion.System
-                      )}
-                      exiting={FadeOut.duration(90).reduceMotion(
-                        reducedMotion ? ReduceMotion.Always : ReduceMotion.System
-                      )}
-                      style={styles.langOptIndicator}
-                    />
-                  ) : null}
                   <Text
                     style={[
                       styles.langOptText,
@@ -269,7 +257,6 @@ const styles = StyleSheet.create({
     gap: 1,
   },
   langOpt: {
-    position: 'relative',
     minHeight: 30,
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -277,13 +264,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  langOptIndicator: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    borderRadius: 4,
+  langOptActive: {
     backgroundColor: TOKENS.ink,
   },
   langOptHover: {
@@ -293,7 +274,6 @@ const styles = StyleSheet.create({
     backgroundColor: TOKENS.surfaceHover,
   },
   langOptText: {
-    zIndex: 1,
     fontSize: 11.5,
     lineHeight: 16,
     color: TOKENS.muted,

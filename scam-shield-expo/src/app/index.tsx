@@ -459,38 +459,65 @@ export default function WelcomeScreen() {
                     <View style={styles.trackScenariosList}>
                       {trackScns.map((scn, sIdx) => {
                         const done = Boolean(results[scn.id]);
+                        const canPlayLive = canPlayScenarioLive({
+                          scenario: scn,
+                          featureFlagOn: isLiveFeatureFlagOn(),
+                          trainerLiveEnabled,
+                          serverHealthy: liveAvailable,
+                          lang,
+                          liveLanguages: getLiveSpecByScriptedId(scn.id)?.liveLanguages,
+                        });
                         return (
-                          <MotionPressable
+                          <View
                             key={scn.id}
-                            onPress={() => handleStartTrack(tr.id, scn.id)}
-                            accessibilityRole="button"
-                            style={({ pressed }) => [
+                            style={[
                               styles.trackScenarioRow,
                               done && styles.trackScenarioRowDone,
-                              pressed && { opacity: 0.78 },
                             ]}
                           >
-                            <View style={styles.trackScenarioTextWrap}>
-                              <Text
-                                style={[
-                                  styles.trackScenarioTitle,
-                                  { fontFamily: getBodyFont(lang, '600') },
-                                ]}
-                              >
-                                {loc(scn.teaser ?? scn.learningObjective, lang)}
-                              </Text>
-                            </View>
-                            {canPlayScenarioLive({
-                              scenario: scn,
-                              featureFlagOn: isLiveFeatureFlagOn(),
-                              trainerLiveEnabled,
-                              serverHealthy: liveAvailable,
-                              lang,
-                              liveLanguages: getLiveSpecByScriptedId(scn.id)?.liveLanguages,
-                            }) ? (
+                            <MotionPressable
+                              onPress={() => handleStartTrack(tr.id, scn.id)}
+                              accessibilityRole="button"
+                              style={({ pressed }) => [
+                                styles.trackScenarioMain,
+                                pressed && { opacity: 0.78 },
+                              ]}
+                            >
+                              <View style={styles.trackScenarioTextWrap}>
+                                <Text
+                                  style={[
+                                    styles.trackScenarioTitle,
+                                    { fontFamily: getBodyFont(lang, '600') },
+                                  ]}
+                                >
+                                  {loc(scn.teaser ?? scn.learningObjective, lang)}
+                                </Text>
+                              </View>
+                              {!canPlayLive && sIdx === 0 ? (
+                                <View style={styles.startHerePill}>
+                                  <Text
+                                    style={[
+                                      styles.startHerePillText,
+                                      { fontFamily: getBodyFont(lang, '700') },
+                                    ]}
+                                  >
+                                    {t.startHereTag}
+                                  </Text>
+                                </View>
+                              ) : !canPlayLive && done ? (
+                                <Text
+                                  style={[
+                                    styles.trackScenarioDoneMark,
+                                    { fontFamily: getBodyFont(lang, '700') },
+                                  ]}
+                                >
+                                  ✓
+                                </Text>
+                              ) : null}
+                            </MotionPressable>
+                            {canPlayLive ? (
                               <MotionPressable
-                                onPress={(e) => {
-                                  e?.stopPropagation?.();
+                                onPress={() => {
                                   SoundFX.play('click');
                                   router.push({ pathname: '/live/[scenarioId]', params: { scenarioId: scn.id } });
                                 }}
@@ -506,28 +533,8 @@ export default function WelcomeScreen() {
                                   {t.playLiveBtn}
                                 </Text>
                               </MotionPressable>
-                            ) : sIdx === 0 ? (
-                              <View style={styles.startHerePill}>
-                                <Text
-                                  style={[
-                                    styles.startHerePillText,
-                                    { fontFamily: getBodyFont(lang, '700') },
-                                  ]}
-                                >
-                                  {t.startHereTag}
-                                </Text>
-                              </View>
-                            ) : done ? (
-                              <Text
-                                style={[
-                                  styles.trackScenarioDoneMark,
-                                  { fontFamily: getBodyFont(lang, '700') },
-                                ]}
-                              >
-                                ✓
-                              </Text>
                             ) : null}
-                          </MotionPressable>
+                          </View>
                         );
                       })}
                     </View>
@@ -1045,6 +1052,12 @@ const styles = StyleSheet.create({
   },
   trackScenarioTextWrap: {
     flex: 1,
+  },
+  trackScenarioMain: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   trackScenarioTitle: {
     fontSize: 12.5,

@@ -13,9 +13,8 @@ import Animated, {
 
 import { useGame } from '@/engine/gameStore';
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
-
 export function MotionPressable({
+  children,
   onPressIn,
   onPressOut,
   reducedMotion: reducedMotionOverride,
@@ -51,20 +50,26 @@ export function MotionPressable({
     [onPressOut, reduceMotion, scale]
   );
 
-  const mergeStyle = useCallback(
-    (state: PressableStateCallbackType) => [
-      typeof style === 'function' ? style(state) : style,
-      animatedStyle,
-    ],
-    [animatedStyle, style]
+  const renderChildren = useCallback(
+    (state: PressableStateCallbackType) => {
+      const content = typeof children === 'function' ? children(state) : children;
+      return React.Children.count(content) === 1 ? (
+        <Animated.View style={animatedStyle}>{content}</Animated.View>
+      ) : (
+        content
+      );
+    },
+    [animatedStyle, children]
   );
 
   return (
-    <AnimatedPressable
+    <Pressable
       {...props}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
-      style={mergeStyle}
-    />
+      style={style}
+    >
+      {renderChildren}
+    </Pressable>
   );
 }
