@@ -27,20 +27,27 @@ export interface CallerCallControls {
   bindAudio(handle: CallerAudioHandle | null): void;
 }
 
-export function CallerAudioPlayer({ call, audioId }: { call: CallerCallControls; audioId: string }) {
+export function CallerAudioPlayer({ call, audioId, scenarioId, voiceNote, answerLabel }: {
+  call: CallerCallControls;
+  audioId: string;
+  scenarioId: string;
+  voiceNote: boolean;
+  answerLabel?: string;
+}) {
   const { lang, t, muted, isPaused } = useGame();
-  const alert = cardAlertAudio.alert?.[lang];
-  const verify = cardAlertAudio.verify?.[lang];
+  const assets = scenarioId === 'ai-caller-card-alert' ? cardAlertAudio : undefined;
+  const alert = assets?.alert?.[lang];
+  const verify = assets?.verify?.[lang];
   const note = lang === 'ta' ? t.callerCaptionsOnly
     : muted ? t.callerAudioMuted
-    : !cardAlertAudio[audioId]?.[lang] ? t.callerAudioUnavailable : null;
+    : !assets?.[audioId]?.[lang] ? t.callerAudioUnavailable : null;
   if (isPaused) return null;
   return (
     <View style={styles.actions}>
       {call.incoming && (
-        <MotionPressable accessibilityRole="button" onPress={call.answer} style={[styles.button, styles.answer]}>
-          <Text style={[styles.buttonText, styles.answerText, { fontFamily: getBodyFont(lang, '700') }]}>
-            {t.callerAnswer}
+        <MotionPressable accessibilityRole="button" onPress={call.answer} style={[styles.button, !voiceNote && styles.answer]}>
+          <Text style={[styles.buttonText, !voiceNote && styles.answerText, { fontFamily: getBodyFont(lang, '700') }]}>
+            {answerLabel ?? t.callerAnswer}
           </Text>
         </MotionPressable>
       )}

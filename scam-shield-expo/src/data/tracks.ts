@@ -24,6 +24,7 @@ export const TRACKS: readonly TrackConfig[] = [
       'scn_p4_bgmi_ncrp',
       'whatsapp-ghost-pairing',
       'scn_p2_dating_cafe',
+      'scripted-relative-voice-note',
     ],
     personaKey: 'chats',
   },
@@ -43,6 +44,7 @@ export const TRACKS: readonly TrackConfig[] = [
     scenarioIds: [
       'scn_p6_predatory_journal',
       'mule-account-rental',
+      'scripted-scholarship-video',
     ],
     personaKey: 'campus',
   },
@@ -53,6 +55,7 @@ export const TRACKS: readonly TrackConfig[] = [
       'fake-customer-care-remote-access',
       'fake-echallan-apk',
       'ai-caller-card-alert',
+      'scripted-policy-refund',
     ],
     personaKey: 'bills',
   },

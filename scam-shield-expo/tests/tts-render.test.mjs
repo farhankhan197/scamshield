@@ -6,6 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { compileScript, runRender } from '../scripts/tts-render.mjs';
 import { automatedCardAlert } from '../src/data/automatedCardAlert.ts';
+import { scriptedVoiceScenes } from '../src/data/scriptedVoiceScenes.ts';
 
 const fixture = {
   scenarioId: 'practice-test',
@@ -189,4 +190,21 @@ test('scripted caller captions, manifest hashes, playback assets and size budget
     }
   }
   assert(size < 3_000_000);
+});
+
+test('new voice scripts match the localized scenes and omit Tamil audio', () => {
+  let characters = 0;
+  for (const scene of scriptedVoiceScenes) {
+    const url = new URL(`../assets/audio/${scene.id}/script.json`, import.meta.url);
+    const plan = compileScript(JSON.parse(readFileSync(url, 'utf8')));
+    assert.equal(plan.scenarioId, scene.id);
+    assert.deepEqual(plan.clips.map(clip => clip.file).sort(), ['en/alert.mp3', 'en/verify.mp3', 'hi/alert.mp3', 'hi/verify.mp3']);
+    for (const clip of plan.clips) {
+      const captions = scene.steps[clip.lineId].audio.caption;
+      assert.equal(clip.request.text, captions[clip.lang]);
+      assert.ok(captions.ta.trim());
+      characters += clip.characters;
+    }
+  }
+  assert.equal(characters, 845);
 });

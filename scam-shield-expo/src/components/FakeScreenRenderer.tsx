@@ -545,39 +545,60 @@ export function FakeScreenRenderer(props: FakeScreenProps) {
       );
 
     case 'automated_card_call':
+    case 'scripted_voice_scene': {
+      const video = scenario.channel === 'video_call';
+      const voiceNote = scenario.channel === 'whatsapp';
+      const followUp = step.audio?.id === 'verify';
+      const clues = step.inspectables ?? [];
+      const callerRegion = (!followUp && clues[0]?.flagId) || 'caller-identity';
+      const captionRegion = (followUp || clues.length > 1) ? clues.at(-1)?.flagId ?? 'caller-caption' : 'caller-caption';
+      const answerLabel = voiceNote ? tr(lang, 'Open voice note', 'वॉइस नोट खोलें', 'குரல் செய்தியைத் திறக்கவும்')
+        : video ? tr(lang, 'Join video call', 'वीडियो कॉल में जुड़ें', 'வீடியோ அழைப்பில் சேரவும்')
+        : undefined;
+      const voiceStatus = voiceNote
+        ? callerCall?.incoming
+          ? tr(lang, 'New voice note', 'नया वॉइस नोट', 'புதிய குரல் செய்தி')
+          : tr(lang, 'Voice note opened', 'वॉइस नोट खुला', 'குரல் செய்தி திறக்கப்பட்டது')
+        : callerCall?.incoming
+          ? video ? tr(lang, 'Incoming video call', 'इनकमिंग वीडियो कॉल', 'வரும் வீடியோ அழைப்பு')
+            : tr(lang, 'Incoming call', 'इनकमिंग कॉल', 'வரும் அழைப்பு')
+          : tr(lang, 'Call connected', 'कॉल जुड़ गई', 'அழைப்பு இணைக்கப்பட்டது');
       return (
         <View style={styles.callScreenDark}>
           <Text style={[styles.callTagMuted, fBody('700'), { textAlign: 'center' }]}>
             {tr(lang, 'Training simulation · AI-generated voice', 'अभ्यास · AI से बनी आवाज़', 'பயிற்சி · AI உருவாக்கிய குரல்')}
           </Text>
-          <InspectableRegion regionKey="rf_card_alert_id" {...sharedInspect} dark style={{ width: '100%', alignItems: 'center' }}>
-            {callerCall && (
-              <Text accessibilityLiveRegion="polite" style={[styles.callSubSlate, fBody('600')]}>
-                {callerCall.incoming
-                  ? tr(lang, 'Incoming call', 'इनकमिंग कॉल', 'வரும் அழைப்பு')
-                  : tr(lang, 'Call connected', 'कॉल जुड़ गई', 'அழைப்பு இணைக்கப்பட்டது')}
-              </Text>
+          {callerCall && <Text accessibilityLiveRegion="polite" style={[styles.callSubSlate, fBody('600')]}>{voiceStatus}</Text>}
+          <InspectableRegion regionKey={callerRegion} {...sharedInspect} dark style={{ width: '100%', alignItems: 'center' }}>
+            {video && (
+              <View style={styles.simVideoTile} accessible={false}>
+                <Text style={[styles.callTitleWhite, fBody('800')]}>{tBrand.slice(0, 1)}</Text>
+              </View>
             )}
             <Text style={[styles.callTitleWhite, fBody('800')]}>{tBrand}</Text>
             <Text style={[styles.callSubSlate, fBody('600')]}>{tSender}</Text>
           </InspectableRegion>
           <Text style={[styles.callSubSlate, fBody('600')]}>{tOffer} · {tAmount}</Text>
           <InspectableRegion
-            regionKey={step.audio?.id === 'verify' ? 'rf_card_alert_code' : 'rf_card_alert_menu'}
+            regionKey={captionRegion}
             {...sharedInspect}
             dark
             style={styles.captionBox}
           >
             <Text style={[styles.captionLabelBlue, fBody('800')]}>
-              {tr(lang, 'Call captions', 'कॉल कैप्शन', 'அழைப்பு வரிகள்')}
+              {voiceNote ? tr(lang, 'Voice note transcript', 'वॉइस नोट का पाठ', 'குரல் செய்தி உரை')
+                : tr(lang, 'Call captions', 'कॉल कैप्शन', 'அழைப்பு வரிகள்')}
             </Text>
             <Text style={[styles.captionBodyWhite, fBody('400')]}>
               {loc(step.audio?.caption, lang)}
             </Text>
           </InspectableRegion>
-          {!isFrozen && step.audio && callerCall ? <CallerAudioPlayer call={callerCall} audioId={step.audio.id} /> : null}
+          {!isFrozen && step.audio && callerCall ? (
+            <CallerAudioPlayer call={callerCall} audioId={step.audio.id} scenarioId={scenario.id} voiceNote={voiceNote} answerLabel={answerLabel} />
+          ) : null}
         </View>
       );
+    }
 
     case 'fake_otp_call':
       return (
@@ -2954,6 +2975,15 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#CBD5E1',
     textAlign: 'center',
+  },
+  simVideoTile: {
+    width: '100%',
+    minHeight: 76,
+    marginBottom: 8,
+    borderRadius: RADII.sm,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#334155',
   },
   callVoiceBlue: {
     fontSize: 12.5,

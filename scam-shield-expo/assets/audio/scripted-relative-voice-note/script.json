@@ -1,0 +1,42 @@
+{
+  "scenarioId": "scripted-relative-voice-note",
+  "model": "bulbul:v4-flash",
+  "params": {
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "tracks": [
+    {
+      "lang": "en",
+      "voices": [
+        "simran_enhi_customer"
+      ],
+      "lines": [
+        {
+          "id": "alert",
+          "text": "My usual phone is being repaired. I sent a note about the family contribution."
+        },
+        {
+          "id": "verify",
+          "text": "Someone else is collecting the contribution. The payment details are in this chat."
+        }
+      ]
+    },
+    {
+      "lang": "hi",
+      "voices": [
+        "simran_hi_conversation"
+      ],
+      "lines": [
+        {
+          "id": "alert",
+          "text": "मेरा पुराना फोन ठीक हो रहा है। परिवार के योगदान के बारे में एक वॉइस नोट भेजा है।"
+        },
+        {
+          "id": "verify",
+          "text": "योगदान इस बार कोई और जमा कर रहा है। भुगतान की जानकारी इसी चैट में है।"
+        }
+      ]
+    }
+  ]
+}

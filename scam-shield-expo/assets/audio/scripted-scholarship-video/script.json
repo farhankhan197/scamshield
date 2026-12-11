@@ -1,0 +1,42 @@
+{
+  "scenarioId": "scripted-scholarship-video",
+  "model": "bulbul:v4-flash",
+  "params": {
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "tracks": [
+    {
+      "lang": "en",
+      "voices": [
+        "aparna_en_edtech"
+      ],
+      "lines": [
+        {
+          "id": "alert",
+          "text": "There is an update about your scholarship application. I can explain the next step."
+        },
+        {
+          "id": "verify",
+          "text": "The notice shows a processing fee. We can only continue after it is paid."
+        }
+      ]
+    },
+    {
+      "lang": "hi",
+      "voices": [
+        "aparna_hi_customer"
+      ],
+      "lines": [
+        {
+          "id": "alert",
+          "text": "आपकी छात्रवृत्ति के आवेदन पर एक अपडेट है। मैं अगला कदम बता सकता हूँ।"
+        },
+        {
+          "id": "verify",
+          "text": "नोटिस में processing fee दी गई है। भुगतान के बाद ही आगे बढ़ सकते हैं।"
+        }
+      ]
+    }
+  ]
+}

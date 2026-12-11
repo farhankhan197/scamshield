@@ -1,0 +1,42 @@
+{
+  "scenarioId": "scripted-policy-refund",
+  "model": "bulbul:v4-flash",
+  "params": {
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "tracks": [
+    {
+      "lang": "en",
+      "voices": [
+        "shubh_enhi_banking"
+      ],
+      "lines": [
+        {
+          "id": "alert",
+          "text": "This is the policy support desk. There is a refund notice ready for you."
+        },
+        {
+          "id": "verify",
+          "text": "We need the security code on your card to finish the refund."
+        }
+      ]
+    },
+    {
+      "lang": "hi",
+      "voices": [
+        "shubh_hi_customer"
+      ],
+      "lines": [
+        {
+          "id": "alert",
+          "text": "यह policy support desk है। आपके लिए रिफंड की सूचना है।"
+        },
+        {
+          "id": "verify",
+          "text": "रिफंड पूरा करने के लिए आपके कार्ड का security code चाहिए।"
+        }
+      ]
+    }
+  ]
+}

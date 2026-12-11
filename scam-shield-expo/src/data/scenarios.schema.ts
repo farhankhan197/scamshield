@@ -34,6 +34,7 @@ export type ScreenUIType =
   | 'payment_form'
   | 'fake_otp_call'
   | 'automated_card_call'
+  | 'scripted_voice_scene'
   | 'whatsapp_chat'
   | 'whatsapp_chat_2'
   | 'whatsapp_apk'

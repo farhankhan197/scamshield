@@ -1,5 +1,6 @@
 import type { Scenario } from './scenarios.schema';
 import { automatedCardAlert } from './automatedCardAlert.ts';
+import { scriptedVoiceScenes } from './scriptedVoiceScenes.ts';
 
 export const LEGACY_SCENARIOS: Scenario[] = [
   // ---------------- LEVEL 1: EASY BAIT ----------------
@@ -9630,4 +9631,4 @@ export const PILOT_SCENARIOS: Scenario[] = [
   },
 ];
 
-export const SCENARIOS: Scenario[] = [...LEGACY_SCENARIOS, ...PILOT_SCENARIOS, automatedCardAlert];
+export const SCENARIOS: Scenario[] = [...LEGACY_SCENARIOS, ...PILOT_SCENARIOS, automatedCardAlert, ...scriptedVoiceScenes];

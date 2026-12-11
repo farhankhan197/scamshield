@@ -1,7 +1,7 @@
 # Scam Shield Release Checklist
 
 ## Not ready to publish
-- **Draft translations:** All Hindi (`hi`) and Tamil (`ta`) text in the 12 track scenarios and live-mode specs/strings is still marked `draft` and requires native speaker review.
+- **Draft translations:** Hindi (`hi`) and Tamil (`ta`) text in the 15 track scenarios and live-mode specs/strings requires native speaker review.
 - **Open `verify[]` items:** Unverified scenario claims remain across `scn_p1_ai_liveness`, `scn_p2_dating_cafe`, `scn_p3_discord_qr`, `scn_p4_bgmi_ncrp`, `scn_p5_dev_repo`, `scn_p6_predatory_journal`, `mule-account-rental`, `fake-customer-care-remote-access`, `whatsapp-ghost-pairing`, and `overseas-job-offer` (details in Section 1 below).
 - **Tele-MANAS `14416` unverified:** Acute-distress helpline `14416`, `112` wording, and HI/TA distress keywords are not yet verified.
 - **Live mode Phase 3 incomplete:** `fake-customer-care-remote-access` and `whatsapp-ghost-pairing` live flows are not yet tested end-to-end against the real API, `scripts/live-eval.ts` is not created, and `docs/live-eval-report.md` is not generated.
@@ -21,6 +21,13 @@
 - **Tamil audio pending:** Keep Tamil captions only. A native reviewer must approve the script and voice before Tamil audio is generated. Review Hindi captions and clip pronunciation as well.
 - **Audio licence and credit:** Locally rendered with Sarvam Bulbul v4 Flash on the project account. The screen identifies a fictional training simulation with an AI-generated voice. Preserve any provenance markers. Confirm the v4 Flash institutional and distribution terms, raw-file repository and web delivery, and applicable credits or notices before release. See [Bulbul notes](./bulbul-notes.md#output-rights-and-credits).
 - **Physical Android audio QA pending:** Check tap to play, replay, the mute toggle during playback, leaving or backgrounding the call, and captions when audio cannot load.
+
+### Additional scripted calls and messages
+
+- **Policy refund call:** RBI warns about vishing for card details. The refund sequence is fictional.
+- **Scholarship video call:** UGC warns about fake scholarships. The video and fee sequence is fictional.
+- **Relative’s voice note:** DoT and Delhi Police warn about impersonation of relatives or friends for money. The family contribution is fictional.
+- Apply the same audio licence and Android QA checks as for the Automated Card Alert. Tamil remains captions only.
 
 ### Original 6 Pilot Scenarios (`reveal.source.verificationNote`)
 - **`scn_p1_ai_liveness`** (`careers`): Cite exact I4C / CyberDost bulletin date/number prior to public release.
@@ -50,7 +57,7 @@
 
 ## 2. Draft Translations (`translationStatus: { hi: 'draft', ta: 'draft' }`)
 
-All 12 track scenarios below remain marked `draft` for Hindi (`hi`) and Tamil (`ta`) pending native speaker review (see [translation-review.md](./translation-review.md)):
+All 15 track scenarios below remain marked `draft` for Hindi (`hi`) and Tamil (`ta`) pending native speaker review (see [translation-review.md](./translation-review.md)):
 - `scn_p1_ai_liveness` (`careers`)
 - `scn_p2_dating_cafe` (`chats`)
 - `scn_p3_discord_qr` (`chats`)
@@ -61,6 +68,9 @@ All 12 track scenarios below remain marked `draft` for Hindi (`hi`) and Tamil (`
 - `fake-echallan-apk` (`bills`)
 - `fake-customer-care-remote-access` (`bills`)
 - `ai-caller-card-alert` (`bills`)
+- `scripted-policy-refund` (`bills`)
+- `scripted-scholarship-video` (`campus`)
+- `scripted-relative-voice-note` (`chats`)
 - `whatsapp-ghost-pairing` (`chats`)
 - `overseas-job-offer` (`careers`, `sensitive`)
 

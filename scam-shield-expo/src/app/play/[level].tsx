@@ -142,7 +142,8 @@ export default function ScenarioStageScreen() {
     return activeScenario.steps[currentStepId] ? currentStepId : activeScenario.startStep;
   }, [activeScenario, currentStepId]);
 
-  const isScriptedCall = activeStep?.uiType === 'automated_card_call' && Boolean(activeStep.audio);
+  const isScriptedCall = Boolean(activeStep?.audio) &&
+    (activeStep?.uiType === 'automated_card_call' || activeStep?.uiType === 'scripted_voice_scene');
   const isIncomingCall = isScriptedCall && effectiveStepId === activeScenario?.startStep
     && answeredCallKey !== scenarioKey;
 
