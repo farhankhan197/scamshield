@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
+import { PageScrollView } from '@/components/PageScrollView';
 import {
   Platform,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -114,13 +114,10 @@ export default function RevealScreen() {
   };
 
   return (
-    <View style={{ flex: Platform.OS === 'web' ? undefined : 1, backgroundColor: 'transparent' }}>
+    <View style={Platform.OS === 'web' ? { flexGrow: 1 } : { flex: 1 }}>
       <ConfettiBurst visible={outcome.score === 2} reducedMotion={reducedMotion} />
 
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={[styles.scrollContent, { maxWidth }]}
-      >
+      <PageScrollView contentContainerStyle={[styles.scrollContent, { maxWidth }]}>
         <View style={styles.topBar}>
           <View style={styles.metaRow}>
             <Text
@@ -499,16 +496,12 @@ export default function RevealScreen() {
             />
           </View>
         </View>
-      </ScrollView>
+      </PageScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: {
-    flex: Platform.OS === 'web' ? 0 : 1,
-    backgroundColor: 'transparent',
-  },
   scrollContent: {
     width: '100%',
     alignSelf: 'center',

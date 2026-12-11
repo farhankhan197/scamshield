@@ -1,5 +1,6 @@
 import React from 'react';
-import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import { PageScrollView } from '@/components/PageScrollView';
 import { useRouter } from 'expo-router';
 
 import { ArcadeButton, GameCard, MiniLabel } from '@/components/GameUI';
@@ -33,10 +34,7 @@ export default function BriefingScreen() {
   const bodyText = currentLevel === 3 ? t.preLevel3Desc : t.preTimedDesc;
 
   return (
-    <ScrollView
-      style={styles.scroll}
-      contentContainerStyle={styles.scrollContent}
-    >
+    <PageScrollView contentContainerStyle={styles.scrollContent}>
       <GameCard bgColor={TOKENS.surface} reducedMotion={reducedMotion} style={styles.card}>
         <View style={styles.cardBody}>
           <View style={styles.metaRow}>
@@ -110,15 +108,11 @@ export default function BriefingScreen() {
           </View>
         </View>
       </GameCard>
-    </ScrollView>
+    </PageScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: {
-    flex: Platform.OS === 'web' ? 0 : 1,
-    backgroundColor: 'transparent',
-  },
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'center',

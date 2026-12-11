@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
+import { PageScrollView } from '@/components/PageScrollView';
 import {
   Platform,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -81,13 +81,10 @@ export default function FinalSummaryScreen() {
   const masteredRetry = played.filter((r) => r.masteredOnRetry).length;
 
   return (
-    <View style={{ flex: Platform.OS === 'web' ? undefined : 1, backgroundColor: 'transparent' }}>
+    <View style={Platform.OS === 'web' ? { flexGrow: 1 } : { flex: 1 }}>
       <ConfettiBurst visible={played.length > 0} reducedMotion={reducedMotion} />
 
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={[styles.scrollContent, { maxWidth }]}
-      >
+      <PageScrollView contentContainerStyle={[styles.scrollContent, { maxWidth }]}>
         <GameCard
           bgColor={TOKENS.surface}
           reducedMotion={reducedMotion}
@@ -351,16 +348,12 @@ export default function FinalSummaryScreen() {
             </View>
           </View>
         </GameCard>
-      </ScrollView>
+      </PageScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: {
-    flex: Platform.OS === 'web' ? 0 : 1,
-    backgroundColor: 'transparent',
-  },
   scrollContent: {
     width: '100%',
     alignSelf: 'center',

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import { PageScrollView } from '@/components/PageScrollView';
 import { useRouter } from 'expo-router';
 
 import { ConfettiBurst } from '@/components/ConfettiBurst';
@@ -76,13 +77,10 @@ export default function LevelSummaryScreen() {
   };
 
   return (
-    <View style={{ flex: Platform.OS === 'web' ? undefined : 1, backgroundColor: 'transparent' }}>
+    <View style={Platform.OS === 'web' ? { flexGrow: 1 } : { flex: 1 }}>
       <ConfettiBurst visible={levelScore >= maxLevelScore * 0.65} reducedMotion={reducedMotion} />
 
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
-      >
+      <PageScrollView contentContainerStyle={styles.scrollContent}>
         <GameCard
           bgColor={TOKENS.surface}
           reducedMotion={reducedMotion}
@@ -234,16 +232,12 @@ export default function LevelSummaryScreen() {
             </View>
           </View>
         </GameCard>
-      </ScrollView>
+      </PageScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: {
-    flex: Platform.OS === 'web' ? 0 : 1,
-    backgroundColor: 'transparent',
-  },
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'center',

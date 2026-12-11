@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Slot, usePathname, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -42,6 +42,7 @@ void SplashScreen.preventAutoHideAsync();
 function AppShell() {
   const router = useRouter();
   const pathname = usePathname();
+  const webScroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const {
     lang,
     reducedMotion,
@@ -52,6 +53,10 @@ function AppShell() {
     prepareLevelQueue,
     prepareTrackQueue,
   } = useGame();
+
+  useEffect(() => {
+    webScroll.current?.scrollTo({ y: 0, animated: false });
+  }, [pathname, lang]);
 
   useEffect(() => {
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
@@ -90,18 +95,29 @@ function AppShell() {
     };
   }, [closeModal, modal, openModal]);
 
+  const page = (
+    <PageTransition routeKey={`${pathname}:${lang}`} reducedMotion={reducedMotion}>
+      <Slot />
+    </PageTransition>
+  );
+
   return (
     <SafeAreaView style={styles.safeRoot} edges={['top', 'left', 'right']}>
       <StatusBar style="dark" />
       <GameBackdrop />
       <View style={styles.container}>
         <AppHeader />
-        <View style={styles.mainContent}>
-          <PageTransition routeKey={`${pathname}:${lang}`} reducedMotion={reducedMotion}>
-            <Slot />
-          </PageTransition>
-        </View>
-        <AppFooter />
+        {Platform.OS === 'web' ? (
+          <ScrollView ref={webScroll} style={styles.mainContent} contentContainerStyle={styles.webContent}>
+            {page}
+            <AppFooter />
+          </ScrollView>
+        ) : (
+          <>
+            <View style={styles.mainContent}>{page}</View>
+            <AppFooter />
+          </>
+        )}
       </View>
       <ModalsHost
         onJumpLevel={(lvl) => {
@@ -166,12 +182,14 @@ const styles = StyleSheet.create({
     backgroundColor: TOKENS.bg,
   },
   container: {
-    flex: Platform.OS === 'web' ? undefined : 1,
-    minHeight: Platform.OS === 'web' ? '100vh' : undefined,
+    flex: 1,
     backgroundColor: 'transparent',
   },
   mainContent: {
-    flex: Platform.OS === 'web' ? undefined : 1,
-    flexGrow: Platform.OS === 'web' ? 1 : 0,
+    flex: 1,
+    minHeight: 0,
+  },
+  webContent: {
+    flexGrow: 1,
   },
 });

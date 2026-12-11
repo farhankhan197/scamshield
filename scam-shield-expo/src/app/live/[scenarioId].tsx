@@ -1,8 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
+import { PageScrollView } from '@/components/PageScrollView';
 import {
-  Platform,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -286,7 +285,7 @@ export default function LiveScenarioScreen() {
 
   if (phase === 'fallback') {
     return (
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
+      <PageScrollView contentContainerStyle={styles.container}>
         <GameCard bgColor={TOKENS.surface} reducedMotion={reducedMotion}>
           <View style={styles.cardBody}>
             <Text style={[styles.heading, { fontFamily: getDisplayFont(lang, '700') }]}>{t.liveUnavailableTitle}</Text>
@@ -294,14 +293,14 @@ export default function LiveScenarioScreen() {
             <ArcadeButton label={t.liveUseScriptedBtn} variant="primary" lang={lang} reducedMotion={reducedMotion} onPress={switchToScripted} />
           </View>
         </GameCard>
-      </ScrollView>
+      </PageScrollView>
     );
   }
 
   if (phase === 'distress_scam' || phase === 'distress_support') {
     const isSupport = phase === 'distress_support';
     return (
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
+      <PageScrollView contentContainerStyle={styles.container}>
         <GameCard bgColor={TOKENS.surface} reducedMotion={reducedMotion}>
           <View style={styles.cardBody}>
             <Text style={[styles.heading, { fontFamily: getDisplayFont(lang, '700') }]}>
@@ -313,13 +312,13 @@ export default function LiveScenarioScreen() {
             <ArcadeButton label={t.backBtn} variant="primary" lang={lang} reducedMotion={reducedMotion} onPress={() => router.replace('/')} />
           </View>
         </GameCard>
-      </ScrollView>
+      </PageScrollView>
     );
   }
 
   if (phase === 'notice') {
     return (
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
+      <PageScrollView contentContainerStyle={styles.container}>
         <GameCard bgColor={TOKENS.surface} reducedMotion={reducedMotion}>
           <View style={styles.cardBody}>
             <Text style={[styles.heading, { fontFamily: getDisplayFont(lang, '700') }]}>{t.liveNoticeTitle}</Text>
@@ -337,12 +336,12 @@ export default function LiveScenarioScreen() {
             </View>
           </View>
         </GameCard>
-      </ScrollView>
+      </PageScrollView>
     );
   }
 
   return (
-    <ScrollView style={styles.scroll} contentContainerStyle={[styles.container, isWide && { maxWidth: 960 }]}>
+    <PageScrollView contentContainerStyle={[styles.container, isWide && { maxWidth: 960 }]}>
       <View style={styles.topBar}>
         <Text style={[styles.turnsText, { fontFamily: MONO_FONT }]}>
           {interpolate(t.liveTurnsLeft, { count: turnsRemaining })}
@@ -464,14 +463,13 @@ export default function LiveScenarioScreen() {
           </MotionPressable>
         ))}
       </View>
-    </ScrollView>
+    </PageScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: { flex: Platform.OS === 'web' ? 0 : 1 },
   centerWrap: {
-    flex: Platform.OS === 'web' ? undefined : 1,
+    flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
     padding: SPACING.lg,

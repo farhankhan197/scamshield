@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
+import { PageScrollView } from '@/components/PageScrollView';
 import {
   Platform,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -114,7 +114,7 @@ export default function WelcomeScreen() {
   });
 
   return (
-    <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollOuter}>
+    <PageScrollView contentContainerStyle={styles.scrollOuter}>
       {/* Editorial hero: evidence sheet + live artifact, no dark band */}
       <View style={styles.heroSection}>
         <View
@@ -630,15 +630,11 @@ export default function WelcomeScreen() {
           })}
         </View>
       </View>
-    </ScrollView>
+    </PageScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: {
-    flex: Platform.OS === 'web' ? 0 : 1,
-    backgroundColor: 'transparent',
-  },
   scrollOuter: {
     paddingBottom: SPACING.s64,
   },

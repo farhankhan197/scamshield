@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
+import { PageScrollView } from '@/components/PageScrollView';
 import {
   Platform,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -284,10 +284,7 @@ export default function ScenarioStageScreen() {
     levelQueue.length > 0 ? (queueIndex + 1) / levelQueue.length : 1;
 
   return (
-    <ScrollView
-      style={styles.scroll}
-      contentContainerStyle={[styles.scrollContent, { maxWidth }]}
-    >
+    <PageScrollView contentContainerStyle={[styles.scrollContent, { maxWidth }]}>
       {/* Top Mission HUD Bar */}
       <View style={styles.topBarWrap}>
         <View style={styles.topBar}>
@@ -532,15 +529,11 @@ export default function ScenarioStageScreen() {
           </View>
         </View>
       </View>
-    </ScrollView>
+    </PageScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: {
-    flex: Platform.OS === 'web' ? 0 : 1,
-    backgroundColor: 'transparent',
-  },
   scrollContent: {
     width: '100%',
     alignSelf: 'center',
