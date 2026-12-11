@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
+import { MotionPressable } from '@/components/MotionPressable';
 import {
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -194,7 +194,7 @@ export default function FinalSummaryScreen() {
 
                 return (
                   <View key={keyStr} style={styles.levelGroupCard}>
-                    <Pressable
+                    <MotionPressable
                       onPress={() => {
                         SoundFX.play('click');
                         setExpandedLevels((prev) => ({ ...prev, [keyStr]: !prev[keyStr] }));
@@ -216,7 +216,7 @@ export default function FinalSummaryScreen() {
                       <Text style={[styles.levelGroupChevron, { fontFamily: getBodyFont(lang, '800') }]}>
                         {isOpen ? '−' : '+'}
                       </Text>
-                    </Pressable>
+                    </MotionPressable>
 
                     {isOpen ? (
                       <View style={styles.levelGroupRows}>
@@ -264,7 +264,7 @@ export default function FinalSummaryScreen() {
 
                 return (
                   <View key={lvl} style={styles.levelGroupCard}>
-                    <Pressable
+                    <MotionPressable
                       onPress={() => {
                         SoundFX.play('click');
                         setExpandedLevels((prev) => ({ ...prev, [keyStr]: !prev[keyStr] }));
@@ -284,7 +284,7 @@ export default function FinalSummaryScreen() {
                       <Text style={[styles.levelGroupChevron, { fontFamily: getBodyFont(lang, '800') }]}>
                         {isOpen ? '−' : '+'}
                       </Text>
-                    </Pressable>
+                    </MotionPressable>
 
                     {isOpen ? (
                       <View style={styles.levelGroupRows}>

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { MotionPressable } from '@/components/MotionPressable';
+import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ArcadeButton } from '@/components/GameUI';
 import { interpolate, loc, type LevelNumber, type TrackId } from '@/data/scenarios.schema';
@@ -122,14 +123,14 @@ export function ModalsHost({
                 <Text style={[styles.modalTitle, { fontFamily: getDisplayFont(lang, '800') }]}>
                   {t.facTitle}
                 </Text>
-                <Pressable
+                <MotionPressable
                   onPress={closeModal}
                   accessibilityRole="button"
                   accessibilityLabel={t.closeFacAria}
                   style={({ pressed }) => [styles.closeBtn, pressed && styles.pressed]}
                 >
                   <Text style={styles.closeBtnText}>✕</Text>
-                </Pressable>
+                </MotionPressable>
               </View>
               <Text style={[styles.modalSub, { fontFamily: getBodyFont(lang, '400') }]}>
                 {t.facSub}
@@ -173,7 +174,7 @@ export function ModalsHost({
                 </Text>
                 <View style={styles.jumpRow}>
                   {TRACK_IDS.map((tid) => (
-                    <Pressable
+                    <MotionPressable
                       key={tid}
                       onPress={() => {
                         SoundFX.play('click');
@@ -185,7 +186,7 @@ export function ModalsHost({
                       <Text style={[styles.jumpChipHighlightText, { fontFamily: getBodyFont(lang, '700') }]}>
                         {t.tracks[tid].title}
                       </Text>
-                    </Pressable>
+                    </MotionPressable>
                   ))}
                 </View>
               </View>
@@ -196,7 +197,7 @@ export function ModalsHost({
                 </Text>
                 <View style={styles.jumpRow}>
                   {LEVEL_NUMBERS.map((lvl) => (
-                    <Pressable
+                    <MotionPressable
                       key={lvl}
                       onPress={() => {
                         SoundFX.play('click');
@@ -208,9 +209,9 @@ export function ModalsHost({
                       <Text style={[styles.jumpChipText, { fontFamily: getBodyFont(lang, '700') }]}>
                         {t.levelWord} {lvl}
                       </Text>
-                    </Pressable>
+                    </MotionPressable>
                   ))}
-                  <Pressable
+                  <MotionPressable
                     onPress={() => {
                       SoundFX.play('click');
                       closeModal();
@@ -221,7 +222,7 @@ export function ModalsHost({
                     <Text style={[styles.jumpChipHighlightText, { fontFamily: getBodyFont(lang, '800') }]}>
                       {t.facJumpSummary}
                     </Text>
-                  </Pressable>
+                  </MotionPressable>
                 </View>
               </View>
 

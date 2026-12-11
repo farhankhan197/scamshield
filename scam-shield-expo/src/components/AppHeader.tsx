@@ -1,5 +1,7 @@
 import React from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { MotionPressable } from '@/components/MotionPressable';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
 import { ShieldLogoIcon, SoundIcon } from '@/components/Icons';
 import { MiniLabel } from '@/components/GameUI';
@@ -24,6 +26,7 @@ const LANG_OPTIONS: { code: 'en' | 'hi' | 'ta'; label: string }[] = [
 export function AppHeader() {
   const {
     lang,
+    reducedMotion,
     t,
     muted,
     projectorMode,
@@ -97,7 +100,7 @@ export function AppHeader() {
             {LANG_OPTIONS.map((opt) => {
               const active = opt.code === lang;
               return (
-                <Pressable
+                <MotionPressable
                   key={opt.code}
                   onPress={() => setLang(opt.code)}
                   accessibilityRole="button"
@@ -108,12 +111,22 @@ export function AppHeader() {
                       'hovered' in state ? Boolean((state as { hovered?: boolean }).hovered) : false;
                     return [
                       styles.langOpt,
-                      active && styles.langOptActive,
                       !active && hovered && styles.langOptHover,
                       state.pressed && !active && styles.langOptPressed,
                     ];
                   }}
                 >
+                  {active ? (
+                    <Animated.View
+                      entering={FadeIn.duration(130).reduceMotion(
+                        reducedMotion ? ReduceMotion.Always : ReduceMotion.System
+                      )}
+                      exiting={FadeOut.duration(90).reduceMotion(
+                        reducedMotion ? ReduceMotion.Always : ReduceMotion.System
+                      )}
+                      style={styles.langOptIndicator}
+                    />
+                  ) : null}
                   <Text
                     style={[
                       styles.langOptText,
@@ -123,12 +136,12 @@ export function AppHeader() {
                   >
                     {opt.label}
                   </Text>
-                </Pressable>
+                </MotionPressable>
               );
             })}
           </View>
 
-          <Pressable
+          <MotionPressable
             onPress={toggleMuted}
             accessibilityRole="button"
             accessibilityState={{ selected: muted }}
@@ -148,10 +161,10 @@ export function AppHeader() {
               color={muted ? TOKENS.muted : TOKENS.ink}
               size={16}
             />
-          </Pressable>
+          </MotionPressable>
 
           {!isCompact ? (
-            <Pressable
+            <MotionPressable
               onPress={() => openModal('facilitator')}
               accessibilityRole="button"
               accessibilityLabel={`${t.facilitatorBtn} (Ctrl+Shift+F)`}
@@ -174,7 +187,7 @@ export function AppHeader() {
               >
                 {t.facilitatorBtn}
               </Text>
-            </Pressable>
+            </MotionPressable>
           ) : null}
         </View>
       </View>
@@ -256,6 +269,7 @@ const styles = StyleSheet.create({
     gap: 1,
   },
   langOpt: {
+    position: 'relative',
     minHeight: 30,
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -263,7 +277,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  langOptActive: {
+  langOptIndicator: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    borderRadius: 4,
     backgroundColor: TOKENS.ink,
   },
   langOptHover: {
@@ -273,6 +293,7 @@ const styles = StyleSheet.create({
     backgroundColor: TOKENS.surfaceHover,
   },
   langOptText: {
+    zIndex: 1,
     fontSize: 11.5,
     lineHeight: 16,
     color: TOKENS.muted,

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
+import { MotionPressable } from '@/components/MotionPressable';
 import {
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -173,7 +173,7 @@ export default function WelcomeScreen() {
               />
 
               {hasProgress ? (
-                <Pressable
+                <MotionPressable
                   onPress={() => {
                     SoundFX.play('click');
                     router.push('/summary');
@@ -192,7 +192,7 @@ export default function WelcomeScreen() {
                   >
                     {t.viewSummaryBtn} ↗
                   </Text>
-                </Pressable>
+                </MotionPressable>
               ) : null}
             </View>
 
@@ -409,7 +409,7 @@ export default function WelcomeScreen() {
 
                   {tr.id === 'basics' ? (
                     <View style={styles.basicsDrawerWrap}>
-                      <Pressable
+                      <MotionPressable
                         onPress={() => {
                           SoundFX.play('click');
                           setBasicsExpanded((prev) => !prev);
@@ -426,12 +426,12 @@ export default function WelcomeScreen() {
                         >
                           {basicsExpanded ? t.hideBasicsBtn : t.browseBasicsBtn}
                         </Text>
-                      </Pressable>
+                      </MotionPressable>
 
                       {basicsExpanded ? (
                         <View style={styles.basicsLevelsGrid}>
                           {LEVEL_NUMBERS.map((lvl) => (
-                            <Pressable
+                            <MotionPressable
                               key={lvl}
                               onPress={() => handleStartLevel(lvl)}
                               accessibilityRole="button"
@@ -450,7 +450,7 @@ export default function WelcomeScreen() {
                                 {lvl}. {t.levels[lvl].title}
                                 {lvl === 1 ? ` · ${t.startHereTag}` : ''}
                               </Text>
-                            </Pressable>
+                            </MotionPressable>
                           ))}
                         </View>
                       ) : null}
@@ -460,7 +460,7 @@ export default function WelcomeScreen() {
                       {trackScns.map((scn, sIdx) => {
                         const done = Boolean(results[scn.id]);
                         return (
-                          <Pressable
+                          <MotionPressable
                             key={scn.id}
                             onPress={() => handleStartTrack(tr.id, scn.id)}
                             accessibilityRole="button"
@@ -488,7 +488,7 @@ export default function WelcomeScreen() {
                               lang,
                               liveLanguages: getLiveSpecByScriptedId(scn.id)?.liveLanguages,
                             }) ? (
-                              <Pressable
+                              <MotionPressable
                                 onPress={(e) => {
                                   e?.stopPropagation?.();
                                   SoundFX.play('click');
@@ -505,7 +505,7 @@ export default function WelcomeScreen() {
                                 >
                                   {t.playLiveBtn}
                                 </Text>
-                              </Pressable>
+                              </MotionPressable>
                             ) : sIdx === 0 ? (
                               <View style={styles.startHerePill}>
                                 <Text
@@ -527,7 +527,7 @@ export default function WelcomeScreen() {
                                 ✓
                               </Text>
                             ) : null}
-                          </Pressable>
+                          </MotionPressable>
                         );
                       })}
                     </View>

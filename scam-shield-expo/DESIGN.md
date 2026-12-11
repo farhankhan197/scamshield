@@ -22,3 +22,12 @@ A practical, sharp-eyed colleague leaning over your desk to show you the real sc
 - **Home Hero:** Live simulated BharatPost courier SMS artifact paired with the primary Start action.
 - **Zero Gamification Theatre:** Progress meters, rank titles, and star ratings remain hidden on first visit until the learner has completed at least one scenario.
 - **Quiet Utilities:** Single shield emblem in the header; compact corner `EN / हिन्दी / தமிழ்` switcher; subtle Sound icon toggle; plain-text `"Trainer view"` button; high-contrast `1930 · cybercrime.gov.in` helpline footer.
+
+## Motion
+- **Route and language changes:** A short shared fade with a 4px settle keeps screen changes connected on Android and web.
+- **Control feedback:** Interactive buttons scale to 0.975 while pressed and return in 120ms; the language selection fades between active states.
+- **Motion boundary:** Animate route changes and direct interaction feedback only; keep content and cards still unless their state change needs feedback.
+- **Accessibility:** Follow the system reduced-motion preference and the in-app reduced-motion setting; remove movement when either requests it.
+
+## Changelog
+- **2026-12-11:** Added restrained cross-platform route, language, and press feedback. No decorative loops or section choreography.

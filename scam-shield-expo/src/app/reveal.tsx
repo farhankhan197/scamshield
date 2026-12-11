@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
+import { MotionPressable } from '@/components/MotionPressable';
 import {
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -211,7 +211,7 @@ export default function RevealScreen() {
               ).map((tab) => {
                 const active = debriefTab === tab.id;
                 return (
-                  <Pressable
+                  <MotionPressable
                     key={tab.id}
                     onPress={() => {
                       SoundFX.play('click');
@@ -235,7 +235,7 @@ export default function RevealScreen() {
                     >
                       {tab.label}
                     </Text>
-                  </Pressable>
+                  </MotionPressable>
                 );
               })}
             </View>
@@ -256,7 +256,7 @@ export default function RevealScreen() {
                     </Text>
 
                     <View style={styles.pagerRow}>
-                      <Pressable
+                      <MotionPressable
                         disabled={flagIdx === 0}
                         onPress={() => {
                           SoundFX.play('flagPing');
@@ -272,12 +272,12 @@ export default function RevealScreen() {
                         ]}
                       >
                         <Text style={styles.dotBtnText}>‹</Text>
-                      </Pressable>
+                      </MotionPressable>
 
                       {flags.map((f, i) => {
                         const active = !showAll && i === flagIdx;
                         return (
-                          <Pressable
+                          <MotionPressable
                             key={f.id}
                             onPress={() => {
                               SoundFX.play('flagPing');
@@ -299,11 +299,11 @@ export default function RevealScreen() {
                             >
                               {i + 1}
                             </Text>
-                          </Pressable>
+                          </MotionPressable>
                         );
                       })}
 
-                      <Pressable
+                      <MotionPressable
                         disabled={flagIdx >= flags.length - 1}
                         onPress={() => {
                           SoundFX.play('flagPing');
@@ -319,9 +319,9 @@ export default function RevealScreen() {
                         ]}
                       >
                         <Text style={styles.dotBtnText}>›</Text>
-                      </Pressable>
+                      </MotionPressable>
 
-                      <Pressable
+                      <MotionPressable
                         onPress={() => {
                           SoundFX.play('flagPing');
                           setShowAll((prev) => !prev);
@@ -343,7 +343,7 @@ export default function RevealScreen() {
                         >
                           {t.showAllFlagsBtn}
                         </Text>
-                      </Pressable>
+                      </MotionPressable>
                     </View>
                   </View>
 

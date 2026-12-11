@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { MotionPressable } from '@/components/MotionPressable';
 import {
   Animated,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -180,7 +180,7 @@ export function DeviceFrame(props: DeviceFrameProps) {
                     {renderScnText(activeClue.detail, scenario, useVariant, lang)}
                   </Text>
                 </View>
-                <Pressable
+                <MotionPressable
                   onPress={onCloseClue}
                   accessibilityRole="button"
                   style={({ pressed }) => [styles.closeClueBtn, pressed && { opacity: 0.75 }]}
@@ -188,7 +188,7 @@ export function DeviceFrame(props: DeviceFrameProps) {
                   <Text style={[styles.closeClueText, { fontFamily: getBodyFont(lang, '700') }]}>
                     {t.closeClueBtn}
                   </Text>
-                </Pressable>
+                </MotionPressable>
               </View>
             ) : null}
           </View>

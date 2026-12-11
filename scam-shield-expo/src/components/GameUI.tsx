@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { MotionPressable } from '@/components/MotionPressable';
 import {
   Animated,
   Easing,
   Platform,
-  Pressable,
   StyleSheet,
   Text,
   View,
@@ -121,7 +121,7 @@ export function ArcadeButton({
   const textColor = isDanger ? TOKENS.white : TOKENS.ink;
 
   return (
-    <Pressable
+    <MotionPressable
       disabled={disabled}
       onPress={onPress}
       accessibilityRole="button"
@@ -190,7 +190,7 @@ export function ArcadeButton({
       >
         {label}
       </Text>
-    </Pressable>
+    </MotionPressable>
   );
 }
 

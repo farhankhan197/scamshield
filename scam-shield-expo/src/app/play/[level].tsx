@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { MotionPressable } from '@/components/MotionPressable';
 import {
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -435,7 +435,7 @@ export default function ScenarioStageScreen() {
           >
             <View style={styles.promptInner}>
               <View style={styles.promptTopBar}>
-                <Pressable
+                <MotionPressable
                   onPress={() => {
                     SoundFX.play('click');
                     setHintExpanded((prev) => !prev);
@@ -454,7 +454,7 @@ export default function ScenarioStageScreen() {
                   <Text style={[styles.tipChevron, { fontFamily: getBodyFont(lang, '800') }]}>
                     {hintExpanded ? '−' : '+'}
                   </Text>
-                </Pressable>
+                </MotionPressable>
               </View>
 
               <Text
@@ -491,7 +491,7 @@ export default function ScenarioStageScreen() {
 
           <View style={styles.choiceList} accessibilityLabel={t.decisionChoicesAria}>
             {choices.map((c, idx) => (
-              <Pressable
+              <MotionPressable
                 key={c.id}
                 onPress={() => handleChoose(c)}
                 accessibilityRole="button"
@@ -527,7 +527,7 @@ export default function ScenarioStageScreen() {
                 >
                   {renderScnText(c.label, activeScenario, activeQueueItem.useVariant, lang)}
                 </Text>
-              </Pressable>
+              </MotionPressable>
             ))}
           </View>
         </View>

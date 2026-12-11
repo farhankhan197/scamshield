@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { MotionPressable } from '@/components/MotionPressable';
 import {
   Animated,
-  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -187,7 +187,7 @@ function InspectableRegion({
       ? renderScnText(clue.label, scenario, useVariant, lang)
       : clue.label[lang] || clue.label.en;
     return (
-      <Pressable
+      <MotionPressable
         onPress={() => onInspectClue?.(clue)}
         accessibilityRole="button"
         accessibilityLabel={`${ariaLabelText} (${tr(lang, 'Inspect clue', 'संकेत जाँचें', 'தடயத்தைச் சோதிக்க')})`}
@@ -199,7 +199,7 @@ function InspectableRegion({
         ]}
       >
         {children}
-      </Pressable>
+      </MotionPressable>
     );
   }
 

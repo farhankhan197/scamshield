@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { Slot, useRouter } from 'expo-router';
+import { Slot, usePathname, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
@@ -32,6 +32,7 @@ import { AppFooter } from '@/components/AppFooter';
 import { AppHeader } from '@/components/AppHeader';
 import { GameBackdrop } from '@/components/GameUI';
 import { ModalsHost } from '@/components/Modals';
+import { PageTransition } from '@/components/PageTransition';
 import { GameProvider, useGame } from '@/engine/gameStore';
 import { SoundFX } from '@/engine/sound';
 import { TOKENS } from '@/theme/tokens';
@@ -40,8 +41,10 @@ void SplashScreen.preventAutoHideAsync();
 
 function AppShell() {
   const router = useRouter();
+  const pathname = usePathname();
   const {
     lang,
+    reducedMotion,
     modal,
     scenarios,
     openModal,
@@ -94,7 +97,9 @@ function AppShell() {
       <View style={styles.container}>
         <AppHeader />
         <View style={styles.mainContent}>
-          <Slot />
+          <PageTransition routeKey={`${pathname}:${lang}`} reducedMotion={reducedMotion}>
+            <Slot />
+          </PageTransition>
         </View>
         <AppFooter />
       </View>

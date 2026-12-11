@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { MotionPressable } from '@/components/MotionPressable';
 import {
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -421,11 +421,11 @@ export default function LiveScenarioScreen() {
               actionLabel={String(activeArtifact.data.ctaLabel ?? 'Pay')}
             />
           )}
-          <Pressable onPress={handleArtifactHarmfulTap} style={styles.artifactActionBtn} accessibilityRole="button">
+          <MotionPressable onPress={handleArtifactHarmfulTap} style={styles.artifactActionBtn} accessibilityRole="button">
             <Text style={[styles.artifactActionText, { fontFamily: getBodyFont(lang, '700') }]}>
               {loc(activeArtifact.label, lang)}
             </Text>
-          </Pressable>
+          </MotionPressable>
         </View>
       ) : null}
 
@@ -451,7 +451,7 @@ export default function LiveScenarioScreen() {
 
       <View style={styles.quickRow}>
         {liveSpec.quickActions.map((qa) => (
-          <Pressable
+          <MotionPressable
             key={qa.id}
             onPress={() => handleQuickAction(qa.id, loc(qa.label, lang), qa.kind)}
             accessibilityRole="button"
@@ -460,7 +460,7 @@ export default function LiveScenarioScreen() {
             <Text style={[styles.quickChipText, { fontFamily: getBodyFont(lang, '700') }]}>
               {loc(qa.label, lang)}
             </Text>
-          </Pressable>
+          </MotionPressable>
         ))}
       </View>
     </ScrollView>
