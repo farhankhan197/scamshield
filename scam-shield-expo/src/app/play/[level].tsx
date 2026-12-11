@@ -10,6 +10,7 @@ import {
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import { DeviceFrame } from '@/components/DeviceFrame';
+import type { CallerAudioHandle } from '@/components/CallerAudioPlayer';
 import { AnimatedXPBar, ArcadeButton, GameCard } from '@/components/GameUI';
 import { ClockIcon, MagnifierIcon } from '@/components/Icons';
 import {
@@ -97,6 +98,11 @@ export default function ScenarioStageScreen() {
 
   const [activeClue, setActiveClue] = useState<InspectableClue | null>(null);
   const [hintExpanded, setHintExpanded] = useState(false);
+  const [answeredCallKey, setAnsweredCallKey] = useState('');
+  const callerAudio = useRef<CallerAudioHandle>(null);
+  const bindCallerAudio = React.useCallback((handle: CallerAudioHandle | null) => {
+    callerAudio.current = handle;
+  }, []);
   const [sessionSalt] = useState(() => Math.floor(Math.random() * 1000000));
   const [timerState, setTimerState] = useState<{ key: string; left: number }>({
     key: '',
@@ -135,6 +141,16 @@ export default function ScenarioStageScreen() {
     if (!activeScenario) return '';
     return activeScenario.steps[currentStepId] ? currentStepId : activeScenario.startStep;
   }, [activeScenario, currentStepId]);
+
+  const isScriptedCall = activeStep?.uiType === 'automated_card_call' && Boolean(activeStep.audio);
+  const isIncomingCall = isScriptedCall && effectiveStepId === activeScenario?.startStep
+    && answeredCallKey !== scenarioKey;
+
+  const answerCall = () => {
+    if (!isIncomingCall || isPaused || !activeStep?.audio) return;
+    setAnsweredCallKey(scenarioKey);
+    callerAudio.current?.play(activeStep.audio.id);
+  };
 
   const isSensitive = activeScenario?.intensity === 'sensitive';
   const effectiveTimedSeconds = isSensitive ? 0 : activeScenario?.timedSeconds ?? 0;
@@ -178,6 +194,7 @@ export default function ScenarioStageScreen() {
     (outcome: ScenarioOutcome) => {
       if (!activeScenario || !activeQueueItem || completedRef.current) return;
       completedRef.current = true;
+      callerAudio.current?.stop();
       elapsedMsRef.current += Date.now() - stepStartMsRef.current;
 
       if (outcome.score === 2) SoundFX.play('pass');
@@ -233,12 +250,14 @@ export default function ScenarioStageScreen() {
 
   const handleChoose = React.useCallback(
     (choice: ScenarioChoice) => {
-      if (completedRef.current) return;
+      if (completedRef.current || (choice.nextStep && isIncomingCall)) return;
       elapsedMsRef.current += Date.now() - stepStartMsRef.current;
       setActiveClue(null);
 
       if (choice.nextStep) {
-        SoundFX.play('click');
+        const nextAudio = isScriptedCall ? activeScenario?.steps[choice.nextStep]?.audio : undefined;
+        if (nextAudio) callerAudio.current?.play(nextAudio.id);
+        else SoundFX.play('click');
         advanceToStep(choice.nextStep);
         return;
       }
@@ -247,7 +266,7 @@ export default function ScenarioStageScreen() {
         finishWithOutcome(choice.outcome);
       }
     },
-    [advanceToStep, finishWithOutcome]
+    [activeScenario, advanceToStep, finishWithOutcome, isIncomingCall, isScriptedCall]
   );
 
   useEffect(() => {
@@ -413,6 +432,7 @@ export default function ScenarioStageScreen() {
             device={device}
             t={t}
             isFrozen={false}
+            callerCall={isScriptedCall ? { incoming: isIncomingCall, answer: answerCall, bindAudio: bindCallerAudio } : undefined}
             reducedMotion={reducedMotion}
             activeClue={activeClue}
             inspectedFlagIds={inspectedFlagIds}
@@ -491,6 +511,7 @@ export default function ScenarioStageScreen() {
               <MotionPressable
                 key={c.id}
                 onPress={() => handleChoose(c)}
+                disabled={isIncomingCall && Boolean(c.nextStep)}
                 accessibilityRole="button"
                 style={(state) => {
                   const hovered =
@@ -498,6 +519,7 @@ export default function ScenarioStageScreen() {
                   const lifted = Platform.OS === 'web' && hovered;
                   return [
                     styles.choiceBtn,
+                    isIncomingCall && c.nextStep && styles.choiceBtnUnavailable,
                     hovered && styles.choiceBtnHover,
                     state.pressed && styles.choiceBtnPressed,
                     !state.pressed &&
@@ -700,6 +722,10 @@ const styles = StyleSheet.create({
   choiceBtnHover: {
     borderColor: TOKENS.ink,
     backgroundColor: TOKENS.surfaceSubtle,
+  },
+  choiceBtnUnavailable: {
+    backgroundColor: TOKENS.disabledBg,
+    opacity: 0.65,
   },
   choiceBtnPressed: {
     backgroundColor: TOKENS.accentTint,

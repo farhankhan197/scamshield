@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
-import { CallerAudioPlayer } from '@/components/CallerAudioPlayer';
+import { CallerAudioPlayer, type CallerCallControls } from '@/components/CallerAudioPlayer';
 import {
   Animated,
   StyleSheet,
@@ -60,6 +60,7 @@ export interface FakeScreenProps {
   inspectedFlagIds: string[];
   activeSpotlightRegionKeys?: Set<string>;
   flagNumberByRegion?: Record<string, number>;
+  callerCall?: CallerCallControls;
   onInspectClue?: (clue: InspectableClue) => void;
 }
 
@@ -283,6 +284,7 @@ export function FakeScreenRenderer(props: FakeScreenProps) {
     inspectedFlagIds,
     activeSpotlightRegionKeys,
     flagNumberByRegion,
+    callerCall,
     onInspectClue,
   } = props;
 
@@ -549,6 +551,13 @@ export function FakeScreenRenderer(props: FakeScreenProps) {
             {tr(lang, 'Training simulation · AI-generated voice', 'अभ्यास · AI से बनी आवाज़', 'பயிற்சி · AI உருவாக்கிய குரல்')}
           </Text>
           <InspectableRegion regionKey="rf_card_alert_id" {...sharedInspect} dark style={{ width: '100%', alignItems: 'center' }}>
+            {callerCall && (
+              <Text accessibilityLiveRegion="polite" style={[styles.callSubSlate, fBody('600')]}>
+                {callerCall.incoming
+                  ? tr(lang, 'Incoming call', 'इनकमिंग कॉल', 'வரும் அழைப்பு')
+                  : tr(lang, 'Call connected', 'कॉल जुड़ गई', 'அழைப்பு இணைக்கப்பட்டது')}
+              </Text>
+            )}
             <Text style={[styles.callTitleWhite, fBody('800')]}>{tBrand}</Text>
             <Text style={[styles.callSubSlate, fBody('600')]}>{tSender}</Text>
           </InspectableRegion>
@@ -566,7 +575,7 @@ export function FakeScreenRenderer(props: FakeScreenProps) {
               {loc(step.audio?.caption, lang)}
             </Text>
           </InspectableRegion>
-          {!isFrozen && step.audio ? <CallerAudioPlayer scenarioId={scenario.id} audioId={step.audio.id} /> : null}
+          {!isFrozen && step.audio && callerCall ? <CallerAudioPlayer call={callerCall} audioId={step.audio.id} /> : null}
         </View>
       );
 

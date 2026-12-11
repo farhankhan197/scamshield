@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { AppState, StyleSheet, Text } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, StyleSheet, Text, View } from 'react-native';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { MotionPressable } from '@/components/MotionPressable';
 import { useGame } from '@/engine/gameStore';
@@ -16,15 +16,39 @@ const cardAlertAudio: Partial<Record<string, Partial<Record<LanguageCode, number
   },
 };
 
-export function CallerAudioPlayer({ scenarioId, audioId }: { scenarioId: string; audioId: string }) {
-  const { lang, t, muted, isPaused } = useGame();
-  const source = scenarioId === 'ai-caller-card-alert' ? cardAlertAudio[audioId]?.[lang] : undefined;
+export interface CallerAudioHandle {
+  play(audioId: string): void;
+  stop(): void;
+}
 
-  if (lang === 'ta') return <AudioNote>{t.callerCaptionsOnly}</AudioNote>;
-  if (muted) return <AudioNote>{t.callerAudioMuted}</AudioNote>;
-  if (!source) return <AudioNote>{t.callerAudioUnavailable}</AudioNote>;
+export interface CallerCallControls {
+  incoming: boolean;
+  answer(): void;
+  bindAudio(handle: CallerAudioHandle | null): void;
+}
+
+export function CallerAudioPlayer({ call, audioId }: { call: CallerCallControls; audioId: string }) {
+  const { lang, t, muted, isPaused } = useGame();
+  const alert = cardAlertAudio.alert?.[lang];
+  const verify = cardAlertAudio.verify?.[lang];
+  const note = lang === 'ta' ? t.callerCaptionsOnly
+    : muted ? t.callerAudioMuted
+    : !cardAlertAudio[audioId]?.[lang] ? t.callerAudioUnavailable : null;
   if (isPaused) return null;
-  return <PlayableClip key={`${scenarioId}:${audioId}:${lang}`} source={source} />;
+  return (
+    <View style={styles.actions}>
+      {call.incoming && (
+        <MotionPressable accessibilityRole="button" onPress={call.answer} style={[styles.button, styles.answer]}>
+          <Text style={[styles.buttonText, styles.answerText, { fontFamily: getBodyFont(lang, '700') }]}>
+            {t.callerAnswer}
+          </Text>
+        </MotionPressable>
+      )}
+      {note ? <AudioNote>{note}</AudioNote> : (
+        <PlayableCall key={lang} bindAudio={call.bindAudio} alert={alert} verify={verify} audioId={audioId} incoming={call.incoming} />
+      )}
+    </View>
+  );
 }
 
 function AudioNote({ children }: { children: string }) {
@@ -36,51 +60,88 @@ function AudioNote({ children }: { children: string }) {
   );
 }
 
-function PlayableClip({ source }: { source: number }) {
+function PlayableCall({ alert, verify, audioId, incoming, bindAudio }: {
+  alert?: number;
+  verify?: number;
+  audioId: string;
+  incoming: boolean;
+  bindAudio(handle: CallerAudioHandle | null): void;
+}) {
   const { lang, t } = useGame();
-  const player = useAudioPlayer(source);
-  const status = useAudioPlayerStatus(player);
-  const [started, setStarted] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // Keep both lines ready so Answer and Press 1 can play audio within their tap handlers.
+  const alertPlayer = useAudioPlayer(alert);
+  const verifyPlayer = useAudioPlayer(verify);
+  const alertStatus = useAudioPlayerStatus(alertPlayer);
+  const verifyStatus = useAudioPlayerStatus(verifyPlayer);
+  const status = audioId === 'verify' ? verifyStatus : alertStatus;
+  const [failedLine, setFailedLine] = useState<string>();
   const active = useRef(false);
+  const pendingPlayback = useRef(0);
+  const started = useRef(new Set<string>());
+
+  const stop = useCallback(() => {
+    pendingPlayback.current++;
+    alertPlayer.pause();
+    verifyPlayer.pause();
+  }, [alertPlayer, verifyPlayer]);
 
   useEffect(() => {
     active.current = true;
     const subscription = AppState.addEventListener('change', state => {
       active.current = state === 'active';
-      if (!active.current) player.pause();
+      if (!active.current) stop();
     });
     return () => {
       active.current = false;
       subscription.remove();
     };
-  }, [player]);
+  }, [stop]);
 
-  const onPress = async () => {
-    try {
-      if (status.playing) {
-        player.pause();
-        return;
+  const play = useCallback((id: string) => {
+    if (!active.current || (id !== 'alert' && id !== 'verify')) return;
+    if ((id === 'alert' ? alert : verify) === undefined) return;
+    const player = id === 'verify' ? verifyPlayer : alertPlayer;
+    stop();
+    const request = pendingPlayback.current;
+    const fail = () => {
+      if (active.current && pendingPlayback.current === request) setFailedLine(id);
+    };
+    const start = () => {
+      if (!active.current || pendingPlayback.current !== request) return;
+      try {
+        player.play();
+        started.current.add(id);
+      } catch {
+        fail();
       }
-      if (started) await player.seekTo(0);
-      if (!active.current) return;
-      player.play();
-      setStarted(true);
-    } catch {
-      if (active.current) setFailed(true);
+    };
+    if (started.current.has(id)) {
+      void player.seekTo(0).then(start, fail);
+    } else {
+      start();
     }
-  };
+  }, [alert, alertPlayer, stop, verify, verifyPlayer]);
+  useEffect(() => {
+    bindAudio({ play, stop });
+    return () => bindAudio(null);
+  }, [bindAudio, play, stop]);
 
-  if (failed || status.error) return <AudioNote>{t.callerAudioUnavailable}</AudioNote>;
-  const label = status.playing ? t.callerAudioStop : started ? t.callerAudioReplay : t.callerAudioPlay;
+  if (failedLine === audioId || status.error) return <AudioNote>{t.callerAudioUnavailable}</AudioNote>;
+  if (incoming) return null;
+  const label = status.playing ? t.callerAudioStop : t.callerAudioReplay;
   return (
-    <MotionPressable accessibilityRole="button" onPress={() => void onPress()} style={styles.button}>
+    <MotionPressable accessibilityRole="button" onPress={status.playing ? stop : () => play(audioId)} style={styles.button}>
       <Text style={[styles.buttonText, { fontFamily: getBodyFont(lang, '700') }]}>{label}</Text>
     </MotionPressable>
   );
 }
 
 const styles = StyleSheet.create({
+  actions: {
+    width: '100%',
+    alignItems: 'center',
+    gap: 8,
+  },
   button: {
     alignSelf: 'center',
     justifyContent: 'center',
@@ -89,6 +150,11 @@ const styles = StyleSheet.create({
     borderRadius: RADII.sm,
     backgroundColor: TOKENS.accentTint,
   },
+  answer: {
+    paddingHorizontal: 22,
+    backgroundColor: TOKENS.success,
+  },
+  answerText: { color: TOKENS.white },
   buttonText: { color: TOKENS.ink, fontSize: 13, textAlign: 'center' },
   note: { color: '#CBD5E1', fontSize: 12, textAlign: 'center' },
 });

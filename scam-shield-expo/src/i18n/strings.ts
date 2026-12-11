@@ -15,7 +15,7 @@ export const STRINGS = {
     soundOff: 'Muted',
     facilitatorBtn: 'Trainer view',
     footerPrivacy: 'Practice only. Nothing you type here leaves this device.',
-    callerAudioPlay: 'Play caller audio',
+    callerAnswer: 'Answer call',
     callerAudioStop: 'Stop audio',
     callerAudioReplay: 'Replay caller audio',
     callerAudioUnavailable: 'Audio unavailable. You can continue with the captions.',
@@ -236,7 +236,7 @@ export const STRINGS = {
     soundOff: 'म्यूट', /* [TRANSLATOR_CHECK] */
     facilitatorBtn: 'प्रशिक्षक व्यू', /* [TRANSLATOR_CHECK] */
     footerPrivacy: 'अभ्यास के लिए: आपका कोई भी डेटा सेव नहीं होता।', /* [TRANSLATOR_CHECK] */
-    callerAudioPlay: 'कॉलर की आवाज़ सुनें', /* [TRANSLATOR_CHECK] */
+    callerAnswer: 'कॉल उठाएँ', /* [TRANSLATOR_CHECK] */
     callerAudioStop: 'आवाज़ रोकें', /* [TRANSLATOR_CHECK] */
     callerAudioReplay: 'कॉलर की आवाज़ फिर सुनें', /* [TRANSLATOR_CHECK] */
     callerAudioUnavailable: 'ऑडियो उपलब्ध नहीं है। कैप्शन पढ़कर आगे बढ़ें।', /* [TRANSLATOR_CHECK] */
@@ -457,7 +457,7 @@ export const STRINGS = {
     soundOff: 'ஒலி நிறுத்தம்', /* [TRANSLATOR_CHECK] */
     facilitatorBtn: 'பயிற்சியாளர் பார்வை', /* [TRANSLATOR_CHECK] */
     footerPrivacy: 'பயிற்சி மட்டுமே: நீங்கள் இங்கு தட்டச்சு செய்யும் எதுவும் சேமிக்கப்படாது.', /* [TRANSLATOR_CHECK] */
-    callerAudioPlay: 'அழைப்பவரின் குரலைக் கேளுங்கள்', /* [TRANSLATOR_CHECK] */
+    callerAnswer: 'அழைப்பை ஏற்கவும்', /* [TRANSLATOR_CHECK] */
     callerAudioStop: 'ஒலியை நிறுத்துங்கள்', /* [TRANSLATOR_CHECK] */
     callerAudioReplay: 'அழைப்பவரின் குரலை மீண்டும் கேளுங்கள்', /* [TRANSLATOR_CHECK] */
     callerAudioUnavailable: 'ஒலி கிடைக்கவில்லை. உரையைப் படித்துத் தொடரலாம்.', /* [TRANSLATOR_CHECK] */

@@ -45,6 +45,7 @@ export function DeviceFrame(props: DeviceFrameProps) {
     inspectedFlagIds,
     activeSpotlightRegionKeys,
     flagNumberByRegion,
+    callerCall,
     onInspectClue,
     onCloseClue,
   } = props;
@@ -166,6 +167,7 @@ export function DeviceFrame(props: DeviceFrameProps) {
                 inspectedFlagIds={inspectedFlagIds}
                 activeSpotlightRegionKeys={activeSpotlightRegionKeys}
                 flagNumberByRegion={flagNumberByRegion}
+                callerCall={callerCall}
                 onInspectClue={onInspectClue}
               />
             </ScrollView>
