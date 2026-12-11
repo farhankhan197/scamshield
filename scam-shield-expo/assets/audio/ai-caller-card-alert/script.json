@@ -1,0 +1,26 @@
+{
+  "scenarioId": "ai-caller-card-alert",
+  "model": "bulbul:v4-flash",
+  "params": {
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "tracks": [
+    {
+      "lang": "en",
+      "voices": ["shubh_enhi_banking"],
+      "lines": [
+        { "id": "alert", "text": "This is an automated card security alert. We noticed a payment you may not recognize. Press one to review it." },
+        { "id": "verify", "text": "Please read the one-time code from the message you just received." }
+      ]
+    },
+    {
+      "lang": "hi",
+      "voices": ["shubh_hi_customer"],
+      "lines": [
+        { "id": "alert", "text": "यह एक automated card security alert है। हमें एक ऐसा payment दिखा जिसे शायद आप न पहचानें। इसे देखने के लिए एक दबाएँ।" },
+        { "id": "verify", "text": "अभी आए message में दिया गया OTP पढ़कर बताइए।" }
+      ]
+    }
+  ]
+}

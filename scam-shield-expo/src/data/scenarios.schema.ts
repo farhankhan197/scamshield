@@ -33,6 +33,7 @@ export type ScreenUIType =
   | 'sms_thread'
   | 'payment_form'
   | 'fake_otp_call'
+  | 'automated_card_call'
   | 'whatsapp_chat'
   | 'whatsapp_chat_2'
   | 'whatsapp_apk'
@@ -149,6 +150,7 @@ export interface ScenarioChoice {
 export interface ScenarioStep {
   uiType: ScreenUIType;
   prompt: LocalizedText;
+  audio?: { id: string; caption: LocalizedText };
   inspectables?: InspectableClue[];
   choices: ScenarioChoice[];
 }

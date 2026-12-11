@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { compileScript, runRender } from '../scripts/tts-render.mjs';
+import { automatedCardAlert } from '../src/data/automatedCardAlert.ts';
 
 const fixture = {
   scenarioId: 'practice-test',
@@ -153,4 +155,38 @@ test('the one-clip audition saves an MP3 the full batch reuses', async t => {
   assert.equal(deps.calls.length, 12);
   assert.deepEqual([...new Set(deps.calls.map(call => call.language_code))], ['en-IN', 'hi-IN']);
   assert.equal(readFileSync(htmlPath, 'utf8').match(/<audio /g)?.length, 12);
+});
+
+test('scripted caller captions, manifest hashes, playback assets and size budget agree', () => {
+  const directory = new URL('../assets/audio/ai-caller-card-alert/', import.meta.url);
+  const read = (file) => readFileSync(new URL(file, directory));
+  const manifest = JSON.parse(read('manifest.json').toString());
+  const script = JSON.parse(read('script.json').toString());
+  const plan = compileScript(script);
+  const playerSource = readFileSync(new URL('../src/components/CallerAudioPlayer.tsx', import.meta.url), 'utf8');
+
+  assert.equal(manifest.scenarioId, automatedCardAlert.id);
+  assert.deepEqual(Object.keys(automatedCardAlert.steps), ['alert', 'verify']);
+  assert.deepEqual(Object.keys(manifest.clips).sort(), ['en/alert.mp3', 'en/verify.mp3', 'hi/alert.mp3', 'hi/verify.mp3']);
+  let size = 0;
+  for (const [stepId, { audio }] of Object.entries(automatedCardAlert.steps)) {
+    assert.equal(audio.id, stepId);
+    assert(audio.caption.ta.trim(), `Missing Tamil caption for ${stepId}`);
+    for (const lang of ['en', 'hi']) {
+      assert(audio.caption[lang].trim(), `Missing ${lang} caption for ${stepId}`);
+      const file = `${lang}/${audio.id}.mp3`;
+      const planned = plan.clips.find(clip => clip.file === file);
+      const entry = manifest.clips[file];
+      const data = read(file);
+      assert.equal(planned.request.text, audio.caption[lang]);
+      assert.equal(entry.text, audio.caption[lang]);
+      assert.equal(entry.hash, planned.hash);
+      assert.equal(entry.audioHash, createHash('sha256').update(data).digest('hex'));
+      assert.equal(entry.voice, lang === 'en' ? 'shubh_enhi_banking' : 'shubh_hi_customer');
+      assert(playerSource.includes(`require('../../assets/audio/${automatedCardAlert.id}/${file}')`));
+      assert(data.length > 0 && data.length < 500 * 1024);
+      size += data.length;
+    }
+  }
+  assert(size < 3_000_000);
 });

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
+import { CallerAudioPlayer } from '@/components/CallerAudioPlayer';
 import {
   Animated,
   StyleSheet,
@@ -24,6 +25,7 @@ import {
   SimPermissionPrompt,
 } from '@/components/SimUIPrimitives';
 import {
+  loc,
   renderScnText,
   type DeviceType,
   type InspectableClue,
@@ -125,6 +127,7 @@ function InspectableRegion({
   activeSpotlightRegionKeys,
   flagNumberByRegion,
   onInspectClue,
+  dark = false,
   style,
   children,
 }: {
@@ -139,6 +142,7 @@ function InspectableRegion({
   activeSpotlightRegionKeys?: Set<string>;
   flagNumberByRegion?: Record<string, number>;
   onInspectClue?: (clue: InspectableClue) => void;
+  dark?: boolean;
   style?: object;
   children: React.ReactNode;
 }) {
@@ -195,6 +199,7 @@ function InspectableRegion({
           styles.inspectableWrap,
           style,
           highlightStyle,
+          dark && highlightStyle && styles.darkClueSurface,
           pressed && styles.cluePressed,
         ]}
       >
@@ -209,6 +214,7 @@ function InspectableRegion({
         styles.inspectableWrap,
         style,
         highlightStyle,
+        dark && highlightStyle && styles.darkClueSurface,
         isSpotlighted && { transform: [{ scale: pulse }] },
       ]}
     >
@@ -533,6 +539,34 @@ export function FakeScreenRenderer(props: FakeScreenProps) {
               </View>
             </InspectableRegion>
           </View>
+        </View>
+      );
+
+    case 'automated_card_call':
+      return (
+        <View style={styles.callScreenDark}>
+          <Text style={[styles.callTagMuted, fBody('700'), { textAlign: 'center' }]}>
+            {tr(lang, 'Training simulation · AI-generated voice', 'अभ्यास · AI से बनी आवाज़', 'பயிற்சி · AI உருவாக்கிய குரல்')}
+          </Text>
+          <InspectableRegion regionKey="rf_card_alert_id" {...sharedInspect} dark style={{ width: '100%', alignItems: 'center' }}>
+            <Text style={[styles.callTitleWhite, fBody('800')]}>{tBrand}</Text>
+            <Text style={[styles.callSubSlate, fBody('600')]}>{tSender}</Text>
+          </InspectableRegion>
+          <Text style={[styles.callSubSlate, fBody('600')]}>{tOffer} · {tAmount}</Text>
+          <InspectableRegion
+            regionKey={step.audio?.id === 'verify' ? 'rf_card_alert_code' : 'rf_card_alert_menu'}
+            {...sharedInspect}
+            dark
+            style={styles.captionBox}
+          >
+            <Text style={[styles.captionLabelBlue, fBody('800')]}>
+              {tr(lang, 'Call captions', 'कॉल कैप्शन', 'அழைப்பு வரிகள்')}
+            </Text>
+            <Text style={[styles.captionBodyWhite, fBody('400')]}>
+              {loc(step.audio?.caption, lang)}
+            </Text>
+          </InspectableRegion>
+          {!isFrozen && step.audio ? <CallerAudioPlayer scenarioId={scenario.id} audioId={step.audio.id} /> : null}
         </View>
       );
 
@@ -3206,6 +3240,9 @@ const styles = StyleSheet.create({
   },
   cluePressed: {
     opacity: 0.75,
+  },
+  darkClueSurface: {
+    backgroundColor: '#202632',
   },
   spotlightActiveBox: {
     borderWidth: 3,

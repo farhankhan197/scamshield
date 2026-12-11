@@ -27,8 +27,8 @@ import {
 } from '../src/engine/scoring.ts';
 import { STRINGS } from '../src/i18n/strings.ts';
 
-test('validateScenarios passes for all 38 scenarios (27 basics L1-9 + 11 track scenarios)', () => {
-  assert.equal(SCENARIOS.length, 38);
+test('validateScenarios passes for all 39 scenarios (27 basics L1-9 + 12 track scenarios)', () => {
+  assert.equal(SCENARIOS.length, 39);
   assert.equal(validateScenarios(SCENARIOS), true);
   for (const lvl of [1, 2, 3, 4, 5, 6, 7, 8, 9] as const) {
     assert.equal(
@@ -64,9 +64,9 @@ test('validateScenarios passes for all 38 scenarios (27 basics L1-9 + 11 track s
     }
   }
 
-  // All 11 track scenarios must have translationStatus marked as draft and zero em dashes
+  // All track scenarios must have translationStatus marked as draft and zero em dashes.
   const pilotScns = SCENARIOS.filter((s) => Boolean(s.trackId));
-  assert.equal(pilotScns.length, 11);
+  assert.equal(pilotScns.length, 12);
   for (const p of pilotScns) {
     assert.deepEqual(p.translationStatus, { hi: 'draft', ta: 'draft' }, `${p.id} must be marked draft`);
     assert.ok(!JSON.stringify(p).includes('—'), `${p.id} must not contain em dashes`);
@@ -79,6 +79,7 @@ test('validateScenarios passes for all 38 scenarios (27 basics L1-9 + 11 track s
     'mule-account-rental',
     'fake-echallan-apk',
     'fake-customer-care-remote-access',
+    'ai-caller-card-alert',
     'whatsapp-ghost-pairing',
     'overseas-job-offer',
   ]) {

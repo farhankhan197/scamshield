@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "scenarioId": "ai-caller-card-alert",
+  "clips": {
+    "en/alert.mp3": {
+      "text": "This is an automated card security alert. We noticed a payment you may not recognize. Press one to review it.",
+      "hash": "561e18b66d9c4802558d498932934dc2e85fef89f10ebc79c48aa0977bc0caef",
+      "audioHash": "bc4f5be59546462705092a883420b98f2339b20f669c2aaf07ad6ea5ff20595e",
+      "voice": "shubh_enhi_banking",
+      "model": "bulbul:v4-flash",
+      "characters": 109,
+      "date": "2026-12-11T10:22:33.849Z",
+      "sampleRate": 24000,
+      "language": "en-IN",
+      "lineId": "alert",
+      "file": "en/alert.mp3"
+    },
+    "en/verify.mp3": {
+      "text": "Please read the one-time code from the message you just received.",
+      "hash": "af56f729b0ebe3e46e271dc1b4ffb455d9f52089ef67bf4936e5cafbc8646ae9",
+      "audioHash": "0c8046418b3199e1c83868d0db74126132f328b6a3fff1ae195d36e0458e100c",
+      "voice": "shubh_enhi_banking",
+      "model": "bulbul:v4-flash",
+      "characters": 65,
+      "date": "2026-12-11T10:22:34.297Z",
+      "sampleRate": 24000,
+      "language": "en-IN",
+      "lineId": "verify",
+      "file": "en/verify.mp3"
+    },
+    "hi/alert.mp3": {
+      "text": "यह एक automated card security alert है। हमें एक ऐसा payment दिखा जिसे शायद आप न पहचानें। इसे देखने के लिए एक दबाएँ।",
+      "hash": "ef217c8428b79fac5cd805dee04619779a072040cf0775638690abe2e5179fd0",
+      "audioHash": "e07e47b04ff76c2a2c03b8230c5dc7c0f3e17c0a1c66c8d70fda1d61b9044408",
+      "voice": "shubh_hi_customer",
+      "model": "bulbul:v4-flash",
+      "characters": 115,
+      "date": "2026-12-11T10:22:35.119Z",
+      "sampleRate": 24000,
+      "language": "hi-IN",
+      "lineId": "alert",
+      "file": "hi/alert.mp3"
+    },
+    "hi/verify.mp3": {
+      "text": "अभी आए message में दिया गया OTP पढ़कर बताइए।",
+      "hash": "2a5fe6cc0ac9715ed989290deebcc1a901b4f3569ab41521c58308f657b01400",
+      "audioHash": "c8c25b2860e922944f40412ddc82cdc2703ba29d17a97717117a73d56c481b20",
+      "voice": "shubh_hi_customer",
+      "model": "bulbul:v4-flash",
+      "characters": 44,
+      "date": "2026-12-11T10:22:35.484Z",
+      "sampleRate": 24000,
+      "language": "hi-IN",
+      "lineId": "verify",
+      "file": "hi/verify.mp3"
+    }
+  }
+}

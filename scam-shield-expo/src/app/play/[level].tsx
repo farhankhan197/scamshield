@@ -165,7 +165,7 @@ export default function ScenarioStageScreen() {
     lastStepCueKeyRef.current = cueKey;
     stepStartMsRef.current = Date.now();
     setActiveClue(null);
-    SoundFX.playStepArrival(activeStep.uiType);
+    if (!activeStep.audio) SoundFX.playStepArrival(activeStep.uiType);
   }, [activeScenario, activeStep, effectiveStepId, scenarioKey]);
 
   const choices = useMemo(() => {

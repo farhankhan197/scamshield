@@ -52,6 +52,7 @@ export const TRACKS: readonly TrackConfig[] = [
     scenarioIds: [
       'fake-customer-care-remote-access',
       'fake-echallan-apk',
+      'ai-caller-card-alert',
     ],
     personaKey: 'bills',
   },
