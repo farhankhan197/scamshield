@@ -39,7 +39,6 @@ export function getLiveApiBaseUrl(): string {
 }
 
 export async function checkLiveHealth(baseUrl: string = getLiveApiBaseUrl()): Promise<boolean> {
-  if (!baseUrl) return false;
   try {
     const res = await fetch(`${baseUrl}/api/health`, {
       method: 'GET',
@@ -59,9 +58,6 @@ export async function startLiveSession(params: {
   language: 'en' | 'hi' | 'ta';
 }): Promise<LiveSessionStartResult | LiveApiFallback> {
   const baseUrl = params.baseUrl ?? getLiveApiBaseUrl();
-  if (!baseUrl) {
-    return { ok: false, fallbackToScripted: true, reason: 'missing_api_url' };
-  }
   try {
     const res = await fetch(`${baseUrl}/api/live-session`, {
       method: 'POST',
@@ -96,9 +92,6 @@ export async function sendLiveTurn(params: {
   playerMessage: string;
 }): Promise<LiveTurnApiResult | LiveApiFallback> {
   const baseUrl = params.baseUrl ?? getLiveApiBaseUrl();
-  if (!baseUrl) {
-    return { ok: false, fallbackToScripted: true, reason: 'missing_api_url' };
-  }
   try {
     const res = await fetch(`${baseUrl}/api/live-turn`, {
       method: 'POST',

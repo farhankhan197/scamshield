@@ -7,14 +7,14 @@
   - Client masks PII (`liveMasking.ts`) before sending to `/api/live-turn` while preserving the player's practice identity card values.
   - Player choices and actions are scored deterministically in code (`liveScoring.ts`), never by the LLM.
 - **Serverless Proxy (`api/` + `server/`)**:
-  - Deployed as Vercel Serverless Functions (`GET /api/health`, `POST /api/live-session`, `POST /api/live-turn`).
+  - Deployed alongside the static Expo web export as Vercel Functions (`GET /api/health`, `POST /api/live-session`, `POST /api/live-turn`). The web app calls same-origin `/api` routes when `EXPO_PUBLIC_LIVE_API_URL` is empty; native builds should set it to the deployed API origin.
   - Uses **Upstash Redis** (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) via HTTP REST for shared per-IP (30 req / 10 min), per-session (10 turns), in-flight lock, and global daily cap (`DAILY_LIVE_CAP`) counters. Fails closed (`503 live_unavailable`) if Redis is unconfigured or unreachable.
   - `POST /api/live-session` issues a 30-minute HMAC-SHA256 signed session token (`SESSION_SIGNING_SECRET`) and validates the `Origin` header (`ALLOWED_ORIGINS`) for web requests. **Security note:** the session token + `Origin` check is a speed bump against casual scraping, not real authentication.
 
 ## Environment Variables
 ### Client (Expo)
 - `EXPO_PUBLIC_LIVE_MODE_ENABLED`: `'true'` to enable live mode checks (default off).
-- `EXPO_PUBLIC_LIVE_API_URL`: Base URL of the deployed Vercel proxy (e.g. `https://scam-shield-proxy.vercel.app`).
+- `EXPO_PUBLIC_LIVE_API_URL`: Optional API origin. Leave unset for the Vercel hosted web app (same-origin `/api`); set to the deployed API origin for native builds.
 
 ### Server (Vercel)
 - `GROQ_API_KEY`: Groq API key (never in client code or repo).
@@ -24,6 +24,13 @@
 - `ALLOWED_ORIGINS`: Comma-separated web origins allowed for CORS and `Origin` checks.
 - `DAILY_LIVE_CAP`: Global daily request cap (returns `503 live_unavailable` when exceeded).
 - `LIVE_MODE_ENABLED`: Set `'false'` to immediately disable live mode server-wide.
+- `LIVE_MODE_SERVER_ENABLED`: Set `'true'` to enable live API routes (default off).
+
+### Vercel project setup
+- Keep the project root at the repository root so Vercel can discover `api/` and `vercel.json`.
+- Add `GROQ_API_KEY` as a server-only Vercel environment variable. Do not use an `EXPO_PUBLIC_` name for secrets.
+- Set `EXPO_PUBLIC_LIVE_MODE_ENABLED=true` for the web build, and set `LIVE_MODE_SERVER_ENABLED=true` to enable the server endpoints.
+- Configure `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `SESSION_SIGNING_SECRET`, and `ALLOWED_ORIGINS` as described above. `ALLOWED_ORIGINS` must include the deployed web origin; the rate-limit store fails closed without Upstash.
 
 ## Privacy Notice Text (For Review)
 > **Live AI practice notice**

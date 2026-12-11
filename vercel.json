@@ -1,0 +1,10 @@
+{
+  "installCommand": "cd scam-shield-expo && npm ci",
+  "buildCommand": "cd scam-shield-expo && npm run build:web",
+  "outputDirectory": "scam-shield-expo/dist",
+  "functions": {
+    "api/**/*.ts": {
+      "maxDuration": 30
+    }
+  }
+}
