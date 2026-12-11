@@ -1,0 +1,26 @@
+{
+  "scenarioId": "ai-caller-card-alert",
+  "model": "bulbul:v4-flash",
+  "params": {
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "tracks": [
+    {
+      "lang": "en",
+      "voices": ["simran_en_customer", "shalini_en_customer", "shubh_en_narration_gentle"],
+      "lines": [
+        { "id": "alert", "text": "This is a practice card alert. Please check the payment in your banking app." },
+        { "id": "follow-up", "text": "If you need help, use the number printed on your card. Keep your OTP private." }
+      ]
+    },
+    {
+      "lang": "hi",
+      "voices": ["simran_enhi_customer", "shalini_enhi_customer", "shubh_hi_customer"],
+      "lines": [
+        { "id": "alert", "text": "यह एक practice card alert है। कृपया अपने banking app में payment देखें।" },
+        { "id": "follow-up", "text": "मदद के लिए अपने कार्ड पर दिया नंबर इस्तेमाल करें। अपना OTP किसी को न बताएं।" }
+      ]
+    }
+  ]
+}

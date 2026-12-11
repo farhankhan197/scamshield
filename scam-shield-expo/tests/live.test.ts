@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseEnv } from 'node:util';
 
 import { getLiveSpecByScriptedId } from '../src/data/liveSpecs.ts';
 import { SCENARIOS } from '../src/data/scenarios.ts';
@@ -54,14 +55,23 @@ class InMemoryTestStore implements RateLimitStore {
   }
 }
 
-test('no Groq API key pattern (gsk_...) exists anywhere in workspace source files', () => {
+test('no Groq or Sarvam API keys are present in workspace source files', () => {
   const roots = [
     path.join(process.cwd(), 'src'),
     path.join(process.cwd(), 'tests'),
+    path.join(process.cwd(), 'scripts'),
+    path.join(process.cwd(), 'docs'),
     path.join(process.cwd(), '..', 'server'),
     path.join(process.cwd(), '..', 'api'),
   ];
   const keyRe = /gsk_[A-Za-z0-9]{10,}/;
+  const envPath = path.join(process.cwd(), '.env.local');
+  const sarvamKey = fs.existsSync(envPath)
+    ? parseEnv(fs.readFileSync(envPath, 'utf8')).SARVAM_API_KEY?.trim()
+    : undefined;
+  const sarvamAssignment = /^\s*(?:export\s+)?SARVAM_API_KEY[\t ]*=[\t ]*["']?(?!["'#\s])[^"'\r\n#]+/m;
+  const sarvamSourceLiteral = /\b(?:(?:const|let|var)\s+|process\.env\.)SARVAM_API_KEY\s*=\s*["'][^"'\r\n]+["']/;
+  const sarvamLiteral = /["']?SARVAM_API_KEY["']?\s*:\s*["'][^"'\r\n]+["']/;
   for (const root of roots) {
     if (!fs.existsSync(root)) continue;
     const stack = [root];
@@ -71,9 +81,13 @@ test('no Groq API key pattern (gsk_...) exists anywhere in workspace source file
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) {
           stack.push(full);
-        } else if (/\.(ts|tsx|js|mjs|md|json)$/.test(entry.name)) {
+        } else if (/\.(ts|tsx|js|mjs|md|json|html|css)$/.test(entry.name)) {
           const content = fs.readFileSync(full, 'utf8');
           assert.equal(keyRe.test(content), false, `Potential Groq key found in ${full}`);
+          const hasSarvamKey = sarvamAssignment.test(content) || sarvamLiteral.test(content)
+            || sarvamSourceLiteral.test(content)
+            || Boolean(sarvamKey && content.includes(sarvamKey));
+          assert.equal(hasSarvamKey, false, `Potential Sarvam key found in ${full}`);
         }
       }
     }

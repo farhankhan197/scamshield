@@ -40,6 +40,10 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# local voice audition output
+/docs/audition/index.html
+/docs/audition/*/
+
 example
 
 # generated native folders

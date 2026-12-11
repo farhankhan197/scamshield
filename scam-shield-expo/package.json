@@ -54,7 +54,7 @@
     "build:web": "expo export --platform web",
     "lint": "expo lint",
     "live:dev": "node ../server/devServer.ts",
-    "test": "node --test tests/engine.test.ts tests/live.test.ts"
+    "test": "node --test tests/engine.test.ts tests/live.test.ts tests/tts-render.test.mjs"
   },
   "private": true
 }
