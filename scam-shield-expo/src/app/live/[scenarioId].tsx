@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
 import {
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -285,7 +286,7 @@ export default function LiveScenarioScreen() {
 
   if (phase === 'fallback') {
     return (
-      <ScrollView contentContainerStyle={styles.container}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
         <GameCard bgColor={TOKENS.surface} reducedMotion={reducedMotion}>
           <View style={styles.cardBody}>
             <Text style={[styles.heading, { fontFamily: getDisplayFont(lang, '700') }]}>{t.liveUnavailableTitle}</Text>
@@ -300,7 +301,7 @@ export default function LiveScenarioScreen() {
   if (phase === 'distress_scam' || phase === 'distress_support') {
     const isSupport = phase === 'distress_support';
     return (
-      <ScrollView contentContainerStyle={styles.container}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
         <GameCard bgColor={TOKENS.surface} reducedMotion={reducedMotion}>
           <View style={styles.cardBody}>
             <Text style={[styles.heading, { fontFamily: getDisplayFont(lang, '700') }]}>
@@ -318,7 +319,7 @@ export default function LiveScenarioScreen() {
 
   if (phase === 'notice') {
     return (
-      <ScrollView contentContainerStyle={styles.container}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
         <GameCard bgColor={TOKENS.surface} reducedMotion={reducedMotion}>
           <View style={styles.cardBody}>
             <Text style={[styles.heading, { fontFamily: getDisplayFont(lang, '700') }]}>{t.liveNoticeTitle}</Text>
@@ -341,7 +342,7 @@ export default function LiveScenarioScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={[styles.container, isWide && { maxWidth: 960 }]}>
+    <ScrollView style={styles.scroll} contentContainerStyle={[styles.container, isWide && { maxWidth: 960 }]}>
       <View style={styles.topBar}>
         <Text style={[styles.turnsText, { fontFamily: MONO_FONT }]}>
           {interpolate(t.liveTurnsLeft, { count: turnsRemaining })}
@@ -468,7 +469,13 @@ export default function LiveScenarioScreen() {
 }
 
 const styles = StyleSheet.create({
-  centerWrap: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: SPACING.lg },
+  scroll: { flex: Platform.OS === 'web' ? 0 : 1 },
+  centerWrap: {
+    flex: Platform.OS === 'web' ? undefined : 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: SPACING.lg,
+  },
   container: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: SPACING.lg, gap: 14 },
   cardBody: { padding: 24, gap: 14 },
   heading: { fontSize: 24, color: TOKENS.ink },

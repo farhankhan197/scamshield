@@ -114,7 +114,7 @@ export default function RevealScreen() {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: 'transparent' }}>
+    <View style={{ flex: Platform.OS === 'web' ? undefined : 1, backgroundColor: 'transparent' }}>
       <ConfettiBurst visible={outcome.score === 2} reducedMotion={reducedMotion} />
 
       <ScrollView
@@ -506,7 +506,7 @@ export default function RevealScreen() {
 
 const styles = StyleSheet.create({
   scroll: {
-    flex: 1,
+    flex: Platform.OS === 'web' ? 0 : 1,
     backgroundColor: 'transparent',
   },
   scrollContent: {

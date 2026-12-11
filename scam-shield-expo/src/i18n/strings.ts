@@ -168,6 +168,7 @@ export const STRINGS = {
     skippedSummaryNote: ', {{count}} skipped',
     allSkippedTrackNote: 'All scenarios in this track were skipped. You can try them anytime from the track list.',
     playLiveBtn: 'Play live',
+    liveTag: 'Live supported',
     liveNoticeTitle: 'Live AI practice notice',
     liveNoticeBody: 'Your messages in this mode are sent to an AI service to generate the scammer replies. Use only the made-up details on your practice card below. Nothing is saved on our server, and you can switch to the scripted version anytime.',
     liveStartBtn: 'Start live chat',
@@ -382,6 +383,7 @@ export const STRINGS = {
     skippedSummaryNote: ', {{count}} छोड़े गए', /* [TRANSLATOR_CHECK] */
     allSkippedTrackNote: 'इस ट्रैक के सभी परिदृश्य छोड़े गए। आप इन्हें ट्रैक सूची से कभी भी आज़मा सकते हैं।', /* [TRANSLATOR_CHECK] */
     playLiveBtn: 'लाइव खेलें', /* [TRANSLATOR_CHECK] */
+    liveTag: 'लाइव अभ्यास उपलब्ध', /* [TRANSLATOR_CHECK] */
     liveNoticeTitle: 'लाइव AI अभ्यास सूचना', /* [TRANSLATOR_CHECK] */
     liveNoticeBody: 'इस मोड में आपके संदेश AI सेवा को भेजे जाते हैं ताकि जवाब बन सकें। केवल नीचे दिए गए नकली अभ्यास कार्ड का ही उपयोग करें। हमारे सर्वर पर कुछ भी सेव नहीं होता, और आप कभी भी स्क्रिप्टेड संस्करण खेल सकते हैं।', /* [TRANSLATOR_CHECK] */
     liveStartBtn: 'लाइव चैट शुरू करें', /* [TRANSLATOR_CHECK] */
@@ -596,6 +598,7 @@ export const STRINGS = {
     skippedSummaryNote: ', {{count}} தவிர்க்கப்பட்டது', /* [TRANSLATOR_CHECK] */
     allSkippedTrackNote: 'இந்தப் பிரிவின் அனைத்து நிகழ்வுகளும் தவிர்க்கப்பட்டன. பட்டியலிலிருந்து எப்போது வேண்டுமானாலும் முயற்சிக்கலாம்.', /* [TRANSLATOR_CHECK] */
     playLiveBtn: 'நேரலையில் விளையாடு', /* [TRANSLATOR_CHECK] */
+    liveTag: 'நேரடி பயிற்சி உள்ளது', /* [TRANSLATOR_CHECK] */
     liveNoticeTitle: 'நேரலை AI பயிற்சி அறிவிப்பு', /* [TRANSLATOR_CHECK] */
     liveNoticeBody: 'இந்த முறையில் உங்கள் செய்திகள் பதில்களை உருவாக்க AI சேவைக்கு அனுப்பப்படும். கீழே உள்ள கற்பனைப் பயிற்சி அட்டை விவரங்களை மட்டுமே பயன்படுத்தவும். எங்கள் சேவையகத்தில் எதுவும் சேமிக்கப்படாது.', /* [TRANSLATOR_CHECK] */
     liveStartBtn: 'நேரலை அரட்டை தொடங்கு', /* [TRANSLATOR_CHECK] */

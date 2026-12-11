@@ -76,7 +76,7 @@ export default function LevelSummaryScreen() {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: 'transparent' }}>
+    <View style={{ flex: Platform.OS === 'web' ? undefined : 1, backgroundColor: 'transparent' }}>
       <ConfettiBurst visible={levelScore >= maxLevelScore * 0.65} reducedMotion={reducedMotion} />
 
       <ScrollView
@@ -241,7 +241,7 @@ export default function LevelSummaryScreen() {
 
 const styles = StyleSheet.create({
   scroll: {
-    flex: 1,
+    flex: Platform.OS === 'web' ? 0 : 1,
     backgroundColor: 'transparent',
   },
   scrollContent: {

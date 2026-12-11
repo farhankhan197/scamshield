@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import Animated, { FadeInDown, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
 export interface PageTransitionProps {
@@ -29,9 +29,10 @@ export function PageTransition({ children, reducedMotion, routeKey }: PageTransi
 const styles = StyleSheet.create({
   page: {
     display: 'flex',
-    flex: 1,
+    flex: Platform.OS === 'web' ? undefined : 1,
+    flexGrow: Platform.OS === 'web' ? 1 : 0,
     flexDirection: 'column',
-    minHeight: 0,
+    minHeight: Platform.OS === 'web' ? undefined : 0,
     width: '100%',
   },
 });

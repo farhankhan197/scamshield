@@ -81,7 +81,7 @@ export default function FinalSummaryScreen() {
   const masteredRetry = played.filter((r) => r.masteredOnRetry).length;
 
   return (
-    <View style={{ flex: 1, backgroundColor: 'transparent' }}>
+    <View style={{ flex: Platform.OS === 'web' ? undefined : 1, backgroundColor: 'transparent' }}>
       <ConfettiBurst visible={played.length > 0} reducedMotion={reducedMotion} />
 
       <ScrollView
@@ -358,7 +358,7 @@ export default function FinalSummaryScreen() {
 
 const styles = StyleSheet.create({
   scroll: {
-    flex: 1,
+    flex: Platform.OS === 'web' ? 0 : 1,
     backgroundColor: 'transparent',
   },
   scrollContent: {

@@ -46,6 +46,7 @@ export default function WelcomeScreen() {
     reducedMotion,
     scenarios,
     selectedPersona,
+    setSelectedPersona,
     completedLevels,
     completedTracks,
     results,
@@ -308,6 +309,34 @@ export default function WelcomeScreen() {
           >
             {t.tracksTitle}
           </Text>
+
+          <View style={styles.personaWrap}>
+            <MiniLabel lang={lang}>{t.personaPrompt}</MiniLabel>
+            <View style={styles.personaChipsRow}>
+              {visibleTracks.map((tr) => {
+                const active = selectedPersona === tr.id;
+                return (
+                  <MotionPressable
+                    key={tr.id}
+                    onPress={() => setSelectedPersona(active ? null : tr.id)}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: active }}
+                    style={[styles.personaChip, active && styles.personaChipActive]}
+                  >
+                    <Text
+                      style={[
+                        styles.personaChipText,
+                        active && styles.personaChipTextActive,
+                        { fontFamily: getBodyFont(lang, active ? '600' : '400') },
+                      ]}
+                    >
+                      {t.tracks[tr.id].persona}
+                    </Text>
+                  </MotionPressable>
+                );
+              })}
+            </View>
+          </View>
         </View>
 
         <View style={styles.levelGrid}>
@@ -357,6 +386,10 @@ export default function WelcomeScreen() {
                           {t.recommendedBadge}
                         </Text>
                       </View>
+                    ) : null}
+
+                    {tr.id !== 'basics' ? (
+                      <MiniLabel lang={lang} style={styles.pilotMetaTag}>{t.pilotTag}</MiniLabel>
                     ) : null}
 
                     {hasPlayedInTrack && tr.id !== 'basics' ? (
@@ -459,6 +492,14 @@ export default function WelcomeScreen() {
                     <View style={styles.trackScenariosList}>
                       {trackScns.map((scn, sIdx) => {
                         const done = Boolean(results[scn.id]);
+                        const liveSpec = getLiveSpecByScriptedId(scn.id);
+                        const isLiveScenario = Boolean(
+                          scn.liveSpecId &&
+                            liveSpec &&
+                            scn.intensity !== 'sensitive' &&
+                            scn.level === undefined &&
+                            (!liveSpec.liveLanguages || liveSpec.liveLanguages.includes(lang))
+                        );
                         const canPlayLive = canPlayScenarioLive({
                           scenario: scn,
                           featureFlagOn: isLiveFeatureFlagOn(),
@@ -533,6 +574,17 @@ export default function WelcomeScreen() {
                                   {t.playLiveBtn}
                                 </Text>
                               </MotionPressable>
+                            ) : isLiveScenario ? (
+                              <View style={styles.liveScenarioTag} accessibilityLabel={t.liveTag}>
+                                <Text
+                                  style={[
+                                    styles.liveScenarioTagText,
+                                    { fontFamily: getBodyFont(lang, '700') },
+                                  ]}
+                                >
+                                  {t.liveTag}
+                                </Text>
+                              </View>
                             ) : null}
                           </View>
                         );
@@ -584,7 +636,7 @@ export default function WelcomeScreen() {
 
 const styles = StyleSheet.create({
   scroll: {
-    flex: 1,
+    flex: Platform.OS === 'web' ? 0 : 1,
     backgroundColor: 'transparent',
   },
   scrollOuter: {
@@ -951,6 +1003,18 @@ const styles = StyleSheet.create({
   },
   personaChipTextActive: {
     color: TOKENS.heroInk,
+  },
+  liveScenarioTag: {
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderRadius: RADII.sm,
+    borderWidth: 1,
+    borderColor: TOKENS.accentText,
+    backgroundColor: TOKENS.accentTint,
+  },
+  liveScenarioTagText: {
+    color: TOKENS.accentText,
+    fontSize: 10,
   },
   levelGrid: {
     flexDirection: 'row',

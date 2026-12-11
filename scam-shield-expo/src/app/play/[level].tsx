@@ -538,7 +538,7 @@ export default function ScenarioStageScreen() {
 
 const styles = StyleSheet.create({
   scroll: {
-    flex: 1,
+    flex: Platform.OS === 'web' ? 0 : 1,
     backgroundColor: 'transparent',
   },
   scrollContent: {

@@ -166,10 +166,12 @@ const styles = StyleSheet.create({
     backgroundColor: TOKENS.bg,
   },
   container: {
-    flex: 1,
+    flex: Platform.OS === 'web' ? undefined : 1,
+    minHeight: Platform.OS === 'web' ? '100vh' : undefined,
     backgroundColor: 'transparent',
   },
   mainContent: {
-    flex: 1,
+    flex: Platform.OS === 'web' ? undefined : 1,
+    flexGrow: Platform.OS === 'web' ? 1 : 0,
   },
 });
