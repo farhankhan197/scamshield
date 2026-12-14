@@ -18,7 +18,7 @@
 
 ### Server (Vercel)
 - `GROQ_API_KEY`: Groq API key (never in client code or repo).
-- `GROQ_MODEL`: Model ID (e.g. `llama-3.3-70b-versatile` or `openai/gpt-oss-120b`).
+- `GROQ_MODEL`: Optional model override. Defaults to `openai/gpt-oss-20b`.
 - `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN`: Upstash Redis REST credentials.
 - `SESSION_SIGNING_SECRET`: Random secret for HMAC-SHA256 session tokens.
 - `ALLOWED_ORIGINS`: Comma-separated web origins allowed for CORS and `Origin` checks.

@@ -33,6 +33,7 @@ const IP_LIMIT = 30;
 const IP_WINDOW_SEC = 600;
 const MAX_OUTPUT_TOKENS = 160;
 const MODEL_TIMEOUT_MS = 12000;
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b';
 
 function defaultLog(entry: Record<string, unknown>) {
   console.log(JSON.stringify(entry));
@@ -62,7 +63,7 @@ export async function handleHealth(deps: HandlerDeps): Promise<HandlerHttpResult
     body: {
       ok: true,
       liveEnabled: true,
-      modelConfigured: Boolean(deps.env.GROQ_MODEL || 'llama-3.3-70b-versatile'),
+      modelConfigured: Boolean(deps.env.GROQ_MODEL || DEFAULT_GROQ_MODEL),
     },
   };
 }
@@ -225,7 +226,7 @@ export async function handleLiveTurn(params: {
       return { status: 200, body: resp as unknown as Record<string, unknown> };
     }
 
-    const model = deps.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+    const model = deps.env.GROQ_MODEL || DEFAULT_GROQ_MODEL;
     const systemPrompt = buildServerSystemPrompt(spec, req.language);
     const messages = [
       ...req.transcript.map((m) => ({
