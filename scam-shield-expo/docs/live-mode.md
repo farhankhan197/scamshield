@@ -29,7 +29,7 @@
 ### Vercel project setup
 - Keep the project root at the repository root so Vercel can discover `api/` and `vercel.json`.
 - Add `GROQ_API_KEY` as a server-only Vercel environment variable. Do not use an `EXPO_PUBLIC_` name for secrets.
-- Set `EXPO_PUBLIC_LIVE_MODE_ENABLED=true` for the web build, and set `LIVE_MODE_SERVER_ENABLED=true` to enable the server endpoints.
+- The Vercel build enables live-mode checks unless `EXPO_PUBLIC_LIVE_MODE_ENABLED=false` is set. Set `LIVE_MODE_SERVER_ENABLED=true` to enable the server endpoints.
 - Configure `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `SESSION_SIGNING_SECRET`, and `ALLOWED_ORIGINS` as described above. `ALLOWED_ORIGINS` must include the deployed web origin; the rate-limit store fails closed without Upstash.
 
 ## Privacy Notice Text (For Review)
@@ -42,4 +42,4 @@
 
 ## Adding or Disabling Live Mode
 - To add a new live scenario: add a `LiveScenarioSpec` entry in `scam-shield-expo/src/data/liveSpecs.ts` and link `liveSpecId` on the non-sensitive scripted scenario in `scenarios.ts`.
-- To turn off live mode: toggle it off in Trainer view for the current session, set `LIVE_MODE_ENABLED=false` on Vercel, or leave `EXPO_PUBLIC_LIVE_MODE_ENABLED` unset.
+- To turn off live mode: toggle it off in Trainer view for the current session, set `LIVE_MODE_ENABLED=false` on Vercel, or set `EXPO_PUBLIC_LIVE_MODE_ENABLED=false` for the next web build.

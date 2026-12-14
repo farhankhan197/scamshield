@@ -1,6 +1,6 @@
 {
   "installCommand": "cd scam-shield-expo && npm ci",
-  "buildCommand": "cd scam-shield-expo && npm run build:web",
+  "buildCommand": "cd scam-shield-expo && EXPO_PUBLIC_LIVE_MODE_ENABLED=${EXPO_PUBLIC_LIVE_MODE_ENABLED:-true} npm run build:web",
   "outputDirectory": "scam-shield-expo/dist",
   "functions": {
     "api/**/*.ts": {
