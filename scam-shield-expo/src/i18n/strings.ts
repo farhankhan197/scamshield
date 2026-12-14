@@ -173,8 +173,15 @@ export const STRINGS = {
     skippedLabel: 'Skipped',
     skippedSummaryNote: ', {{count}} skipped',
     allSkippedTrackNote: 'All scenarios in this track were skipped. You can try them anytime from the track list.',
-    playLiveBtn: 'Play live',
-    liveTag: 'Live supported',
+    voicePracticeTitle: 'Simulated calls and voice notes',
+    voicePracticeDescription: 'Answer a call or open a voice note. Every line has captions.',
+    voicePracticeTag: 'Call or voice note',
+    livePracticeTitle: 'Live AI chat',
+    livePracticeDescription: 'Type your replies in an interactive text conversation.',
+    livePracticeUnavailable: 'Live chat is unavailable right now. You can still try the scripted scenarios.',
+    livePracticeLanguageUnavailable: 'Live chat is unavailable in this language.',
+    playLiveBtn: 'Start live chat',
+    liveTag: 'Live chat unavailable',
     liveNoticeTitle: 'Live AI practice notice',
     liveNoticeBody: 'Your messages in this mode are sent to an AI service to generate the scammer replies. Use only the made-up details on your practice card below. Nothing is saved on our server, and you can switch to the scripted version anytime.',
     liveStartBtn: 'Start live chat',
@@ -394,8 +401,15 @@ export const STRINGS = {
     skippedLabel: 'छोड़ा गया', /* [TRANSLATOR_CHECK] */
     skippedSummaryNote: ', {{count}} छोड़े गए', /* [TRANSLATOR_CHECK] */
     allSkippedTrackNote: 'इस ट्रैक के सभी परिदृश्य छोड़े गए। आप इन्हें ट्रैक सूची से कभी भी आज़मा सकते हैं।', /* [TRANSLATOR_CHECK] */
-    playLiveBtn: 'लाइव खेलें', /* [TRANSLATOR_CHECK] */
-    liveTag: 'लाइव अभ्यास उपलब्ध', /* [TRANSLATOR_CHECK] */
+    voicePracticeTitle: 'अभ्यास कॉल और वॉइस नोट', /* [TRANSLATOR_CHECK] */
+    voicePracticeDescription: 'कॉल उठाएँ या वॉइस नोट खोलें। हर लाइन का पाठ उपलब्ध है।', /* [TRANSLATOR_CHECK] */
+    voicePracticeTag: 'कॉल या वॉइस नोट', /* [TRANSLATOR_CHECK] */
+    livePracticeTitle: 'लाइव AI चैट', /* [TRANSLATOR_CHECK] */
+    livePracticeDescription: 'बातचीत में अपने जवाब लिखें।', /* [TRANSLATOR_CHECK] */
+    livePracticeUnavailable: 'लाइव चैट अभी उपलब्ध नहीं है। आप स्क्रिप्ट वाले अभ्यास कर सकते हैं।', /* [TRANSLATOR_CHECK] */
+    livePracticeLanguageUnavailable: 'इस भाषा में लाइव चैट उपलब्ध नहीं है।', /* [TRANSLATOR_CHECK] */
+    playLiveBtn: 'लाइव चैट शुरू करें', /* [TRANSLATOR_CHECK] */
+    liveTag: 'लाइव चैट उपलब्ध नहीं', /* [TRANSLATOR_CHECK] */
     liveNoticeTitle: 'लाइव AI अभ्यास सूचना', /* [TRANSLATOR_CHECK] */
     liveNoticeBody: 'इस मोड में आपके संदेश AI सेवा को भेजे जाते हैं ताकि जवाब बन सकें। केवल नीचे दिए गए नकली अभ्यास कार्ड का ही उपयोग करें। हमारे सर्वर पर कुछ भी सेव नहीं होता, और आप कभी भी स्क्रिप्टेड संस्करण खेल सकते हैं।', /* [TRANSLATOR_CHECK] */
     liveStartBtn: 'लाइव चैट शुरू करें', /* [TRANSLATOR_CHECK] */
@@ -615,8 +629,15 @@ export const STRINGS = {
     skippedLabel: 'தவிர்க்கப்பட்டது', /* [TRANSLATOR_CHECK] */
     skippedSummaryNote: ', {{count}} தவிர்க்கப்பட்டது', /* [TRANSLATOR_CHECK] */
     allSkippedTrackNote: 'இந்தப் பிரிவின் அனைத்து நிகழ்வுகளும் தவிர்க்கப்பட்டன. பட்டியலிலிருந்து எப்போது வேண்டுமானாலும் முயற்சிக்கலாம்.', /* [TRANSLATOR_CHECK] */
-    playLiveBtn: 'நேரலையில் விளையாடு', /* [TRANSLATOR_CHECK] */
-    liveTag: 'நேரடி பயிற்சி உள்ளது', /* [TRANSLATOR_CHECK] */
+    voicePracticeTitle: 'பயிற்சி அழைப்புகளும் குரல் செய்திகளும்', /* [TRANSLATOR_CHECK] */
+    voicePracticeDescription: 'அழைப்பை ஏற்கவும் அல்லது குரல் செய்தியைத் திறக்கவும். ஒவ்வொரு வரிக்கும் உரை உள்ளது.', /* [TRANSLATOR_CHECK] */
+    voicePracticeTag: 'அழைப்பு அல்லது குரல் செய்தி', /* [TRANSLATOR_CHECK] */
+    livePracticeTitle: 'நேரடி AI உரையாடல்', /* [TRANSLATOR_CHECK] */
+    livePracticeDescription: 'உரையாடலில் உங்கள் பதில்களைத் தட்டச்சு செய்யுங்கள்.', /* [TRANSLATOR_CHECK] */
+    livePracticeUnavailable: 'நேரடி உரையாடல் இப்போது கிடைக்கவில்லை. முன்தயாரிக்கப்பட்ட பயிற்சிகளை முயலலாம்.', /* [TRANSLATOR_CHECK] */
+    livePracticeLanguageUnavailable: 'இந்த மொழியில் நேரடி உரையாடல் கிடைக்கவில்லை.', /* [TRANSLATOR_CHECK] */
+    playLiveBtn: 'நேரடி உரையாடலைத் தொடங்கு', /* [TRANSLATOR_CHECK] */
+    liveTag: 'நேரடி உரையாடல் கிடைக்கவில்லை', /* [TRANSLATOR_CHECK] */
     liveNoticeTitle: 'நேரலை AI பயிற்சி அறிவிப்பு', /* [TRANSLATOR_CHECK] */
     liveNoticeBody: 'இந்த முறையில் உங்கள் செய்திகள் பதில்களை உருவாக்க AI சேவைக்கு அனுப்பப்படும். கீழே உள்ள கற்பனைப் பயிற்சி அட்டை விவரங்களை மட்டுமே பயன்படுத்தவும். எங்கள் சேவையகத்தில் எதுவும் சேமிக்கப்படாது.', /* [TRANSLATOR_CHECK] */
     liveStartBtn: 'நேரலை அரட்டை தொடங்கு', /* [TRANSLATOR_CHECK] */

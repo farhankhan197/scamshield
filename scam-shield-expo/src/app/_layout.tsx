@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Slot, usePathname, useRouter } from 'expo-router';
@@ -43,6 +43,7 @@ function AppShell() {
   const router = useRouter();
   const pathname = usePathname();
   const webScroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const [homeScrollKey, setHomeScrollKey] = useState(0);
   const {
     lang,
     reducedMotion,
@@ -96,7 +97,7 @@ function AppShell() {
   }, [closeModal, modal, openModal]);
 
   const page = (
-    <PageTransition routeKey={`${pathname}:${lang}`} reducedMotion={reducedMotion}>
+    <PageTransition routeKey={`${pathname}:${lang}:${pathname === '/' ? homeScrollKey : 0}`} reducedMotion={reducedMotion}>
       <Slot />
     </PageTransition>
   );
@@ -106,7 +107,13 @@ function AppShell() {
       <StatusBar style="dark" />
       <GameBackdrop />
       <View style={styles.container}>
-        <AppHeader />
+        <AppHeader
+          onHomePress={() => {
+            if (pathname !== '/') return;
+            if (Platform.OS === 'web') webScroll.current?.scrollTo({ y: 0, animated: false });
+            else setHomeScrollKey((key) => key + 1);
+          }}
+        />
         {Platform.OS === 'web' ? (
           <ScrollView ref={webScroll} style={styles.mainContent} contentContainerStyle={styles.webContent}>
             {page}

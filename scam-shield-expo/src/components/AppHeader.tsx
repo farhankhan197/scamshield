@@ -1,6 +1,7 @@
 import React from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
 import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Link } from 'expo-router';
 
 import { ShieldLogoIcon, SoundIcon } from '@/components/Icons';
 import { MiniLabel } from '@/components/GameUI';
@@ -22,7 +23,7 @@ const LANG_OPTIONS: { code: 'en' | 'hi' | 'ta'; label: string }[] = [
   { code: 'ta', label: 'தமிழ்' },
 ];
 
-export function AppHeader() {
+export function AppHeader({ onHomePress }: { onHomePress: () => void }) {
   const {
     lang,
     t,
@@ -54,31 +55,37 @@ export function AppHeader() {
       ]}
     >
       <View style={[styles.headerInner, { maxWidth }]}>
-        <View style={styles.brand}>
-          <View style={styles.brandMark} accessible={false}>
-            <ShieldLogoIcon size={17} />
-          </View>
-          <View style={styles.brandTextWrap}>
-            <Text
-              style={[
-                styles.brandTitle,
-                {
-                  fontFamily: getDisplayFont(lang, '700'),
-                  fontSize: projectorMode ? 20 : 18,
-                },
-                lang !== 'en' && { letterSpacing: 0, textTransform: 'none' },
-              ]}
-              numberOfLines={1}
-            >
-              {t.appTitle}
-            </Text>
-            {showDivision ? (
-              <MiniLabel lang="en" style={styles.brandSub} numberOfLines={1}>
-                {t.division}
-              </MiniLabel>
-            ) : null}
-          </View>
-        </View>
+        <Link href="/" asChild onPress={onHomePress}>
+          <MotionPressable
+            accessibilityRole="link"
+            accessibilityLabel={t.appTitle}
+            style={({ pressed }) => [styles.brand, pressed && styles.brandPressed]}
+          >
+            <View style={styles.brandMark} accessible={false}>
+              <ShieldLogoIcon size={17} />
+            </View>
+            <View style={styles.brandTextWrap}>
+              <Text
+                style={[
+                  styles.brandTitle,
+                  {
+                    fontFamily: getDisplayFont(lang, '700'),
+                    fontSize: projectorMode ? 20 : 18,
+                  },
+                  lang !== 'en' && { letterSpacing: 0, textTransform: 'none' },
+                ]}
+                numberOfLines={1}
+              >
+                {t.appTitle}
+              </Text>
+              {showDivision ? (
+                <MiniLabel lang="en" style={styles.brandSub} numberOfLines={1}>
+                  {t.division}
+                </MiniLabel>
+              ) : null}
+            </View>
+          </MotionPressable>
+        </Link>
 
         <View style={styles.controls}>
           {hasProgress ? (
@@ -206,6 +213,9 @@ const styles = StyleSheet.create({
     gap: 10,
     flexShrink: 1,
     minWidth: 0,
+  },
+  brandPressed: {
+    opacity: 0.75,
   },
   brandMark: {
     width: 32,

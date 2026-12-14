@@ -66,6 +66,17 @@ export default function WelcomeScreen() {
   const [basicsExpanded, setBasicsExpanded] = useState(false);
 
   const activeScenarios = scenarios.length > 0 ? scenarios : SCENARIOS;
+  const interactiveScenarios = TRACKS.flatMap((track) => track.id === 'basics' ? [] :
+    getTrackScenarios(track.id, activeScenarios).map((scenario) => ({ trackId: track.id, scenario }))
+  );
+  const voicedScenarios = interactiveScenarios.filter(({ scenario }) => scenario.steps[scenario.startStep]?.audio);
+  const liveScenarios = interactiveScenarios.filter(({ scenario }) => {
+    const spec = getLiveSpecByScriptedId(scenario.id);
+    return spec && canPlayScenarioLive({
+      scenario, featureFlagOn: true, trainerLiveEnabled: true, serverHealthy: true,
+      lang, liveLanguages: spec.liveLanguages,
+    });
+  });
   const completedCount = Object.keys(results).length;
   const hasProgress = completedCount > 0;
   const maxScore = Math.max(1, computeMaxScore(activeScenarios));
@@ -287,6 +298,54 @@ export default function WelcomeScreen() {
               </View>
             </View>
           ) : null}
+        </View>
+      </View>
+
+      <View style={[styles.practiceModes, { maxWidth, flexDirection: isTwoCol ? 'row' : 'column' }]}>
+        {voicedScenarios.length > 0 && (
+          <View style={[styles.practiceMode, isTwoCol && styles.practiceModeColumn]}>
+            <Text accessibilityRole="header" style={[styles.practiceModeTitle, { fontFamily: getDisplayFont(lang, '700') }]}>
+              {t.voicePracticeTitle}
+            </Text>
+            <Text style={[styles.practiceModeDescription, { fontFamily: getBodyFont(lang, '400') }]}>
+              {t.voicePracticeDescription}
+            </Text>
+            {voicedScenarios.map(({ scenario, trackId }) => (
+              <MotionPressable key={scenario.id} accessibilityRole="button"
+                onPress={() => handleStartTrack(trackId, scenario.id)}
+                style={({ pressed }) => [styles.practiceModeAction, pressed && { opacity: 0.75 }]}>
+                <Text style={[styles.practiceModeActionText, { fontFamily: getBodyFont(lang, '600') }]}>
+                  {loc(scenario.teaser ?? scenario.learningObjective, lang)}
+                </Text>
+                <Text accessible={false} style={styles.practiceModeArrow}>→</Text>
+              </MotionPressable>
+            ))}
+          </View>
+        )}
+        <View style={[styles.practiceMode, isTwoCol && styles.practiceModeColumn, styles.practiceModeLive]}>
+          <Text accessibilityRole="header" style={[styles.practiceModeTitle, { fontFamily: getDisplayFont(lang, '700') }]}>
+            {t.livePracticeTitle}
+          </Text>
+          <Text style={[styles.practiceModeDescription, { fontFamily: getBodyFont(lang, '400') }]}>
+            {t.livePracticeDescription}
+          </Text>
+          {liveScenarios.length === 0 || !liveAvailable ? (
+            <Text style={[styles.practiceModeStatus, { fontFamily: getBodyFont(lang, '600') }]}>
+              {liveScenarios.length === 0 ? t.livePracticeLanguageUnavailable : t.livePracticeUnavailable}
+            </Text>
+          ) : liveScenarios.map(({ scenario }) => (
+            <MotionPressable key={scenario.id} accessibilityRole="button"
+              onPress={() => {
+                SoundFX.play('click');
+                router.push({ pathname: '/live/[scenarioId]', params: { scenarioId: scenario.id } });
+              }}
+              style={({ pressed }) => [styles.practiceModeAction, pressed && { opacity: 0.75 }]}>
+              <Text style={[styles.practiceModeActionText, { fontFamily: getBodyFont(lang, '600') }]}>
+                {loc(scenario.teaser ?? scenario.learningObjective, lang)}
+              </Text>
+              <Text accessible={false} style={styles.practiceModeArrow}>→</Text>
+            </MotionPressable>
+          ))}
         </View>
       </View>
 
@@ -533,6 +592,11 @@ export default function WelcomeScreen() {
                                 >
                                   {loc(scn.teaser ?? scn.learningObjective, lang)}
                                 </Text>
+                                {scn.steps[scn.startStep]?.audio && (
+                                  <Text style={[styles.liveScenarioTagText, { fontFamily: getBodyFont(lang, '700') }]}>
+                                    {t.voicePracticeTag}
+                                  </Text>
+                                )}
                               </View>
                               {!canPlayLive && sIdx === 0 ? (
                                 <View style={styles.startHerePill}>
@@ -965,6 +1029,45 @@ const styles = StyleSheet.create({
     paddingTop: SPACING.s48,
     gap: SPACING.xxl,
   },
+  practiceModes: {
+    width: '100%',
+    alignSelf: 'center',
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.s32,
+    alignItems: 'flex-start',
+    gap: SPACING.md,
+  },
+  practiceMode: {
+    alignSelf: 'stretch',
+    minWidth: 0,
+    padding: SPACING.lg,
+    gap: SPACING.sm,
+    borderRadius: RADII.md,
+    borderWidth: 1,
+    borderColor: TOKENS.rule,
+    backgroundColor: TOKENS.surface,
+  },
+  practiceModeColumn: { flex: 1 },
+  practiceModeLive: {
+    backgroundColor: TOKENS.accentTint,
+  },
+  practiceModeTitle: { color: TOKENS.ink, fontSize: 21, lineHeight: 29 },
+  practiceModeDescription: { color: TOKENS.muted, fontSize: 14, lineHeight: 20 },
+  practiceModeStatus: { color: TOKENS.accentText, fontSize: 13, lineHeight: 19 },
+  practiceModeAction: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+    paddingVertical: SPACING.sm,
+    paddingHorizontal: SPACING.md,
+    borderRadius: RADII.sm,
+    borderWidth: 1,
+    borderColor: TOKENS.rule,
+    backgroundColor: TOKENS.surface,
+  },
+  practiceModeActionText: { flex: 1, color: TOKENS.ink, fontSize: 13.5, lineHeight: 19 },
+  practiceModeArrow: { color: TOKENS.accentText, fontSize: 17 },
   catalogHeaderBlock: {
     gap: SPACING.sm,
   },
