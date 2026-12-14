@@ -21,7 +21,7 @@
 - `GROQ_MODEL`: Optional model override. Defaults to `openai/gpt-oss-20b`.
 - `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN`: Upstash Redis REST credentials.
 - `SESSION_SIGNING_SECRET`: Random secret for HMAC-SHA256 session tokens.
-- `ALLOWED_ORIGINS`: Comma-separated web origins allowed for CORS and `Origin` checks.
+- `ALLOWED_ORIGINS`: Optional comma-separated override for CORS and `Origin` checks. The Vercel API defaults to `https://scamshield.farhankhan.site`.
 - `DAILY_LIVE_CAP`: Global daily request cap (returns `503 live_unavailable` when exceeded).
 - `LIVE_MODE_ENABLED`: Set `'false'` to immediately disable live mode server-wide.
 - `LIVE_MODE_SERVER_ENABLED`: Set `'true'` to enable live API routes (default off).
@@ -30,7 +30,7 @@
 - Keep the project root at the repository root so Vercel can discover `api/` and `vercel.json`.
 - Add `GROQ_API_KEY` as a server-only Vercel environment variable. Do not use an `EXPO_PUBLIC_` name for secrets.
 - The Vercel build enables live-mode checks unless `EXPO_PUBLIC_LIVE_MODE_ENABLED=false` is set. Set `LIVE_MODE_SERVER_ENABLED=true` to enable the server endpoints.
-- Configure `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `SESSION_SIGNING_SECRET`, and `ALLOWED_ORIGINS` as described above. `ALLOWED_ORIGINS` must include the deployed web origin; the rate-limit store fails closed without Upstash.
+- Configure `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and `SESSION_SIGNING_SECRET`. The rate-limit store fails closed without Upstash. Include the deployed web origin if you override `ALLOWED_ORIGINS`.
 
 ## Privacy Notice Text (For Review)
 > **Live AI practice notice**
