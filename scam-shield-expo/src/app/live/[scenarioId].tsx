@@ -19,7 +19,7 @@ import {
   type RegionRenderer,
   type RegionSharedProps,
 } from '@/components/SimUIPrimitives';
-import { getLiveSpecByScriptedId, type LiveArtifactSpec } from '@/data/liveSpecs';
+import { getLiveSpecByScriptedId, LIVE_SPECS, type LiveArtifactSpec } from '@/data/liveSpecs';
 import { interpolate, loc } from '@/data/scenarios.schema';
 import { useGame } from '@/engine/gameStore';
 import { createFakeIdentityCard, maskSensitiveInput } from '@/engine/liveMasking';
@@ -30,6 +30,10 @@ import { MONO_FONT, RADII, SPACING, TOKENS, getBodyFont, getDisplayFont, useSafe
 
 const PassThroughRegion: RegionRenderer = ({ children }) => <>{children}</>;
 const getNowMs = () => Date.now();
+
+export function generateStaticParams(): { scenarioId: string }[] {
+  return Object.keys(LIVE_SPECS).map((scenarioId) => ({ scenarioId }));
+}
 
 export default function LiveScenarioScreen() {
   const router = useRouter();
