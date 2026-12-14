@@ -55,35 +55,38 @@ export function AppHeader({ onHomePress }: { onHomePress: () => void }) {
       ]}
     >
       <View style={[styles.headerInner, { maxWidth }]}>
-        <Link href="/" asChild onPress={onHomePress}>
+        <Link href="/" asChild onPress={onHomePress} style={styles.brandLink}>
           <MotionPressable
             accessibilityRole="link"
             accessibilityLabel={t.appTitle}
-            style={({ pressed }) => [styles.brand, pressed && styles.brandPressed]}
           >
-            <View style={styles.brandMark} accessible={false}>
-              <ShieldLogoIcon size={17} />
-            </View>
-            <View style={styles.brandTextWrap}>
-              <Text
-                style={[
-                  styles.brandTitle,
-                  {
-                    fontFamily: getDisplayFont(lang, '700'),
-                    fontSize: projectorMode ? 20 : 18,
-                  },
-                  lang !== 'en' && { letterSpacing: 0, textTransform: 'none' },
-                ]}
-                numberOfLines={1}
-              >
-                {t.appTitle}
-              </Text>
-              {showDivision ? (
-                <MiniLabel lang="en" style={styles.brandSub} numberOfLines={1}>
-                  {t.division}
-                </MiniLabel>
-              ) : null}
-            </View>
+            {({ pressed }) => (
+              <View style={[styles.brand, pressed && styles.brandPressed]}>
+                <View style={styles.brandMark} accessible={false}>
+                  <ShieldLogoIcon size={17} />
+                </View>
+                <View style={styles.brandTextWrap}>
+                  <Text
+                    style={[
+                      styles.brandTitle,
+                      {
+                        fontFamily: getDisplayFont(lang, '700'),
+                        fontSize: projectorMode ? 20 : 18,
+                      },
+                      lang !== 'en' && { letterSpacing: 0, textTransform: 'none' },
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {t.appTitle}
+                  </Text>
+                  {showDivision ? (
+                    <MiniLabel lang="en" style={styles.brandSub} numberOfLines={1}>
+                      {t.division}
+                    </MiniLabel>
+                  ) : null}
+                </View>
+              </View>
+            )}
           </MotionPressable>
         </Link>
 
@@ -207,12 +210,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: SPACING.md,
   },
+  brandLink: {
+    flexShrink: 1,
+    minWidth: 0,
+  },
   brand: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    flexShrink: 1,
-    minWidth: 0,
   },
   brandPressed: {
     opacity: 0.75,
@@ -220,6 +225,7 @@ const styles = StyleSheet.create({
   brandMark: {
     width: 32,
     height: 32,
+    flexShrink: 0,
     borderRadius: RADII.sm,
     borderWidth: 1,
     borderColor: TOKENS.ink,

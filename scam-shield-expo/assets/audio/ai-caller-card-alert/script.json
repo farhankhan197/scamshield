@@ -8,18 +8,34 @@
   "tracks": [
     {
       "lang": "en",
-      "voices": ["shubh_enhi_banking"],
+      "voices": [
+        "shubh_enhi_banking"
+      ],
       "lines": [
-        { "id": "alert", "text": "This is an automated card security alert. We noticed a payment you may not recognize. Press one to review it." },
-        { "id": "verify", "text": "Please read the one-time code from the message you just received." }
+        {
+          "id": "alert",
+          "text": "This is an automated card security alert. A recent payment on your card has been flagged for review. To hear the payment details, press one."
+        },
+        {
+          "id": "verify",
+          "text": "Thank you. We have sent a message to your phone. Please read out the one-time code from that message before we continue."
+        }
       ]
     },
     {
       "lang": "hi",
-      "voices": ["shubh_hi_customer"],
+      "voices": [
+        "shubh_hi_customer"
+      ],
       "lines": [
-        { "id": "alert", "text": "यह एक automated card security alert है। हमें एक ऐसा payment दिखा जिसे शायद आप न पहचानें। इसे देखने के लिए एक दबाएँ।" },
-        { "id": "verify", "text": "अभी आए message में दिया गया OTP पढ़कर बताइए।" }
+        {
+          "id": "alert",
+          "text": "यह कार्ड सुरक्षा की ओर से एक ऑटोमेटेड कॉल है। आपके कार्ड से हुए एक हाल के भुगतान की जाँच करनी है। भुगतान की जानकारी सुनने के लिए एक दबाएँ।"
+        },
+        {
+          "id": "verify",
+          "text": "धन्यवाद। हमने आपके फ़ोन पर एक संदेश भेजा है। आगे बढ़ने से पहले उस संदेश में दिया गया OTP पढ़कर बताइए।"
+        }
       ]
     }
   ]

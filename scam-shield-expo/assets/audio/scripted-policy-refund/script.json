@@ -14,11 +14,11 @@
       "lines": [
         {
           "id": "alert",
-          "text": "This is the policy support desk. There is a refund notice ready for you."
+          "text": "Hello, this is the policy support desk. I’m calling about a payment that appears twice on your policy. There’s a refund notice for the second charge."
         },
         {
           "id": "verify",
-          "text": "We need the security code on your card to finish the refund."
+          "text": "The refund is still pending. To finish the request, please read the security code printed on your card."
         }
       ]
     },
@@ -30,11 +30,11 @@
       "lines": [
         {
           "id": "alert",
-          "text": "यह policy support desk है। आपके लिए रिफंड की सूचना है।"
+          "text": "नमस्ते, मैं पॉलिसी सहायता केंद्र से बोल रहा हूँ। आपकी पॉलिसी का एक भुगतान दो बार दर्ज हुआ है। दूसरी बार लिए गए पैसे के लिए रिफंड की सूचना है।"
         },
         {
           "id": "verify",
-          "text": "रिफंड पूरा करने के लिए आपके कार्ड का security code चाहिए।"
+          "text": "रिफंड अभी बाकी है। इसे पूरा करने के लिए अपने कार्ड पर छपा सुरक्षा कोड पढ़कर बताइए।"
         }
       ]
     }

@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { MotionPressable } from '@/components/MotionPressable';
 import { PageScrollView } from '@/components/PageScrollView';
 import {
   Platform,
+  type ScrollView,
   StyleSheet,
   Text,
   View,
@@ -35,6 +36,7 @@ import {
 const EMPTY_FLAG_IDS: string[] = [];
 const EMPTY_FLAG_SET = new Set<string>();
 const EMPTY_FLAG_NUMS: Record<string, number> = {};
+const VOICE_PRACTICE_ID = 'voice-practice';
 
 export default function WelcomeScreen() {
   const router = useRouter();
@@ -64,6 +66,8 @@ export default function WelcomeScreen() {
   const scale = projectorMode ? 1.08 : 1;
 
   const [basicsExpanded, setBasicsExpanded] = useState(false);
+  const nativeScrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const voicePracticeY = useRef(0);
 
   const activeScenarios = scenarios.length > 0 ? scenarios : SCENARIOS;
   const interactiveScenarios = TRACKS.flatMap((track) => track.id === 'basics' ? [] :
@@ -114,6 +118,18 @@ export default function WelcomeScreen() {
     );
   };
 
+  const handleShowVoicePractice = () => {
+    SoundFX.play('click');
+    if (Platform.OS === 'web') {
+      document.getElementById(VOICE_PRACTICE_ID)?.scrollIntoView({
+        behavior: reducedMotion ? 'instant' : 'smooth',
+        block: 'start',
+      });
+    } else {
+      nativeScrollRef.current?.scrollTo({ y: voicePracticeY.current, animated: !reducedMotion });
+    }
+  };
+
   const visibleTracks = TRACKS.filter(
     (tr) => getTrackScenarios(tr.id, activeScenarios).length > 0
   );
@@ -125,7 +141,7 @@ export default function WelcomeScreen() {
   });
 
   return (
-    <PageScrollView contentContainerStyle={styles.scrollOuter}>
+    <PageScrollView contentContainerStyle={styles.scrollOuter} nativeScrollRef={nativeScrollRef}>
       {/* Editorial hero: evidence sheet + live artifact, no dark band */}
       <View style={styles.heroSection}>
         <View
@@ -183,6 +199,15 @@ export default function WelcomeScreen() {
                 onPress={() => handleStartTrack(heroTargetTrack)}
                 style={styles.heroPrimaryBtn}
               />
+              {voicedScenarios.length > 0 ? (
+                <ArcadeButton
+                  label={t.voicePracticeTitle}
+                  variant="secondary"
+                  lang={lang}
+                  reducedMotion={reducedMotion}
+                  onPress={handleShowVoicePractice}
+                />
+              ) : null}
 
               {hasProgress ? (
                 <MotionPressable
@@ -301,7 +326,11 @@ export default function WelcomeScreen() {
         </View>
       </View>
 
-      <View style={[styles.practiceModes, { maxWidth, flexDirection: isTwoCol ? 'row' : 'column' }]}>
+      <View
+        nativeID={VOICE_PRACTICE_ID}
+        onLayout={({ nativeEvent }) => { voicePracticeY.current = nativeEvent.layout.y; }}
+        style={[styles.practiceModes, { maxWidth, flexDirection: isTwoCol ? 'row' : 'column' }]}
+      >
         {voicedScenarios.length > 0 && (
           <View style={[styles.practiceMode, isTwoCol && styles.practiceModeColumn]}>
             <Text accessibilityRole="header" style={[styles.practiceModeTitle, { fontFamily: getDisplayFont(lang, '700') }]}>

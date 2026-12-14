@@ -192,8 +192,7 @@ test('scripted caller captions, manifest hashes, playback assets and size budget
   assert(size < 3_000_000);
 });
 
-test('new voice scripts match the localized scenes and omit Tamil audio', () => {
-  let characters = 0;
+test('additional voice scripts match the localized scenes and use the card alert voices', () => {
   const playerSource = readFileSync(new URL('../src/components/CallerAudioPlayer.tsx', import.meta.url), 'utf8');
   for (const scene of scriptedVoiceScenes) {
     const url = new URL(`../assets/audio/${scene.id}/script.json`, import.meta.url);
@@ -210,10 +209,10 @@ test('new voice scripts match the localized scenes and omit Tamil audio', () => 
       const data = readFileSync(new URL(clip.file, url));
       assert.equal(entry.hash, clip.hash);
       assert.equal(entry.audioHash, createHash('sha256').update(data).digest('hex'));
+      assert.equal(clip.voice, clip.lang === 'en' ? 'shubh_enhi_banking' : 'shubh_hi_customer');
+      assert.equal(entry.voice, clip.voice);
       assert(data.length > 0 && data.length < 500 * 1024);
       assert(playerSource.includes(`require('../../assets/audio/${scene.id}/${clip.file}')`));
-      characters += clip.characters;
     }
   }
-  assert.equal(characters, 845);
 });

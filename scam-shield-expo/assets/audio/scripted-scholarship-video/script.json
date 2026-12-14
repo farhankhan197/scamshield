@@ -9,32 +9,32 @@
     {
       "lang": "en",
       "voices": [
-        "aparna_en_edtech"
+        "shubh_enhi_banking"
       ],
       "lines": [
         {
           "id": "alert",
-          "text": "There is an update about your scholarship application. I can explain the next step."
+          "text": "Hello, I’m calling from the scholarship office about your application. There’s an update on your file, and I can walk you through the notice on this call."
         },
         {
           "id": "verify",
-          "text": "The notice shows a processing fee. We can only continue after it is paid."
+          "text": "The notice lists a processing fee for this stage of the application. We can move your file to the next step once the fee is paid."
         }
       ]
     },
     {
       "lang": "hi",
       "voices": [
-        "aparna_hi_customer"
+        "shubh_hi_customer"
       ],
       "lines": [
         {
           "id": "alert",
-          "text": "आपकी छात्रवृत्ति के आवेदन पर एक अपडेट है। मैं अगला कदम बता सकता हूँ।"
+          "text": "नमस्ते, मैं छात्रवृत्ति कार्यालय से आपके आवेदन के बारे में बात कर रहा हूँ। आपके आवेदन पर नई जानकारी है। इस कॉल पर मैं आपको नोटिस समझा सकता हूँ।"
         },
         {
           "id": "verify",
-          "text": "नोटिस में processing fee दी गई है। भुगतान के बाद ही आगे बढ़ सकते हैं।"
+          "text": "आवेदन के इस चरण के लिए नोटिस में प्रोसेसिंग फ़ीस लिखी है। फ़ीस जमा होने के बाद ही हम आपका आवेदन आगे भेज सकते हैं।"
         }
       ]
     }

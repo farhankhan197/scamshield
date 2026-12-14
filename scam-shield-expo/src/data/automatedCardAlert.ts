@@ -80,9 +80,9 @@ export const automatedCardAlert: Scenario = {
       audio: {
         id: 'alert',
         caption: localize(
-          'This is an automated card security alert. We noticed a payment you may not recognize. Press one to review it.',
-          'यह एक automated card security alert है। हमें एक ऐसा payment दिखा जिसे शायद आप न पहचानें। इसे देखने के लिए एक दबाएँ।',
-          'இது தானியங்கி அட்டைப் பாதுகாப்பு அறிவிப்பு. உங்களுக்குத் தெரியாத ஒரு பணப்பரிவர்த்தனை இருக்கலாம். அதைச் சரிபார்க்க ஒன்றை அழுத்துங்கள்.',
+          'This is an automated card security alert. A recent payment on your card has been flagged for review. To hear the payment details, press one.',
+          'यह कार्ड सुरक्षा की ओर से एक ऑटोमेटेड कॉल है। आपके कार्ड से हुए एक हाल के भुगतान की जाँच करनी है। भुगतान की जानकारी सुनने के लिए एक दबाएँ।', /* [TRANSLATOR_CHECK] */
+          'இது தானியங்கி அட்டைப் பாதுகாப்பு அழைப்பு. உங்கள் அட்டையில் சமீபத்தில் நடந்த ஒரு பணப்பரிவர்த்தனை சரிபார்ப்புக்காகக் குறிக்கப்பட்டுள்ளது. அதன் விவரங்களைக் கேட்க ஒன்றை அழுத்துங்கள்.', /* [TRANSLATOR_CHECK] */
         ),
       },
       inspectables: [
@@ -109,9 +109,9 @@ export const automatedCardAlert: Scenario = {
       audio: {
         id: 'verify',
         caption: localize(
-          'Please read the one-time code from the message you just received.',
-          'अभी आए message में दिया गया OTP पढ़कर बताइए।',
-          'இப்போது வந்த செய்தியில் உள்ள ஒருமுறை குறியீட்டைப் படித்துச் சொல்லுங்கள்.',
+          'Thank you. We have sent a message to your phone. Please read out the one-time code from that message before we continue.',
+          'धन्यवाद। हमने आपके फ़ोन पर एक संदेश भेजा है। आगे बढ़ने से पहले उस संदेश में दिया गया OTP पढ़कर बताइए।', /* [TRANSLATOR_CHECK] */
+          'நன்றி. உங்கள் கைபேசிக்கு ஒரு செய்தி அனுப்பியுள்ளோம். தொடர்வதற்கு முன், அந்தச் செய்தியில் உள்ள ஒருமுறை குறியீட்டைப் படித்துச் சொல்லுங்கள்.', /* [TRANSLATOR_CHECK] */
         ),
       },
       inspectables: [

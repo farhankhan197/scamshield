@@ -9,32 +9,32 @@
     {
       "lang": "en",
       "voices": [
-        "simran_enhi_customer"
+        "shubh_enhi_banking"
       ],
       "lines": [
         {
           "id": "alert",
-          "text": "My usual phone is being repaired. I sent a note about the family contribution."
+          "text": "Hey, it’s me. My usual phone is in for repair, so I’m using this number for now. I sent you a voice note about the family contribution."
         },
         {
           "id": "verify",
-          "text": "Someone else is collecting the contribution. The payment details are in this chat."
+          "text": "Someone else is collecting the family contribution this time. I’ve put their payment details in this chat so you can see who it’s going to."
         }
       ]
     },
     {
       "lang": "hi",
       "voices": [
-        "simran_hi_conversation"
+        "shubh_hi_customer"
       ],
       "lines": [
         {
           "id": "alert",
-          "text": "मेरा पुराना फोन ठीक हो रहा है। परिवार के योगदान के बारे में एक वॉइस नोट भेजा है।"
+          "text": "अरे, मैं बोल रहा हूँ। मेरा फ़ोन मरम्मत के लिए दिया है, इसलिए अभी इस नंबर से बात कर रहा हूँ। परिवार के चंदे के बारे में एक वॉइस नोट भेजा है।"
         },
         {
           "id": "verify",
-          "text": "योगदान इस बार कोई और जमा कर रहा है। भुगतान की जानकारी इसी चैट में है।"
+          "text": "इस बार परिवार का चंदा कोई और जमा कर रहा है। किसे पैसे भेजने हैं, उसकी जानकारी मैंने इसी चैट में डाल दी है।"
         }
       ]
     }

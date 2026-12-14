@@ -124,14 +124,14 @@ export const scriptedVoiceScenes: Scenario[] = [
     base: assetPack('Merivanta Cover', '+91 8XXXX XX13X', '₹1,240', refund, 'merivanta'),
     variant: assetPack('Sovenric Cover', '+91 7XXXX XX52X', '₹2,160', refund, 'sovenric'),
     opening: copy(
-      'This is the policy support desk. There is a refund notice ready for you.',
-      'यह policy support desk है। आपके लिए रिफंड की सूचना है।',
-      'இது காப்பீட்டு உதவி மையம். உங்களுக்குத் தொகை மீளளிப்பு அறிவிப்பு உள்ளது.',
+      'Hello, this is the policy support desk. I’m calling about a payment that appears twice on your policy. There’s a refund notice for the second charge.',
+      'नमस्ते, मैं पॉलिसी सहायता केंद्र से बोल रहा हूँ। आपकी पॉलिसी का एक भुगतान दो बार दर्ज हुआ है। दूसरी बार लिए गए पैसे के लिए रिफंड की सूचना है।', /* [TRANSLATOR_CHECK] */
+      'வணக்கம், காப்பீட்டு உதவி மையத்திலிருந்து பேசுகிறேன். உங்கள் காப்பீட்டுத் தொகை இருமுறை வசூலிக்கப்பட்டதாகத் தெரிகிறது. இரண்டாவது கட்டணத்தைத் திருப்பித் தருவது குறித்து ஓர் அறிவிப்பு உள்ளது.', /* [TRANSLATOR_CHECK] */
     ),
     request: copy(
-      'We need the security code on your card to finish the refund.',
-      'रिफंड पूरा करने के लिए आपके कार्ड का security code चाहिए।',
-      'தொகையைத் திருப்பித் தர உங்கள் அட்டையின் பாதுகாப்புக் குறியீடு தேவை.',
+      'The refund is still pending. To finish the request, please read the security code printed on your card.',
+      'रिफंड अभी बाकी है। इसे पूरा करने के लिए अपने कार्ड पर छपा सुरक्षा कोड पढ़कर बताइए।', /* [TRANSLATOR_CHECK] */
+      'பணம் இன்னும் திருப்பித் தரப்படவில்லை. கோரிக்கையை முடிக்க, உங்கள் அட்டையில் அச்சிடப்பட்ட பாதுகாப்புக் குறியீட்டைப் படித்துச் சொல்லுங்கள்.', /* [TRANSLATOR_CHECK] */
     ),
     openingPrompt: copy('The caller says a policy payment was charged twice. What do you do?', 'कॉलर कहता है कि पॉलिसी का भुगतान दो बार लिया गया। आप क्या करेंगे?', 'காப்பீட்டுப் பணம் இருமுறை வசூலிக்கப்பட்டதாக அழைப்பவர் சொல்கிறார். என்ன செய்வீர்கள்?'),
     requestPrompt: copy('The caller asks for the card security code. What do you do?', 'कॉलर कार्ड का सुरक्षा कोड माँगता है। आप क्या करेंगे?', 'அழைப்பவர் அட்டையின் பாதுகாப்புக் குறியீட்டைக் கேட்கிறார். என்ன செய்வீர்கள்?'),
@@ -156,14 +156,14 @@ export const scriptedVoiceScenes: Scenario[] = [
     base: assetPack('Nelvora Campus Awards', '+91 8XXXX XX32X', '₹1,650', scholarship, 'nelvora-awards'),
     variant: assetPack('Talvessa Campus Awards', '+91 7XXXX XX25X', '₹2,200', scholarship, 'talvessa-awards'),
     opening: copy(
-      'There is an update about your scholarship application. I can explain the next step.',
-      'आपकी छात्रवृत्ति के आवेदन पर एक अपडेट है। मैं अगला कदम बता सकता हूँ।',
-      'உங்கள் உதவித்தொகை விண்ணப்பம் குறித்து ஒரு தகவல் உள்ளது. அடுத்த படியை விளக்குகிறேன்.',
+      'Hello, I’m calling from the scholarship office about your application. There’s an update on your file, and I can walk you through the notice on this call.',
+      'नमस्ते, मैं छात्रवृत्ति कार्यालय से आपके आवेदन के बारे में बात कर रहा हूँ। आपके आवेदन पर नई जानकारी है। इस कॉल पर मैं आपको नोटिस समझा सकता हूँ।', /* [TRANSLATOR_CHECK] */
+      'வணக்கம், உங்கள் விண்ணப்பம் குறித்து உதவித்தொகை அலுவலகத்திலிருந்து அழைக்கிறேன். விண்ணப்பத்தில் புதிய தகவல் உள்ளது. இந்த அழைப்பிலேயே அறிவிப்பை விளக்குகிறேன்.', /* [TRANSLATOR_CHECK] */
     ),
     request: copy(
-      'The notice shows a processing fee. We can only continue after it is paid.',
-      'नोटिस में processing fee दी गई है। भुगतान के बाद ही आगे बढ़ सकते हैं।',
-      'அறிவிப்பில் செயலாக்கக் கட்டணம் உள்ளது. அதைச் செலுத்திய பின்பே தொடர முடியும்.',
+      'The notice lists a processing fee for this stage of the application. We can move your file to the next step once the fee is paid.',
+      'आवेदन के इस चरण के लिए नोटिस में प्रोसेसिंग फ़ीस लिखी है। फ़ीस जमा होने के बाद ही हम आपका आवेदन आगे भेज सकते हैं।', /* [TRANSLATOR_CHECK] */
+      'விண்ணப்பத்தின் இந்தக் கட்டத்துக்கான செயலாக்கக் கட்டணம் அறிவிப்பில் உள்ளது. கட்டணத்தைச் செலுத்திய பிறகுதான் உங்கள் விண்ணப்பத்தை அடுத்த கட்டத்துக்கு அனுப்ப முடியும்.', /* [TRANSLATOR_CHECK] */
     ),
     openingPrompt: copy('The video caller has an official-looking title. How do you check the update?', 'वीडियो कॉलर का पद आधिकारिक लगता है। आप इस जानकारी की जाँच कैसे करेंगे?', 'வீடியோ அழைப்பவரின் பதவி அதிகாரப்பூர்வமாகத் தெரிகிறது. இந்தத் தகவலை எவ்வாறு சரிபார்ப்பீர்கள்?'),
     requestPrompt: copy('The caller says your application needs a fee. What do you do?', 'कॉलर कहता है कि आवेदन के लिए शुल्क देना होगा। आप क्या करेंगे?', 'விண்ணப்பத்திற்குக் கட்டணம் செலுத்த வேண்டுமென அழைப்பவர் சொல்கிறார். என்ன செய்வீர்கள்?'),
@@ -188,14 +188,14 @@ export const scriptedVoiceScenes: Scenario[] = [
     base: assetPack('Cousin · new number', '+91 8XXXX XX68X', '₹850', contribution, 'family-note'),
     variant: assetPack('Family group · new number', '+91 7XXXX XX09X', '₹1,350', contribution, 'group-note'),
     opening: copy(
-      'My usual phone is being repaired. I sent a note about the family contribution.',
-      'मेरा पुराना फोन ठीक हो रहा है। परिवार के योगदान के बारे में एक वॉइस नोट भेजा है।',
-      'என் வழக்கமான கைபேசி பழுது பார்க்கப்படுகிறது. குடும்பப் பங்களிப்பு பற்றி குரல் செய்தி அனுப்பியிருக்கிறேன்.',
+      'Hey, it’s me. My usual phone is in for repair, so I’m using this number for now. I sent you a voice note about the family contribution.',
+      'अरे, मैं बोल रहा हूँ। मेरा फ़ोन मरम्मत के लिए दिया है, इसलिए अभी इस नंबर से बात कर रहा हूँ। परिवार के चंदे के बारे में एक वॉइस नोट भेजा है।', /* [TRANSLATOR_CHECK] */
+      'ஹேய், நான்தான். என் கைபேசி பழுது பார்க்கக் கொடுத்திருக்கிறேன். அதனால் இப்போதைக்கு இந்த எண்ணைப் பயன்படுத்துகிறேன். குடும்பப் பங்களிப்பு பற்றி ஒரு குரல் செய்தி அனுப்பியிருக்கிறேன்.', /* [TRANSLATOR_CHECK] */
     ),
     request: copy(
-      'Someone else is collecting the contribution. The payment details are in this chat.',
-      'योगदान इस बार कोई और जमा कर रहा है। भुगतान की जानकारी इसी चैट में है।',
-      'பங்களிப்பை வேறொருவர் சேகரிக்கிறார். பணம் செலுத்தும் விவரம் இந்த உரையாடலில் உள்ளது.',
+      'Someone else is collecting the family contribution this time. I’ve put their payment details in this chat so you can see who it’s going to.',
+      'इस बार परिवार का चंदा कोई और जमा कर रहा है। किसे पैसे भेजने हैं, उसकी जानकारी मैंने इसी चैट में डाल दी है।', /* [TRANSLATOR_CHECK] */
+      'இந்த முறை குடும்பப் பங்களிப்பை வேறொருவர் சேகரிக்கிறார். யாருக்குப் பணம் அனுப்ப வேண்டும் என்ற விவரத்தை இந்த உரையாடலிலேயே போட்டிருக்கிறேன்.', /* [TRANSLATOR_CHECK] */
     ),
     openingPrompt: copy('A new number claims to be your cousin. The message mentions a family contribution.', 'नए नंबर से कोई खुद को आपका रिश्तेदार बताता है। संदेश में परिवार के योगदान की बात है।', 'புதிய எண்ணிலிருந்து ஒருவர் உங்கள் உறவினர் என்கிறார். குடும்பப் பங்களிப்பு பற்றி செய்தி குறிப்பிடுகிறது.'),
     requestPrompt: copy('The sender asks you to pay a different person. What do you do?', 'भेजने वाला किसी और को भुगतान करने को कहता है। आप क्या करेंगे?', 'அனுப்புநர் வேறொருவருக்குப் பணம் செலுத்தச் சொல்கிறார். என்ன செய்வீர்கள்?'),
